@@ -113,7 +113,13 @@ export function symbolName(zh, locale) {
   if (empty(zh)) return ''
   const value = String(zh)
   if (!isEnglish(locale)) return value
-  return glossary.toEnglish(value) || composedPatternName(value) || value
+  return glossary.toEnglish(value) || composedPatternName(value) || specialPatternName(value) || value
+}
+
+// 引擎给特殊形象加「格」后缀（金白水清格）：术语表只收不带后缀的名字
+function specialPatternName(value) {
+  if (!value.endsWith('格') || value.length < 3) return '' // i18n-ignore
+  return glossary.toEnglish(value.slice(0, -1)) || ''
 }
 
 // 引擎拼出来的格局名：「火土成象」→ Fire-Earth Image；「甲己化土」→ Jia-Ji Transforming to Earth
@@ -200,4 +206,23 @@ export function interactionLabel(name, locale) {
     if (m) return `${chars.map((c) => glossary.toEnglish(c)).join('-')} ${fn(m)}`
   }
   return value
+}
+
+// 八字「命局天机 / 天机锦囊」里按引擎值查的标签（状态码、取格依据、强弱小节名、取格步骤名、形象取用策略等）。
+// 查不到返回 fallback（引擎存库的原文），调用方不必再判断。
+const BAZI_INSIGHT_GROUPS = {
+  status: (c) => c.bazi.insightPanel.status,
+  climateStatus: (c) => c.bazi.insightPanel.climateStatus,
+  basisLabel: (c) => c.bazi.insightPanel.basisLabel,
+  sectionTitle: (c) => c.bazi.insightPanel.sectionTitle,
+  stepLabel: (c) => c.bazi.insightPanel.stepLabel,
+  imageTreatment: (c) => c.bazi.insightPanel.image.treatment,
+  imageDimension: (c) => c.bazi.insightPanel.image.dimension,
+  scoringDim: (c) => c.bazi.jinnang.dim,
+}
+export function baziInsightLabel(group, key, locale, fallback = '') {
+  const pick = BAZI_INSIGHT_GROUPS[group]
+  if (!pick || empty(key)) return fallback
+  const hit = pick(catalogueFor(locale))?.[key]
+  return typeof hit === 'string' ? hit : fallback
 }
