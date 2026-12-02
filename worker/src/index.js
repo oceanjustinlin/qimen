@@ -32,6 +32,8 @@ import serverMessages from '../../lib/i18n/serverMessages.js';
 import outputLanguage from '../../lib/i18n/outputLanguage.js';
 import detectProseLocale from '../../lib/i18n/detectProseLocale.js';
 import sseChips from '../../lib/i18n/sseChips.js';
+import glossaryLib from '../../lib/i18n/glossary.js';
+import baziProfileTranslate from '../../lib/baziProfileTranslate.js';
 
 const { buildCompleteBaziDetail, buildQualitativeSections, hasCompleteLlmCache, hasLatestEngineCache, hasExistingLlm, CALIBRATION_VERSION, computeEventsHash, hasValidCalibration } = baziCore;
 const { normalizeQimenLlmOutput } = qimenLlmOutput;
@@ -1689,6 +1691,61 @@ async function handleBaziCalibrate(request, env, ctx) {
   }
 }
 
+// 英文界面打开中文生成的档案：把前端显示的中文句子翻成英文并存进 bazi_detail.translations
+// （Justin 2026-12-02 拍板：按需翻译，存档案 JSON，不建表）。只翻档案里确实存在的句子。
+const BAZI_PROFILE_TRANSLATE_SELECT = 'id, user_id, bazi_summary, bazi_detail, llm_yuanju_core, llm_current_dayun, llm_current_liunian, calibrated_yuanju_core, calibrated_current_dayun, calibrated_current_liunian';
+
+async function handleBaziProfileTranslate(request, env, ctx) {
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, { status: 405 }, request, env);
+  try {
+    const user = await getAuthedUser(request, env);
+    const body = await readJson(request);
+    const locale = body?.locale;
+    const { profileId } = body || {};
+    if (!profileId) return json({ error: '缺少 profileId' }, { status: 400 }, request, env);
+    if (!baziProfileTranslate.TRANSLATION_LOCALES.has(locale)) return json({ error: 'Unsupported locale' }, { status: 400 }, request, env);
+
+    const supabase = createSupabaseClient(env);
+    const { data: profile, error: profileError } = await supabase
+      .from('bazi_profiles').select(BAZI_PROFILE_TRANSLATE_SELECT).eq('id', profileId).single();
+    if (profileError || !profile) return json({ error: '档案不存在' }, { status: 404 }, request, env);
+    if (profile.user_id !== user.id) return json({ error: '无权操作该档案' }, { status: 403 }, request, env);
+
+    const existing = baziProfileTranslate.readTranslationMap(profile.bazi_detail, locale);
+    const texts = baziProfileTranslate.selectTextsToTranslate(body.texts, profile, existing);
+    if (!texts.length) return json({ locale, map: existing }, { status: 200 }, request, env);
+
+    const glossaryBlock = glossaryLib.buildPromptGlossaryBlock();
+    const batches = baziProfileTranslate.chunk(texts);
+    const results = await Promise.all(batches.map((batch, index) => requestLLM(
+      baziProfileTranslate.buildTranslatePrompt(batch, glossaryBlock), env, fastModel(env), 0, ctx,
+      { name: 'bazi-profile-translate', scenario: 'bazi-profile-translate', userId: user.id, batch: index },
+    ).then((result) => baziProfileTranslate.parseTranslateResult(result, batch)).catch((err) => {
+      console.warn('[bazi-profile-translate] batch failed:', err.message || err);
+      return {};
+    })));
+    const added = Object.assign({}, ...results);
+    if (!Object.keys(added).length) return json({ locale, map: existing, partial: true }, { status: 200 }, request, env);
+
+    // 写回前重读一次：翻译期间档案若被重新推演（LLM 段落变了），不要用旧 bazi_detail 覆盖
+    const { data: fresh } = await supabase.from('bazi_profiles').select(BAZI_PROFILE_TRANSLATE_SELECT).eq('id', profileId).single();
+    const unchanged = fresh && fresh.llm_yuanju_core === profile.llm_yuanju_core
+      && JSON.stringify(fresh.bazi_detail?.qualitative || null) === JSON.stringify(profile.bazi_detail?.qualitative || null);
+    const map = { ...baziProfileTranslate.readTranslationMap(fresh?.bazi_detail, locale), ...added };
+    if (unchanged) {
+      const nextDetail = baziProfileTranslate.withTranslations(fresh.bazi_detail, locale, map, glossaryLib.GLOSSARY_VERSION);
+      const { error: dbError } = await supabase.from('bazi_profiles').update({ bazi_detail: nextDetail }).eq('id', profileId);
+      if (dbError) console.warn('[bazi-profile-translate] save failed:', dbError.message);
+    }
+    const partial = Object.keys(added).length < texts.length;
+    return json({ locale, map: unchanged ? map : { ...existing, ...added }, ...(partial ? { partial: true } : {}) }, { status: 200 }, request, env);
+  } catch (error) {
+    if (error.status === 401) return json({ error: 'Unauthorized' }, { status: 401 }, request, env);
+    console.error('[bazi-profile-translate]', error);
+    return json({ error: error.message || '翻译失败' }, { status: error.status || 500 }, request, env);
+  }
+}
+
 async function handleFortuneDailyInterpretation(request, env, ctx) {
   if (request.method !== 'GET' && request.method !== 'POST') return json({ error: 'Method not allowed' }, { status: 405 }, request, env);
   const url = new URL(request.url);
@@ -2988,6 +3045,7 @@ async function routeRequest(request, env, ctx) {
   if (url.pathname === '/api/bazi-question') return handleBaziQuestion(request, env, ctx);
   if (url.pathname === '/api/bazi-panel') return handleBaziPanel(request, env);
   if (url.pathname === '/api/bazi-calibrate') return handleBaziCalibrate(request, env, ctx);
+  if (url.pathname === '/api/bazi-profile-translate') return handleBaziProfileTranslate(request, env, ctx);
   if (url.pathname === '/api/fortune-daily-interpretation') return handleFortuneDailyInterpretation(request, env, ctx);
   if (url.pathname === '/api/fortune-monthly-interpretation') return handleFortuneMonthlyInterpretation(request, env, ctx);
   if (url.pathname === '/api/qimen') return handleQimen(request, env, ctx);

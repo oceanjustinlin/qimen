@@ -894,10 +894,10 @@
                                     </div>
                                     <div v-for="step in activeProfile.bazi_detail.decision_chain" :key="step.layer" class="insight-prose-item">
                                         <div class="insight-prose-head">
-                                            <span class="insight-prose-label">{{ step.layer }}</span>
-                                            <span v-if="step.override" class="insight-source-inline scoring-override">{{ step.override }}</span>
+                                            <span class="insight-prose-label">{{ tr(step.layer) }}</span>
+                                            <span v-if="step.override" class="insight-source-inline scoring-override">{{ tr(step.override) }}</span>
                                         </div>
-                                        <p class="insight-prose-text">{{ step.reason }}</p>
+                                        <p class="insight-prose-text">{{ tr(step.reason) }}</p>
                                     </div>
                                 </div>
 
@@ -1118,15 +1118,16 @@
                     <!-- 原局核心 -->
                     <div class="rpt-sub">
                         <span class="rpt-kicker-sm">{{ t('bazi.jinnang.yuanjuCore') }}</span>
+                        <span v-if="isTranslatingProfile" class="bazi-stream-badge">{{ t('bazi.jinnang.translating') }}</span>
                         <span v-if="isBaziSectionLoading('yuanju_core')" class="bazi-stream-badge">{{ t('bazi.jinnang.aiWriting') }}</span>
-                        <p v-if="resolvedYuanjuCore" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('yuanju_core') }" style="margin-top:8px;">{{ resolvedYuanjuCore }}</p>
+                        <p v-if="resolvedYuanjuCore" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('yuanju_core') }" style="margin-top:8px;">{{ tr(resolvedYuanjuCore) }}</p>
                         <div v-if="shouldShowBaziSectionSkeleton('yuanju_core')" class="bazi-section-skeleton"><i></i><i></i><i></i></div>
                         <div v-if="feedbackCorrections.yuanju_core" class="rpt-feedback">
                             <div class="rpt-feedback-head">
                                 <span>{{ t('bazi.jinnang.feedback') }}</span>
                                 <span v-if="feedbackCorrectionDate" class="rpt-feedback-date">{{ feedbackCorrectionDate }}</span>
                             </div>
-                            <p class="rpt-prose">{{ feedbackCorrections.yuanju_core }}</p>
+                            <p class="rpt-prose">{{ tr(feedbackCorrections.yuanju_core) }}</p>
                         </div>
                     </div>
 
@@ -1134,17 +1135,17 @@
                     <div class="rpt-sub">
                         <span class="rpt-kicker-sm">{{ t('bazi.jinnang.transit') }}</span>
                         <span v-if="isBaziSectionLoading('current_dayun') || isBaziSectionLoading('current_liunian')" class="bazi-stream-badge">{{ t('bazi.jinnang.aiWriting') }}</span>
-                        <p v-if="resolvedCurrentDayun" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_dayun') }" style="margin-top:8px;"><strong class="rpt-run-label">{{ t('bazi.jinnang.dayun') }}</strong>{{ resolvedCurrentDayun }}</p>
+                        <p v-if="resolvedCurrentDayun" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_dayun') }" style="margin-top:8px;"><strong class="rpt-run-label">{{ t('bazi.jinnang.dayun') }}</strong>{{ tr(resolvedCurrentDayun) }}</p>
                         <div v-if="shouldShowBaziSectionSkeleton('current_dayun')" class="bazi-section-skeleton"><i></i><i></i></div>
-                        <p v-if="resolvedCurrentLiunian" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_liunian') }"><strong class="rpt-run-label">{{ t('bazi.jinnang.liunian') }}</strong>{{ resolvedCurrentLiunian }}</p>
+                        <p v-if="resolvedCurrentLiunian" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_liunian') }"><strong class="rpt-run-label">{{ t('bazi.jinnang.liunian') }}</strong>{{ tr(resolvedCurrentLiunian) }}</p>
                         <div v-if="shouldShowBaziSectionSkeleton('current_liunian')" class="bazi-section-skeleton"><i></i><i></i></div>
                         <div v-if="feedbackCorrections.current_dayun || feedbackCorrections.current_liunian" class="rpt-feedback">
                             <div class="rpt-feedback-head">
                                 <span>{{ t('bazi.jinnang.feedback') }}</span>
                                 <span v-if="feedbackCorrectionDate" class="rpt-feedback-date">{{ feedbackCorrectionDate }}</span>
                             </div>
-                            <p v-if="feedbackCorrections.current_dayun" class="rpt-prose"><strong>{{ leadLabel('bazi.jinnang.dayunFix') }}</strong>{{ feedbackCorrections.current_dayun }}</p>
-                            <p v-if="feedbackCorrections.current_liunian" class="rpt-prose"><strong>{{ leadLabel('bazi.jinnang.liunianFix') }}</strong>{{ feedbackCorrections.current_liunian }}</p>
+                            <p v-if="feedbackCorrections.current_dayun" class="rpt-prose"><strong>{{ leadLabel('bazi.jinnang.dayunFix') }}</strong>{{ tr(feedbackCorrections.current_dayun) }}</p>
+                            <p v-if="feedbackCorrections.current_liunian" class="rpt-prose"><strong>{{ leadLabel('bazi.jinnang.liunianFix') }}</strong>{{ tr(feedbackCorrections.current_liunian) }}</p>
                         </div>
                     </div>
                 </div>
@@ -1232,6 +1233,8 @@ import { getShenShaArray, getShenshaInfo, sortedShensha } from '../utils/baziShe
 import { resolveBaziInterpretation } from '../utils/baziInterpretation.mjs'
 import { baziInsightExplain } from '../i18n/content/baziInsightExplain.mjs'
 import { IMAGE_DIMENSION_LABELS_EN, IMAGE_PENALTY_LABELS_EN } from '../i18n/content/baziImageLabelsEn.mjs'
+import { GEJU_DESCRIPTIONS_EN } from '../i18n/content/baziGejuDescEn.mjs'
+import baziUserBlocks from '../../lib/i18n/baziUserBlocks.js'
 import { hasValidCalibration } from '../utils/buildCalibrationPrompt.mjs'
 import {
     buildLiuRiList,
@@ -1249,6 +1252,61 @@ const bookTitle = (title) => (isEnUi.value ? title : `《${title}》`)
 const quoteText = (text) => (isEnUi.value ? `“${text}”` : `「${text}」`)
 // 按引擎值查标签；查不到原样返回（引擎存库的中文）
 const insightLabel = (group, key, fallback = key) => baziInsightLabel(group, key, locale.value, fallback)
+
+// ── 英文界面：中文断语按需翻译（译文存在 bazi_detail.translations，见 lib/baziProfileTranslate.js）──
+// tr() 在渲染时被调用：命中译文就换成英文；没命中的中文句子先原样显示，攒一批后请求一次翻译。
+const HAS_CJK = /[\u3400-\u9fff]/
+const isTranslatingProfile = ref(false)
+const translateMisses = new Set()
+const translateAttempted = new Set()
+let translateTimer = 0
+const profileTranslationMap = computed(() => activeProfile.value?.bazi_detail?.translations?.['en-US']?.map || {})
+const tr = (text) => {
+    if (!isEnUi.value || !text) return text
+    const key = String(text).trim()
+    const hit = profileTranslationMap.value[key]
+    if (hit) return hit
+    if (HAS_CJK.test(key)) queueProfileTranslation(key)
+    return text
+}
+const queueProfileTranslation = (text) => {
+    const profileId = activeProfile.value?.id
+    if (!profileId || isGuest.value || isBaziLlmLoading.value) return
+    if (translateAttempted.has(`${profileId}\n${text}`)) return
+    translateMisses.add(text)
+    if (!translateTimer) translateTimer = window.setTimeout(runProfileTranslation, 80)
+}
+const runProfileTranslation = async () => {
+    translateTimer = 0
+    const profileId = activeProfile.value?.id
+    const texts = [...translateMisses]
+    translateMisses.clear()
+    if (!profileId || !texts.length || !isEnUi.value) return
+    texts.forEach(text => translateAttempted.add(`${profileId}\n${text}`))
+    isTranslatingProfile.value = true
+    try {
+        const accessToken = await getAccessToken()
+        if (!accessToken) return
+        const res = await fetch(apiPath('/api/bazi-profile-translate'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+            body: localeJson({ profileId, texts }),
+        })
+        const data = await res.json()
+        if (!res.ok || !data?.map) return
+        const current = profileDetailCache.value[profileId]
+        if (!current?.bazi_detail) return
+        const translations = { ...(current.bazi_detail.translations || {}), 'en-US': { ...(current.bazi_detail.translations?.['en-US'] || {}), map: data.map } }
+        profileDetailCache.value = {
+            ...profileDetailCache.value,
+            [profileId]: { ...current, bazi_detail: { ...current.bazi_detail, translations } },
+        }
+    } catch (error) {
+        console.warn('[bazi-profile-translate]', error)
+    } finally {
+        isTranslatingProfile.value = false
+    }
+}
 const i18nCtx = { t, te, get locale() { return locale.value } }
 const getFortuneStorage = () => (typeof window === 'undefined' ? null : window.localStorage)
 
@@ -1286,6 +1344,7 @@ const GEJU_DESCRIPTIONS = {
 };
 
 const getGejuDesc = (geju) => {
+    if (isEnUi.value && GEJU_DESCRIPTIONS_EN[geju]) return GEJU_DESCRIPTIONS_EN[geju];
     return GEJU_DESCRIPTIONS[geju] || '';
 };
 
@@ -2287,7 +2346,7 @@ const strengthPanelContent = computed(() => {
             sections: detail.user_sections.map(section => ({
                 key: section.key,
                 title: insightLabel('sectionTitle', section.title),
-                text: section.text,
+                text: tr(section.text),
                 scoreLabel: '',
             })),
         }
@@ -2299,7 +2358,7 @@ const strengthPanelContent = computed(() => {
             sections: detail.sections.map(section => ({
                 key: section.key,
                 title: insightLabel('sectionTitle', section.title),
-                text: section.text,
+                text: tr(section.text),
                 scoreLabel: formatStrengthPanelScore(section.score),
             })),
         }
@@ -2316,7 +2375,7 @@ const strengthPanelContent = computed(() => {
             .map((text, index) => ({
                 key: `fallback-${index}`,
                 title: t('bazi.insightPanel.basisN', { n: index + 1 }),
-                text,
+                text: tr(text),
                 scoreLabel: '',
             })),
     }
@@ -2498,7 +2557,7 @@ const gejuPanelContent = computed(() => {
     const climateAdjustment = climate && climate.status !== 'NOT_NEEDED'
         ? {
             title: insightLabel('climateStatus', climate.status, TIAOHOU_STATUS_LABELS[climate.status] || climate.status),
-            text: climate.explanation || climate.special_pattern_warning || t('bazi.insightPanel.climateIncluded')
+            text: tr(climate.explanation || climate.special_pattern_warning) || t('bazi.insightPanel.climateIncluded')
         }
         : null
     return {
@@ -2519,12 +2578,12 @@ const gejuPanelContent = computed(() => {
         resultClass: chengGeResult === 'FORMED' || chengGeResult === '成格' ? 'is-good' : (chengGeResult === 'BROKEN' || chengGeResult === '败格' ? 'is-bad' : 'is-wait'),
         gejuBasis: gejuBasisLabel(extraction?.basis) || gejuBasisLabel(gejuDetail.basis) || gejuDetail.basis || t('bazi.insightPanel.basisLabel.default'),
         gejuReason: gejuDetail.note || getGejuDesc(profile.geju),
-        judgeBase: finalPattern?.description || info.judgeBase || gejuDetail.note || getGejuDesc(finalPatternName),
+        judgeBase: tr(finalPattern?.description || info.judgeBase || gejuDetail.note) || getGejuDesc(finalPatternName),
         monthMergeLine: mergeInfo ? t('bazi.insightPanel.monthMerge', { zhi: symbolName(mergeInfo.originalZhi, locale.value), mergeType: symbolName(mergeInfo.mergeType, locale.value), element: symbolName(mergeInfo.resultElement, locale.value), gan: symbolName(mergeInfo.resultGan, locale.value) }) : '',
         extractionSteps: Array.isArray(extraction?.steps)
-            ? extraction.steps.map(step => ({ ...step, label: insightLabel('stepLabel', step.key, step.label) }))
+            ? extraction.steps.map(step => ({ ...step, label: insightLabel('stepLabel', step.key, step.label), value: tr(step.value) }))
             : [],
-        chengGeReason: chengGeResult === 'PENDING' || chengGeResult === '待定' ? fallbackReason : (affection?.text || chenggeDetail.chengGeReason || fallbackReason),
+        chengGeReason: chengGeResult === 'PENDING' || chengGeResult === '待定' ? fallbackReason : (tr(affection?.text || chenggeDetail.chengGeReason) || fallbackReason),
         evaluationPairs: [
             goodEvil?.god_type ? { label: '善恶', value: PATTERN_GOD_TYPE_LABELS[goodEvil.god_type] || goodEvil.god_type } : null,
             goodEvil?.strategy ? { label: '用法', value: PATTERN_STRATEGY_LABELS[goodEvil.strategy] || goodEvil.strategy } : null,
@@ -2536,22 +2595,22 @@ const gejuPanelContent = computed(() => {
         xianShen,
         verdict: detail.favorable_verdict || '需结合全盘喜忌继续细断。',
         headlineStatement: pattern?.traits?.source_backed
-            ? (pattern.traits.source_excerpt || '')
+            ? tr(pattern.traits.source_excerpt || '')
             : getGejuDesc(finalPatternName),
         sourceLimited,
         sourceMeta: pattern?.traits?.source_backed
             ? {
-                title: pattern.traits.source_title || pattern.traits.statement_source || '',
-                excerpt: pattern.traits.source_excerpt || '',
+                title: tr(pattern.traits.source_title || pattern.traits.statement_source || ''),
+                excerpt: tr(pattern.traits.source_excerpt || ''),
                 ref: pattern.traits.source_ref || '',
                 coveredFields: pattern.traits.covered_fields || [],
                 unsupportedFields: pattern.traits.unsupported_fields || []
             }
             : null,
-        personality: normalizeTraitItems(pattern?.traits?.personality, sourceLimited ? [] : info.personality),
-        goodFor: normalizeTraitItems(pattern?.traits?.career_wealth, sourceLimited ? [] : info.goodFor),
-        relationshipHealth: normalizeTraitItems(pattern?.traits?.relationship_health),
-        watchOut: normalizeTraitItems(pattern?.traits?.failure_warning, sourceLimited ? [] : info.watchOut)
+        personality: normalizeTraitItems(pattern?.traits?.personality, sourceLimited ? [] : info.personality).map(tr),
+        goodFor: normalizeTraitItems(pattern?.traits?.career_wealth, sourceLimited ? [] : info.goodFor).map(tr),
+        relationshipHealth: normalizeTraitItems(pattern?.traits?.relationship_health).map(tr),
+        watchOut: normalizeTraitItems(pattern?.traits?.failure_warning, sourceLimited ? [] : info.watchOut).map(tr)
     }
 })
 
@@ -2577,7 +2636,7 @@ function buildImageDecision(candidate) {
     return {
         statusText,
         detailText: parts.join(t('bazi.insightPanel.image.sep')),
-        reasonText: candidate.override_veto_reason || candidate.override_reason || '',
+        reasonText: tr(candidate.override_veto_reason || candidate.override_reason || ''),
         reasonLabel: candidate.override_veto_reason ? t('bazi.insightPanel.image.reasonVeto') : t('bazi.insightPanel.image.reasonOverride'),
     }
 }
@@ -2653,6 +2712,14 @@ const formatShenWithGan = (shen) => {
     return gan ? `${gan}·${name}` : name
 }
 
+// 四句断语按存库的结构化字段现拼（与引擎同一份模板），旧档案也拿到修正后的句子，英文直接出英文
+const rebuiltUserBlocks = computed(() => {
+    const detail = activeProfile.value?.bazi_detail
+    const input = baziUserBlocks.userBlocksInputFromDetail(detail, activeProfile.value)
+    if (!input) return null
+    return baziUserBlocks.buildUserBlocks(input, { locale: locale.value, name: (zh) => symbolName(zh, locale.value) })
+})
+
 const fiveShenProfile = computed(() => {
     const detail = activeProfile.value?.bazi_detail
     if (!detail?.five_shens) return null
@@ -2665,7 +2732,7 @@ const fiveShenProfile = computed(() => {
         ji: fs.ji || [],
         chou: fs.chou || [],
         xian: fs.xian || [],
-        userBlocks: detail.user_blocks || null,
+        userBlocks: rebuiltUserBlocks.value || detail.user_blocks || null,
     }
 })
 
@@ -2709,8 +2776,8 @@ const tiaohouPanelContent = computed(() => {
         primary: formatTiaohouGods(detail.primary_gods),
         secondary: formatTiaohouGods(detail.secondary_gods),
         avoid: formatTiaohouGods(detail.avoid_gods),
-        explanation: detail.explanation || t('bazi.jinnang.climateFallback'),
-        warning: detail.special_pattern_warning || ''
+        explanation: tr(detail.explanation) || t('bazi.jinnang.climateFallback'),
+        warning: tr(detail.special_pattern_warning || '')
     }
 })
 

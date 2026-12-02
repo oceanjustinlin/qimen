@@ -104,6 +104,7 @@ export default {
     "yuanjuCore": "原局核心",
     "transit": "岁运推演",
     "aiWriting": "AI 生成中",
+    "translating": "翻译中",
     "feedback": "命主反馈纠偏",
     "dayun": "大运",
     "liunian": "流年",
