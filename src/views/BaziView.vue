@@ -721,13 +721,13 @@
                             <!-- sticky header -->
                             <div class="insight-sticky-head">
                                 <div class="drawer-head">
-                                    <div class="drawer-head-title">命局天机</div>
+                                    <div class="drawer-head-title">{{ t('bazi.insightPanel.title') }}</div>
                                     <button class="close-button" :title="t('common.close')" @click="activeInfoPanel = null">×</button>
                                 </div>
                                 <div class="insight-tab-bar" ref="insightTabBarRef">
-                                    <button class="insight-bazi-tab" :class="{ active: insightTab === 'strength' }" @click="insightTab = 'strength'">身强/身弱</button>
-                                    <button class="insight-bazi-tab" :class="{ active: insightTab === 'geju' }" @click="insightTab = 'geju'">格局判定</button>
-                                    <button class="insight-bazi-tab" :class="{ active: insightTab === 'explain' }" @click="insightTab = 'explain'">判定说明</button>
+                                    <button class="insight-bazi-tab" :class="{ active: insightTab === 'strength' }" @click="insightTab = 'strength'">{{ t('bazi.insightPanel.tabStrength') }}</button>
+                                    <button class="insight-bazi-tab" :class="{ active: insightTab === 'geju' }" @click="insightTab = 'geju'">{{ t('bazi.insightPanel.tabGeju') }}</button>
+                                    <button class="insight-bazi-tab" :class="{ active: insightTab === 'explain' }" @click="insightTab = 'explain'">{{ t('bazi.insightPanel.tabExplain') }}</button>
                                     <span class="insight-tab-ink" :style="{ transform: `translateX(${insightInkLeft}px)`, width: insightInkWidth + 'px', opacity: insightInkReady ? 1 : 0 }"></span>
                                 </div>
                             </div>
@@ -739,14 +739,14 @@
                                             <span class="strength-meter-label">{{ strengthPanelContent.meter.verdict }}</span>
                                             <span class="strength-meter-band">{{ strengthPanelContent.meter.label }}</span>
                                         </div>
-                                        <div class="strength-meter-track" aria-label="日主旺衰仪表盘">
+                                        <div class="strength-meter-track" :aria-label="t('bazi.insightPanel.meterAria')">
                                             <div class="strength-meter-fill" :style="{ width: `${strengthPanelContent.meter.percent}%` }"></div>
                                             <div class="strength-meter-thumb" :style="{ left: `${strengthPanelContent.meter.percent}%` }"></div>
                                         </div>
                                         <div class="strength-meter-axis">
-                                            <span>弱</span>
-                                            <span>中</span>
-                                            <span>强</span>
+                                            <span>{{ t('bazi.insightPanel.axisWeak') }}</span>
+                                            <span>{{ t('bazi.insightPanel.axisMid') }}</span>
+                                            <span>{{ t('bazi.insightPanel.axisStrong') }}</span>
                                         </div>
                                     </div>
                                     <div v-if="strengthPanelContent.sections.length" class="insight-prose-list">
@@ -767,13 +767,13 @@
                                     </div>
                                     <div class="insight-prose-list">
                                         <div class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">立格依据</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.basis') }}</span></div>
                                             <p class="insight-prose-main">{{ gejuPanelContent.gejuBasis }}</p>
                                             <p class="insight-prose-text">{{ gejuPanelContent.judgeBase }}</p>
                                             <div v-if="gejuPanelContent.monthMergeLine" class="geju-inline-note">{{ gejuPanelContent.monthMergeLine }}</div>
                                         </div>
                                         <div v-if="gejuPanelContent.extractionSteps.length" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">取格步骤</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.steps') }}</span></div>
                                             <div class="insight-step-list">
                                                 <div v-for="step in gejuPanelContent.extractionSteps" :key="step.key" class="insight-step-row">
                                                     <span class="insight-step-label">{{ step.label }}</span>
@@ -782,10 +782,10 @@
                                             </div>
                                         </div>
                                         <div v-if="gejuPanelContent.imageCandidate" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">形象校验</span></div>
-                                            <p class="insight-prose-main">{{ gejuPanelContent.imageCandidate.subtype }} · {{ gejuPanelContent.imageCandidate.match_score }}% · {{ gejuPanelContent.imageCandidate.decision.statusText }}</p>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.imageCheck') }}</span></div>
+                                            <p class="insight-prose-main">{{ symbolName(gejuPanelContent.imageCandidate.subtype, locale) }} · {{ gejuPanelContent.imageCandidate.match_score }}% · {{ gejuPanelContent.imageCandidate.decision.statusText }}</p>
                                             <p v-if="gejuPanelContent.imageCandidate.decision.detailText" class="insight-prose-text">{{ gejuPanelContent.imageCandidate.decision.detailText }}</p>
-                                            <p v-if="gejuPanelContent.imageCandidate.decision.reasonText" class="insight-prose-text">{{ gejuPanelContent.imageCandidate.decision.reasonLabel }}：{{ gejuPanelContent.imageCandidate.decision.reasonText }}</p>
+                                            <p v-if="gejuPanelContent.imageCandidate.decision.reasonText" class="insight-prose-text">{{ gejuPanelContent.imageCandidate.decision.reasonLabel }}{{ colon }}{{ gejuPanelContent.imageCandidate.decision.reasonText }}</p>
                                             <div v-if="gejuPanelContent.imageCandidate.dimensions.length" class="insight-step-list">
                                                 <div v-for="item in gejuPanelContent.imageCandidate.dimensions" :key="item.key" class="insight-step-row">
                                                     <span class="insight-step-label">{{ item.text }}</span>
@@ -801,24 +801,24 @@
                                             </div>
                                         </div>
                                         <div class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">顺逆与成败</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.chengbai') }}</span></div>
                                             <p class="insight-prose-main">{{ gejuPanelContent.chengGeStatus }}</p>
                                             <p class="insight-prose-text">{{ gejuPanelContent.chengGeReason }}</p>
                                         </div>
                                         <div v-if="gejuPanelContent.climateAdjustment" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">调候影响</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.climateImpact') }}</span></div>
                                             <p class="insight-prose-main">{{ gejuPanelContent.climateAdjustment.title }}</p>
                                             <p class="insight-prose-text">{{ gejuPanelContent.climateAdjustment.text }}</p>
                                         </div>
                                         <div v-if="gejuPanelContent.sourceMeta" class="insight-prose-item">
                                             <div class="insight-prose-head">
-                                                <span class="insight-prose-label">材料依据</span>
+                                                <span class="insight-prose-label">{{ t('bazi.insightPanel.source') }}</span>
                                                 <span v-if="gejuPanelContent.sourceMeta.title" class="insight-source-inline">{{ gejuPanelContent.sourceMeta.title }}</span>
                                             </div>
-                                            <p v-if="gejuPanelContent.sourceMeta.excerpt" class="insight-quote-line">「{{ gejuPanelContent.sourceMeta.excerpt }}」</p>
+                                            <p v-if="gejuPanelContent.sourceMeta.excerpt" class="insight-quote-line">{{ quoteText(gejuPanelContent.sourceMeta.excerpt) }}</p>
                                         </div>
                                         <div v-if="gejuPanelContent.personality.length" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">格局气质</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.temperament') }}</span></div>
                                             <div class="insight-step-list">
                                                 <div v-for="item in gejuPanelContent.personality" :key="item" class="insight-inline-row">
                                                     <span class="insight-inline-dot">—</span>
@@ -827,7 +827,7 @@
                                             </div>
                                         </div>
                                         <div v-if="gejuPanelContent.goodFor.length" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">适合方向</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.goodFor') }}</span></div>
                                             <div class="insight-step-list">
                                                 <div v-for="item in gejuPanelContent.goodFor" :key="item" class="insight-inline-row">
                                                     <span class="insight-inline-dot">—</span>
@@ -836,7 +836,7 @@
                                             </div>
                                         </div>
                                         <div v-if="gejuPanelContent.relationshipHealth.length" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">关系与身心节奏</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.relationship') }}</span></div>
                                             <div class="insight-step-list">
                                                 <div v-for="item in gejuPanelContent.relationshipHealth" :key="item" class="insight-inline-row">
                                                     <span class="insight-inline-dot">—</span>
@@ -845,7 +845,7 @@
                                             </div>
                                         </div>
                                         <div v-if="gejuPanelContent.watchOut.length" class="insight-prose-item">
-                                            <div class="insight-prose-head"><span class="insight-prose-label">注意事项</span></div>
+                                            <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.insightPanel.watchOut') }}</span></div>
                                             <div class="insight-step-list">
                                                 <div v-for="item in gejuPanelContent.watchOut" :key="item" class="insight-inline-row">
                                                     <span class="insight-inline-dot insight-dot-warn">—</span>
@@ -861,9 +861,9 @@
                                         <div v-for="section in explanationPanelContent.sections" :key="section.key" class="insight-prose-item">
                                             <div class="insight-prose-head">
                                                 <span class="insight-prose-label">{{ section.title }}</span>
-                                                <span v-if="section.source" class="insight-source-inline">《{{ section.source }}》</span>
+                                                <span v-if="section.source" class="insight-source-inline">{{ bookTitle(section.source) }}</span>
                                             </div>
-                                            <p v-if="section.quote" class="insight-quote-line">「{{ section.quote }}」</p>
+                                            <p v-if="section.quote" class="insight-quote-line">{{ quoteText(section.quote) }}</p>
                                             <div class="explain-paragraphs">
                                                 <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
                                             </div>
@@ -882,7 +882,7 @@
                         <div class="detail-drawer insight-detail-drawer scoring-detail-drawer bsheet-inner" @click.stop>
                             <div class="insight-sticky-head">
                                 <div class="drawer-head">
-                                    <div class="drawer-head-title">天机锦囊</div>
+                                    <div class="drawer-head-title">{{ t('bazi.jinnang.kicker') }}</div>
                                     <button class="close-button" :title="t('common.close')" @click="activeInfoPanel = null">×</button>
                                 </div>
                             </div>
@@ -890,7 +890,7 @@
                             <div class="insight-scroll-body">
                                 <div v-if="activeProfile.bazi_detail.decision_chain?.length" class="insight-prose-list scoring-prose-list">
                                     <div class="insight-prose-item scoring-overview-head scoring-section-heading">
-                                        <div class="insight-prose-head"><span class="insight-prose-label">喜用分析</span></div>
+                                        <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.jinnang.analysis') }}</span></div>
                                     </div>
                                     <div v-for="step in activeProfile.bazi_detail.decision_chain" :key="step.layer" class="insight-prose-item">
                                         <div class="insight-prose-head">
@@ -903,7 +903,7 @@
 
                                 <div v-if="scoringInfluenceRows.length" class="insight-prose-list scoring-prose-list">
                                     <div class="insight-prose-item scoring-overview-head scoring-section-heading">
-                                        <div class="insight-prose-head"><span class="insight-prose-label">五维影响概览</span></div>
+                                        <div class="insight-prose-head"><span class="insight-prose-label">{{ t('bazi.jinnang.influence') }}</span></div>
                                     </div>
                                     <div v-for="row in scoringInfluenceRows" :key="row.key" class="insight-prose-item scoring-prose-item">
                                         <div class="insight-prose-head">
@@ -964,31 +964,31 @@
                         <div class="detail-drawer insight-detail-drawer bsheet-inner" @click.stop>
                             <div class="drawer-head">
                                 <div>
-                                    <div class="section-kicker">调候诊断</div>
-                                    <h4>{{ tiaohouPanelContent.climateState }}</h4>
+                                    <div class="section-kicker">{{ t('bazi.insight.climate') }}</div>
+                                    <h4>{{ symbolName(tiaohouPanelContent.climateState, locale) }}</h4>
                                 </div>
                                 <button class="close-button" :title="t('common.close')" @click="activeInfoPanel = null">×</button>
                             </div>
                             <div class="tiaohou-modal-urgency-row">
-                                <span class="tiaohou-urgency" :class="tiaohouPanelContent.urgencyClass">{{ tiaohouPanelContent.urgency }}</span>
-                                <span class="tiaohou-urgency-label">调候紧迫度</span>
+                                <span class="tiaohou-urgency" :class="tiaohouPanelContent.urgencyClass">{{ symbolName(tiaohouPanelContent.urgency, locale) }}</span>
+                                <span class="tiaohou-urgency-label">{{ t('bazi.jinnang.urgency') }}</span>
                             </div>
                             <div class="tiaohou-god-grid tiaohou-modal-grid">
                                 <div class="tiaohou-god-cell">
-                                    <span>第一调候</span>
+                                    <span>{{ t('bazi.insight.primary') }}</span>
                                     <strong>{{ tiaohouPanelContent.primary }}</strong>
                                 </div>
                                 <div class="tiaohou-god-cell">
-                                    <span>辅助调候</span>
+                                    <span>{{ t('bazi.insight.secondary') }}</span>
                                     <strong>{{ tiaohouPanelContent.secondary }}</strong>
                                 </div>
                                 <div class="tiaohou-god-cell">
-                                    <span>慎见</span>
+                                    <span>{{ t('bazi.insight.avoid') }}</span>
                                     <strong>{{ tiaohouPanelContent.avoid }}</strong>
                                 </div>
                             </div>
                             <div class="geju-modal-block">
-                                <div class="geju-block-title">调候说明</div>
+                                <div class="geju-block-title">{{ t('bazi.jinnang.climateExplain') }}</div>
                                 <p class="geju-block-copy">{{ tiaohouPanelContent.explanation }}</p>
                             </div>
                             <div v-if="tiaohouPanelContent.warning" class="tiaohou-warning tiaohou-modal-warning">
@@ -1070,60 +1070,60 @@
                 <!-- 天机锦囊 -->
                 <div v-if="isBaziChartTab && shouldShowBaziInterpretationSection" class="rpt-section">
                     <div class="rpt-head">
-                        <span class="rpt-kicker">天机锦囊</span>
-                        <button class="info-button" title="查看用神决策链与四维剖析" @click="activeInfoPanel = 'scoring'">i</button>
+                        <span class="rpt-kicker">{{ t('bazi.jinnang.kicker') }}</span>
+                        <button class="info-button" :title="t('bazi.jinnang.infoTitle')" @click="activeInfoPanel = 'scoring'">i</button>
                     </div>
 
 
 
                     <!-- 五神横排 -->
                     <div v-if="fiveShenProfile" class="rpt-shen-line">
-                        <span class="rpt-shen-tag is-yong" :title="fiveShenProfile.yongConfidence === 'LOW' ? '五行中和，用神参考' : '命局核心用神'">
-                            <span class="rpt-shen-role">用神</span>
+                        <span class="rpt-shen-tag is-yong" :title="fiveShenProfile.yongConfidence === 'LOW' ? t('bazi.jinnang.yongLowTitle') : t('bazi.jinnang.yongTitle')">
+                            <span class="rpt-shen-role">{{ t('bazi.jinnang.role.yong') }}</span>
                             <span class="rpt-shen-val">{{ formatShenWithGan(fiveShenProfile.yong) }}</span>
-                            <span v-if="fiveShenProfile.yongConfidence === 'LOW'" class="rpt-shen-note">(参考)</span>
+                            <span v-if="fiveShenProfile.yongConfidence === 'LOW'" class="rpt-shen-note">{{ t('bazi.jinnang.refNote') }}</span>
                         </span>
                         <span v-if="fiveShenProfile.xi?.length" class="rpt-shen-tag is-xi">
-                            <span class="rpt-shen-role">喜神</span>
+                            <span class="rpt-shen-role">{{ t('bazi.jinnang.role.xi') }}</span>
                             <span class="rpt-shen-val">{{ fiveShenProfile.xi.map(formatShenWithGan).join(' · ') }}</span>
                         </span>
                         <span v-for="s in fiveShenProfile.ji" :key="'ji'+s" class="rpt-shen-tag is-ji">
-                            <span class="rpt-shen-role">忌神</span>
+                            <span class="rpt-shen-role">{{ t('bazi.jinnang.role.ji') }}</span>
                             <span class="rpt-shen-val">{{ formatShenWithGan(s) }}</span>
                         </span>
                         <span v-for="s in fiveShenProfile.chou" :key="'chou'+s" class="rpt-shen-tag is-chou">
-                            <span class="rpt-shen-role">仇神</span>
+                            <span class="rpt-shen-role">{{ t('bazi.jinnang.role.chou') }}</span>
                             <span class="rpt-shen-val">{{ formatShenWithGan(s) }}</span>
                         </span>
                     </div>
                     <div v-else class="rpt-shen-line">
                         <span class="rpt-shen-tag is-xi">
-                            <span class="rpt-shen-role">喜用神</span>
-                            <span class="rpt-shen-val favorable">{{ (activeProfile.favorable_elements || []).map(formatShenWithGan).join('、') || '-' }}</span>
+                            <span class="rpt-shen-role">{{ t('bazi.jinnang.role.xiyong') }}</span>
+                            <span class="rpt-shen-val favorable">{{ (activeProfile.favorable_elements || []).map(formatShenWithGan).join(listSep) || '-' }}</span>
                         </span>
                         <span class="rpt-shen-tag is-ji">
-                            <span class="rpt-shen-role">忌仇神</span>
-                            <span class="rpt-shen-val unfavorable">{{ (activeProfile.unfavorable_elements || []).map(formatShenWithGan).join('、') || '-' }}</span>
+                            <span class="rpt-shen-role">{{ t('bazi.jinnang.role.jichou') }}</span>
+                            <span class="rpt-shen-val unfavorable">{{ (activeProfile.unfavorable_elements || []).map(formatShenWithGan).join(listSep) || '-' }}</span>
                         </span>
                     </div>
 
                     <!-- 结构化断语 as flowing prose -->
                     <template v-if="fiveShenProfile?.userBlocks">
-                        <p class="rpt-prose"><strong class="rpt-lead-w">用神说明　</strong>{{ fiveShenProfile.userBlocks.yong_shen_text }}</p>
-                        <p class="rpt-prose"><strong class="rpt-lead-w">喜忌方向　</strong>{{ fiveShenProfile.userBlocks.xi_ji_text }}</p>
-                        <p class="rpt-prose"><strong class="rpt-lead-w">大运指引　</strong>{{ fiveShenProfile.userBlocks.dayun_guide }}</p>
-                        <p class="rpt-prose rpt-prose-warn"><strong class="rpt-lead-w">注意警示　</strong>{{ fiveShenProfile.userBlocks.avoid_text }}</p>
+                        <p class="rpt-prose"><strong class="rpt-lead-w">{{ leadLabel('bazi.jinnang.yongText') }}</strong>{{ fiveShenProfile.userBlocks.yong_shen_text }}</p>
+                        <p class="rpt-prose"><strong class="rpt-lead-w">{{ leadLabel('bazi.jinnang.xiJiText') }}</strong>{{ fiveShenProfile.userBlocks.xi_ji_text }}</p>
+                        <p class="rpt-prose"><strong class="rpt-lead-w">{{ leadLabel('bazi.jinnang.dayunGuide') }}</strong>{{ fiveShenProfile.userBlocks.dayun_guide }}</p>
+                        <p class="rpt-prose rpt-prose-warn"><strong class="rpt-lead-w">{{ leadLabel('bazi.jinnang.avoidText') }}</strong>{{ fiveShenProfile.userBlocks.avoid_text }}</p>
                     </template>
 
                     <!-- 原局核心 -->
                     <div class="rpt-sub">
-                        <span class="rpt-kicker-sm">原局核心</span>
-                        <span v-if="isBaziSectionLoading('yuanju_core')" class="bazi-stream-badge">AI 生成中</span>
+                        <span class="rpt-kicker-sm">{{ t('bazi.jinnang.yuanjuCore') }}</span>
+                        <span v-if="isBaziSectionLoading('yuanju_core')" class="bazi-stream-badge">{{ t('bazi.jinnang.aiWriting') }}</span>
                         <p v-if="resolvedYuanjuCore" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('yuanju_core') }" style="margin-top:8px;">{{ resolvedYuanjuCore }}</p>
                         <div v-if="shouldShowBaziSectionSkeleton('yuanju_core')" class="bazi-section-skeleton"><i></i><i></i><i></i></div>
                         <div v-if="feedbackCorrections.yuanju_core" class="rpt-feedback">
                             <div class="rpt-feedback-head">
-                                <span>命主反馈纠偏</span>
+                                <span>{{ t('bazi.jinnang.feedback') }}</span>
                                 <span v-if="feedbackCorrectionDate" class="rpt-feedback-date">{{ feedbackCorrectionDate }}</span>
                             </div>
                             <p class="rpt-prose">{{ feedbackCorrections.yuanju_core }}</p>
@@ -1132,19 +1132,19 @@
 
                     <!-- 岁运推演 -->
                     <div class="rpt-sub">
-                        <span class="rpt-kicker-sm">岁运推演</span>
-                        <span v-if="isBaziSectionLoading('current_dayun') || isBaziSectionLoading('current_liunian')" class="bazi-stream-badge">AI 生成中</span>
-                        <p v-if="resolvedCurrentDayun" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_dayun') }" style="margin-top:8px;"><strong class="rpt-run-label">大运</strong>{{ resolvedCurrentDayun }}</p>
+                        <span class="rpt-kicker-sm">{{ t('bazi.jinnang.transit') }}</span>
+                        <span v-if="isBaziSectionLoading('current_dayun') || isBaziSectionLoading('current_liunian')" class="bazi-stream-badge">{{ t('bazi.jinnang.aiWriting') }}</span>
+                        <p v-if="resolvedCurrentDayun" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_dayun') }" style="margin-top:8px;"><strong class="rpt-run-label">{{ t('bazi.jinnang.dayun') }}</strong>{{ resolvedCurrentDayun }}</p>
                         <div v-if="shouldShowBaziSectionSkeleton('current_dayun')" class="bazi-section-skeleton"><i></i><i></i></div>
-                        <p v-if="resolvedCurrentLiunian" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_liunian') }"><strong class="rpt-run-label">流年</strong>{{ resolvedCurrentLiunian }}</p>
+                        <p v-if="resolvedCurrentLiunian" class="rpt-prose bazi-stream-prose" :class="{ streaming: isBaziSectionStreaming('current_liunian') }"><strong class="rpt-run-label">{{ t('bazi.jinnang.liunian') }}</strong>{{ resolvedCurrentLiunian }}</p>
                         <div v-if="shouldShowBaziSectionSkeleton('current_liunian')" class="bazi-section-skeleton"><i></i><i></i></div>
                         <div v-if="feedbackCorrections.current_dayun || feedbackCorrections.current_liunian" class="rpt-feedback">
                             <div class="rpt-feedback-head">
-                                <span>命主反馈纠偏</span>
+                                <span>{{ t('bazi.jinnang.feedback') }}</span>
                                 <span v-if="feedbackCorrectionDate" class="rpt-feedback-date">{{ feedbackCorrectionDate }}</span>
                             </div>
-                            <p v-if="feedbackCorrections.current_dayun" class="rpt-prose"><strong>大运修正　</strong>{{ feedbackCorrections.current_dayun }}</p>
-                            <p v-if="feedbackCorrections.current_liunian" class="rpt-prose"><strong>流年修正　</strong>{{ feedbackCorrections.current_liunian }}</p>
+                            <p v-if="feedbackCorrections.current_dayun" class="rpt-prose"><strong>{{ leadLabel('bazi.jinnang.dayunFix') }}</strong>{{ feedbackCorrections.current_dayun }}</p>
+                            <p v-if="feedbackCorrections.current_liunian" class="rpt-prose"><strong>{{ leadLabel('bazi.jinnang.liunianFix') }}</strong>{{ feedbackCorrections.current_liunian }}</p>
                         </div>
                     </div>
                 </div>
@@ -1183,7 +1183,7 @@
 import { ref, reactive, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { interactionLabel, symbolLabel, symbolName } from '../i18n/domainLabels.mjs'
+import { baziInsightLabel, interactionLabel, symbolLabel, symbolName } from '../i18n/domainLabels.mjs'
 import { localizeApiError, localeJson, withLocaleQuery } from '../i18n/requestLocale.mjs'
 import { contentLocaleOf } from '../i18n/index.mjs'
 import { contextFieldLabel, contextFieldPlaceholder, contextOptionLabel, monthlySectionTitle, noteCategoryLabel, noteImpactLabel, profileSectionTitle } from '../i18n/notesLabels.mjs'
@@ -1230,6 +1230,8 @@ import {
 } from '../utils/baziLocalMatrix.mjs'
 import { getShenShaArray, getShenshaInfo, sortedShensha } from '../utils/baziShensha.mjs'
 import { resolveBaziInterpretation } from '../utils/baziInterpretation.mjs'
+import { baziInsightExplain } from '../i18n/content/baziInsightExplain.mjs'
+import { IMAGE_DIMENSION_LABELS_EN, IMAGE_PENALTY_LABELS_EN } from '../i18n/content/baziImageLabelsEn.mjs'
 import { hasValidCalibration } from '../utils/buildCalibrationPrompt.mjs'
 import {
     buildLiuRiList,
@@ -1239,6 +1241,14 @@ import {
 const router = useRouter()
 const route = useRoute()
 const { t, te, locale } = useI18n()
+const isEnUi = computed(() => locale.value === 'en-US')
+const colon = computed(() => (isEnUi.value ? ': ' : '：'))
+const listSep = computed(() => (isEnUi.value ? ', ' : '、'))
+const leadLabel = (key) => (isEnUi.value ? `${t(key)}: ` : `${t(key)}　`)
+const bookTitle = (title) => (isEnUi.value ? title : `《${title}》`)
+const quoteText = (text) => (isEnUi.value ? `“${text}”` : `「${text}」`)
+// 按引擎值查标签；查不到原样返回（引擎存库的中文）
+const insightLabel = (group, key, fallback = key) => baziInsightLabel(group, key, locale.value, fallback)
 const i18nCtx = { t, te, get locale() { return locale.value } }
 const getFortuneStorage = () => (typeof window === 'undefined' ? null : window.localStorage)
 
@@ -2265,8 +2275,8 @@ const strengthPanelContent = computed(() => {
     const rawBasis = activeProfile.value.strength_basis || activeProfile.value.bazi_detail?.strength_basis || ''
     const meter = detail?.meter
         ? {
-            verdict: detail.meter.verdict || detail.verdict || activeProfile.value.strong_weak || '未定',
-            label: detail.meter.label || detail.band || '',
+            verdict: symbolName(detail.meter.verdict || detail.verdict || activeProfile.value.strong_weak, locale.value) || t('bazi.insightPanel.undetermined'),
+            label: symbolName(detail.meter.label || detail.band || '', locale.value),
             percent: Math.max(0, Math.min(100, ((Number(detail.meter.value) || 0) / (Number(detail.meter.max) || 10)) * 100)),
         }
         : null
@@ -2276,7 +2286,7 @@ const strengthPanelContent = computed(() => {
             meter,
             sections: detail.user_sections.map(section => ({
                 key: section.key,
-                title: section.title,
+                title: insightLabel('sectionTitle', section.title),
                 text: section.text,
                 scoreLabel: '',
             })),
@@ -2288,7 +2298,7 @@ const strengthPanelContent = computed(() => {
             meter,
             sections: detail.sections.map(section => ({
                 key: section.key,
-                title: section.title,
+                title: insightLabel('sectionTitle', section.title),
                 text: section.text,
                 scoreLabel: formatStrengthPanelScore(section.score),
             })),
@@ -2305,7 +2315,7 @@ const strengthPanelContent = computed(() => {
             .filter(Boolean)
             .map((text, index) => ({
                 key: `fallback-${index}`,
-                title: `依据 ${index + 1}`,
+                title: t('bazi.insightPanel.basisN', { n: index + 1 }),
                 text,
                 scoreLabel: '',
             })),
@@ -2380,6 +2390,16 @@ const IMAGE_PENALTY_LABELS = {
     TRANSFORM_QI_DAMAGED: '化气受到损伤',
 }
 
+// 英文界面优先用英文指标名；中文界面保留引擎给的 text
+const imageDimensionLabel = (key, text = '') => {
+    if (isEnUi.value && key && IMAGE_DIMENSION_LABELS_EN[key]) return IMAGE_DIMENSION_LABELS_EN[key]
+    return text || IMAGE_DIMENSION_LABELS[key] || key || ''
+}
+const imagePenaltyLabel = (key, text = '') => {
+    if (isEnUi.value && key && IMAGE_PENALTY_LABELS_EN[key]) return IMAGE_PENALTY_LABELS_EN[key]
+    return text || IMAGE_PENALTY_LABELS[key] || key || ''
+}
+
 const normalizeImageDimensions = (value) => {
     if (Array.isArray(value)) {
         return value.map((item, index) => {
@@ -2388,7 +2408,7 @@ const normalizeImageDimensions = (value) => {
             }
             return {
                 key: item.key || `dimension-${index}`,
-                text: item.text || IMAGE_DIMENSION_LABELS[item.key] || item.key || `指标 ${index + 1}`,
+                text: imageDimensionLabel(item.key, item.text) || t('bazi.insightPanel.metricN', { n: index + 1 }),
                 score: item.score ?? '',
                 max: item.max ?? '',
             }
@@ -2397,7 +2417,7 @@ const normalizeImageDimensions = (value) => {
     if (!value || typeof value !== 'object') return []
     return Object.entries(value).map(([key, score]) => ({
         key,
-        text: IMAGE_DIMENSION_LABELS[key] || key,
+        text: imageDimensionLabel(key),
         score,
         max: '',
     }))
@@ -2408,20 +2428,32 @@ const normalizeImagePenalties = (value) => {
     return value.map((item, index) => {
         if (!item || typeof item !== 'object') {
             const key = String(item ?? `penalty-${index}`)
-            return { key, text: IMAGE_PENALTY_LABELS[key] || key, score: '' }
+            return { key, text: imagePenaltyLabel(key), score: '' }
         }
         return {
             key: item.key || `penalty-${index}`,
-            text: item.text || IMAGE_PENALTY_LABELS[item.key] || item.key || `扣分项 ${index + 1}`,
+            text: imagePenaltyLabel(item.key, item.text) || t('bazi.insightPanel.penaltyN', { n: index + 1 }),
             score: item.score ?? '',
         }
     })
 }
 
 const formatImageMetric = (score, max = '') => {
-    const scoreText = typeof score === 'boolean' ? (score ? '是' : '否') : String(score ?? '')
+    const scoreText = typeof score === 'boolean' ? (score ? t('bazi.insightPanel.yes') : t('bazi.insightPanel.no')) : String(score ?? '')
     if (max === '' || max == null) return scoreText
     return `${Number(score) > 0 ? '+' : ''}${scoreText}/${max}`
+}
+
+const patternStatusLabel = (result) => {
+    if (PATTERN_STATUS_LABELS[result]) return insightLabel('status', result)
+    if (result === '待定') return t('bazi.insightPanel.notFormed')
+    // 旧档案存的是中文状态名
+    const code = Object.keys(PATTERN_STATUS_LABELS).find(k => PATTERN_STATUS_LABELS[k] === result)
+    return code ? insightLabel('status', code) : result
+}
+const gejuBasisLabel = (basis) => {
+    if (!basis || !GEJU_BASIS_LABELS[basis]) return ''
+    return insightLabel('basisLabel', basis, GEJU_BASIS_LABELS[basis])
 }
 
 const gejuPanelContent = computed(() => {
@@ -2436,28 +2468,28 @@ const gejuPanelContent = computed(() => {
     const info = detail.geju_info || {}
     const mergeInfo = gejuDetail.monthMergeInfo || null
     const finalPattern = extraction?.final_pattern || null
-    const finalPatternName = finalPattern?.name || profile.geju || gejuDetail.geju || '未定格'
+    const finalPatternName = finalPattern?.name || profile.geju || gejuDetail.geju || t('bazi.insightPanel.noPattern')
     const imageAnalysis = detail.image_analysis || null
     const primaryCandidate = imageAnalysis?.primary_candidate || null
     const showImageCandidate = !!primaryCandidate && Number(primaryCandidate.match_score) >= 60
     const imageCandidate = showImageCandidate
         ? {
             ...primaryCandidate,
-            subtype: primaryCandidate.subtype || '特殊形象',
+            subtype: primaryCandidate.subtype || t('bazi.insightPanel.specialImage'),
             dimensions: normalizeImageDimensions(primaryCandidate.dimensions),
             penalties: normalizeImagePenalties(primaryCandidate.penalties),
             decision: buildImageDecision(primaryCandidate),
         }
         : null
-    const basePattern = extraction?.base_pattern || profile.geju || gejuDetail.geju || '未定格'
+    const basePattern = extraction?.base_pattern || profile.geju || gejuDetail.geju || t('bazi.insightPanel.noPattern')
     const chengGeResult = evaluation?.overall_status || chenggeDetail.chengGeResult || '待定'
-    const chengGeStatus = PATTERN_STATUS_LABELS[chengGeResult] || (chengGeResult === '待定' ? '未成格' : chengGeResult)
+    const chengGeStatus = patternStatusLabel(chengGeResult)
     const showChengGe = !!chenggeDetail.chengGe && chenggeDetail.chengGe !== finalPatternName && chengGeResult !== 'PENDING' && chengGeResult !== '待定'
     const yongShenTenGod = chenggeDetail.yongShenTenGod || info.yongShenTypical || ''
     const yongShenStem = chenggeDetail.yongShen || ''
     const yongShen = yongShenStem && yongShenTenGod ? `${yongShenTenGod}（${yongShenStem}）` : (yongShenStem || yongShenTenGod || info.yongShenTypical || '待定')
     const xianShen = chenggeDetail.xianShen || info.xianShenTypical || '待定'
-    const fallbackReason = `未成格，当前先按${finalPatternName || '主格'}常法参考，仍需结合全局配合与岁运再定。`
+    const fallbackReason = t('bazi.insightPanel.fallbackReason', { name: finalPatternName ? symbolName(finalPatternName, locale.value) : t('bazi.insightPanel.mainPattern') })
     const goodEvil = evaluation?.good_evil_flow || null
     const affection = evaluation?.affection_and_power || null
     const diseaseMedicine = evaluation?.disease_medicine || null
@@ -2465,14 +2497,14 @@ const gejuPanelContent = computed(() => {
     const sourceLimited = pattern?.traits?.source_limited === true
     const climateAdjustment = climate && climate.status !== 'NOT_NEEDED'
         ? {
-            title: TIAOHOU_STATUS_LABELS[climate.status] || climate.status,
-            text: climate.explanation || climate.special_pattern_warning || '此局调候已纳入格局评估。'
+            title: insightLabel('climateStatus', climate.status, TIAOHOU_STATUS_LABELS[climate.status] || climate.status),
+            text: climate.explanation || climate.special_pattern_warning || t('bazi.insightPanel.climateIncluded')
         }
         : null
     return {
         title: showChengGe ? `${finalPatternName} · ${chenggeDetail.chengGe}` : finalPatternName,
         strongWeak: profile.strong_weak || '未定',
-        baseGeju: finalPatternName,
+        baseGeju: symbolName(finalPatternName, locale.value),
         basePattern,
         imageCandidate,
         imageHeadline: imageCandidate
@@ -2480,16 +2512,18 @@ const gejuPanelContent = computed(() => {
                 ? t('bazi.insight.imageMatch', { score: imageCandidate.match_score })
                 : t('bazi.insight.leaning', { name: symbolName(imageCandidate.subtype, locale.value), score: imageCandidate.match_score }))
             : '',
-        chengGe: chenggeDetail.chengGe || finalPatternName || '待定',
+        chengGe: symbolName(chenggeDetail.chengGe || finalPatternName, locale.value) || t('bazi.insightPanel.status.PENDING'),
         chengGeResult,
         chengGeStatus,
         showChengGe,
         resultClass: chengGeResult === 'FORMED' || chengGeResult === '成格' ? 'is-good' : (chengGeResult === 'BROKEN' || chengGeResult === '败格' ? 'is-bad' : 'is-wait'),
-        gejuBasis: GEJU_BASIS_LABELS[extraction?.basis] || GEJU_BASIS_LABELS[gejuDetail.basis] || gejuDetail.basis || '月令取格',
+        gejuBasis: gejuBasisLabel(extraction?.basis) || gejuBasisLabel(gejuDetail.basis) || gejuDetail.basis || t('bazi.insightPanel.basisLabel.default'),
         gejuReason: gejuDetail.note || getGejuDesc(profile.geju),
         judgeBase: finalPattern?.description || info.judgeBase || gejuDetail.note || getGejuDesc(finalPatternName),
-        monthMergeLine: mergeInfo ? `${mergeInfo.originalZhi}参与${mergeInfo.mergeType}，化${mergeInfo.resultElement}，以${mergeInfo.resultGan}为月令主气。` : '',
-        extractionSteps: Array.isArray(extraction?.steps) ? extraction.steps : [],
+        monthMergeLine: mergeInfo ? t('bazi.insightPanel.monthMerge', { zhi: symbolName(mergeInfo.originalZhi, locale.value), mergeType: symbolName(mergeInfo.mergeType, locale.value), element: symbolName(mergeInfo.resultElement, locale.value), gan: symbolName(mergeInfo.resultGan, locale.value) }) : '',
+        extractionSteps: Array.isArray(extraction?.steps)
+            ? extraction.steps.map(step => ({ ...step, label: insightLabel('stepLabel', step.key, step.label) }))
+            : [],
         chengGeReason: chengGeResult === 'PENDING' || chengGeResult === '待定' ? fallbackReason : (affection?.text || chenggeDetail.chengGeReason || fallbackReason),
         evaluationPairs: [
             goodEvil?.god_type ? { label: '善恶', value: PATTERN_GOD_TYPE_LABELS[goodEvil.god_type] || goodEvil.god_type } : null,
@@ -2521,46 +2555,30 @@ const gejuPanelContent = computed(() => {
     }
 })
 
-const IMAGE_TREATMENT_LABEL = {
-    LEAK_EXCESS: '泄秀',
-    RESTRAIN_BALANCED_EXCESS: '制衡',
-    SUPPORT_ROOTED_WEAK: '扶弱',
-    REMOVE_ROOTLESS_WEAK: '去寡',
-    FOLLOW_CLEAR_BODY: '顺势',
-    DESCRIPTIVE_ONLY: '仅展示',
-    FOLLOW_FORCE: '顺势',
-    TRANSFORM_FORCE: '化气',
-}
-
-const IMAGE_DIMENSION_LABEL = {
-    geju: '格局',
-    yongshen: '用神',
-    xiji: '喜忌',
-    strength_semantic: '旺衰语义',
-}
-
 function buildImageDecision(candidate) {
-    if (!candidate) return { statusText: '', detailText: '', reasonText: '', reasonLabel: '依据' }
+    if (!candidate) return { statusText: '', detailText: '', reasonText: '', reasonLabel: t('bazi.insightPanel.image.reasonDefault') }
     const hasVeto = !!candidate.override_veto_reason
     const scope = candidate.override_scope
     const isOverride = ['full', 'xiji_yongshen', 'yongshen_only'].includes(scope)
         || (scope == null && candidate.override_normal_pattern)
     const isDisplayOnly = scope === 'display_only' || scope === 'none'
     const statusText = hasVeto
-        ? '候选被挡下'
-        : (isOverride ? '已主导取用' : (isDisplayOnly ? '仅展示' : '未主导取用'))
-    const strategy = IMAGE_TREATMENT_LABEL[candidate.treatment] || candidate.treatment || ''
+        ? t('bazi.insightPanel.image.blocked')
+        : (isOverride ? t('bazi.insightPanel.image.override') : (isDisplayOnly ? t('bazi.insightPanel.image.displayOnly') : t('bazi.insightPanel.image.notOverride')))
+    const strategy = candidate.treatment
+        ? insightLabel('imageTreatment', candidate.treatment)
+        : ''
     const affected = (candidate.affected_dimensions || [])
-        .map(item => IMAGE_DIMENSION_LABEL[item] || item)
-        .join('、')
+        .map(item => insightLabel('imageDimension', item))
+        .join(t('bazi.insightPanel.image.listSep'))
     const parts = []
-    if (strategy) parts.push(`取用策略：${strategy}`)
-    if (affected) parts.push(`影响：${affected}`)
+    if (strategy) parts.push(t('bazi.insightPanel.image.strategy', { v: strategy }))
+    if (affected) parts.push(t('bazi.insightPanel.image.affected', { v: affected }))
     return {
         statusText,
-        detailText: parts.join('；'),
+        detailText: parts.join(t('bazi.insightPanel.image.sep')),
         reasonText: candidate.override_veto_reason || candidate.override_reason || '',
-        reasonLabel: candidate.override_veto_reason ? '未主导原因' : '主导依据',
+        reasonLabel: candidate.override_veto_reason ? t('bazi.insightPanel.image.reasonVeto') : t('bazi.insightPanel.image.reasonOverride'),
     }
 }
 
@@ -2631,7 +2649,8 @@ const shenToGanMap = computed(() => {
 const formatShenWithGan = (shen) => {
     if (!shen) return ''
     const gan = shenToGanMap.value[shen]
-    return gan ? `${gan}·${shen}` : shen
+    const name = symbolName(shen, locale.value)
+    return gan ? `${gan}·${name}` : name
 }
 
 const fiveShenProfile = computed(() => {
@@ -2650,21 +2669,15 @@ const fiveShenProfile = computed(() => {
     }
 })
 
-const SCORING_DIMENSION_LABELS = [
-    ['tiaohou', '调候'],
-    ['geju', '格局'],
-    ['fuyi', '扶抑'],
-    ['bingyao', '病药'],
-    ['tongguan', '通关']
-]
+const SCORING_DIMENSION_KEYS = ['tiaohou', 'geju', 'fuyi', 'bingyao', 'tongguan']
 
 const buildScoringInfluenceRows = (profile, breakdown = {}) => {
     if (!profile) return []
     const roleGroups = [
-        { role: '用神', roleKey: 'yong', items: profile.yong ? [profile.yong] : [] },
-        { role: '喜神', roleKey: 'xi', items: profile.xi || [] },
-        { role: '忌神', roleKey: 'ji', items: profile.ji || [] },
-        { role: '仇神', roleKey: 'chou', items: profile.chou || [] }
+        { role: t('bazi.jinnang.role.yong'), roleKey: 'yong', items: profile.yong ? [profile.yong] : [] },
+        { role: t('bazi.jinnang.role.xi'), roleKey: 'xi', items: profile.xi || [] },
+        { role: t('bazi.jinnang.role.ji'), roleKey: 'ji', items: profile.ji || [] },
+        { role: t('bazi.jinnang.role.chou'), roleKey: 'chou', items: profile.chou || [] }
     ]
     return roleGroups.flatMap(group => group.items.map(shen => {
         const dims = breakdown?.[shen] || {}
@@ -2673,8 +2686,8 @@ const buildScoringInfluenceRows = (profile, breakdown = {}) => {
             role: group.role,
             roleKey: group.roleKey,
             name: formatShenWithGan(shen),
-            dimensions: SCORING_DIMENSION_LABELS
-                .map(([key, label]) => ({ key, label, value: Number(dims[key] || 0) }))
+            dimensions: SCORING_DIMENSION_KEYS
+                .map(key => ({ key, label: insightLabel('scoringDim', key), value: Number(dims[key] || 0) }))
                 .filter(dim => dim.value !== 0)
         }
     })).filter(row => row.dimensions.length)
@@ -2690,13 +2703,13 @@ const tiaohouPanelContent = computed(() => {
     if (!detail) return null
     const urgency = detail.urgency || '普通'
     return {
-        climateState: detail.climate_state || '气候未定',
+        climateState: detail.climate_state || t('bazi.jinnang.climateUnknown'),
         urgency,
         urgencyClass: urgency === '极急' ? 'is-high' : (urgency === '偏急' ? 'is-mid' : 'is-low'),
         primary: formatTiaohouGods(detail.primary_gods),
         secondary: formatTiaohouGods(detail.secondary_gods),
         avoid: formatTiaohouGods(detail.avoid_gods),
-        explanation: detail.explanation || '当前调候信息不足，需结合月令、透干与原局寒暖燥湿继续细看。',
+        explanation: detail.explanation || t('bazi.jinnang.climateFallback'),
         warning: detail.special_pattern_warning || ''
     }
 })
@@ -2707,45 +2720,7 @@ const strengthSummaryLine = computed(() => {
     return summary ? `强弱：${summary}` : `强弱：${activeProfile.value.strong_weak}`
 })
 
-const explanationPanelContent = computed(() => ({
-    summary: '强弱，是看日主站不站得住；格局，是看命局主轴落在哪里；成格，是看这个主轴能不能真正成立。三者合起来，才比较接近传统子平论命的次序。',
-    sections: [
-        {
-            key: 'strength',
-            title: '强弱说明',
-            source: '《子平真诠》《渊海子平》《滴天髓》',
-            quote: '《子平真诠》评注云：以月令用神为经，诸神为纬。',
-            paragraphs: [
-                '子平法论命，先看日主旺衰。因为身强身弱，不只是一个标签，而是后面判断喜忌、取用、格局高低的根基。若不先辨旺衰，就很难知道命局中的财、官、印、食，到底是助力，还是压力。',
-                '古人论命，重月令、重根气、重扶抑。《渊海子平》一路以时令旺衰为本，《滴天髓》又特别强调旺衰气势，不主张只看某一个五行多寡。',
-                '所以这里的程序判断，不是单纯数五行，而是按古法顺序来：先看月令得不得时，再看地支有没有根，再看天干有没有印比帮扶，最后综合落出身强、身中、身弱。',
-                '身强，通常表示日主自持力较足，抗压、执行、担当的力量更明显，但若失衡，也容易过刚、过满；身弱，则表示日主更需要环境扶助，感受性更强、反应更细，若配合得好，多见谨慎、细腻、知分寸，若失衡，则容易感到压力先到。这里的强弱，不是好坏之分，而是命局力量结构不同。'
-            ]
-        },
-        {
-            key: 'geju',
-            title: '格局说明',
-            source: '《子平真诠》',
-            quote: '《真诠》以月令为主，先定格局之所从来。',
-            paragraphs: [
-                '格局回答的不是你厉不厉害，而是这张命盘的主轴是什么。强弱是看日主能不能承受，格局是看命局主要围绕财、官、印、食，还是别的核心在运转。',
-                '关于格局，古法最重月令。徐乐吾评《子平真诠》时说，《真诠》以月令用神为经，诸神为纬，意思就是立格先抓月令，不是先看全盘哪颗星最显眼。',
-                '所以程序里先看月支主气，再看月令藏干是否透出、是否有合化变化，然后定出基础格局。这个阶段解决的是此局以什么立名。'
-            ]
-        },
-        {
-            key: 'chengge',
-            title: '成格说明',
-            source: '《子平真诠》',
-            quote: '子平论格，不独看其名，更重成败得失。',
-            paragraphs: [
-                '但立格不等于成格。立格，是先把命局的骨架找出来；成格，是再看这个骨架有没有真正立住。',
-                '同样是财格，有的财能生官，有的财反被争夺；同样是官格，有的官印相生，有的则官杀混杂。程序因此还会继续判断：这个格有没有根气、有没有生扶、有没有破坏、有没有配合。',
-                '若条件齐备，就更接近成格；若主轴虽在，但配合未足，就会显示待定或未成格。成格与否，不是把人硬分成高低，而是看这张盘的结构是否完整、力量是否顺畅。成格，多表示优势更容易稳定发挥；未成格，则表示方向已经有了，但现实表现更依赖后天选择与岁运配合。'
-            ]
-        }
-    ]
-}))
+const explanationPanelContent = computed(() => baziInsightExplain(locale.value))
 
 const insightPanelTitle = computed(() => {
     if (insightTab.value === 'strength') return activeProfile.value?.strong_weak || '强弱'
