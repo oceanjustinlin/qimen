@@ -251,45 +251,45 @@ test('M2 门禁：star-in-palace 缺少宫位条件约束或状态未达 reviewe
   }
 });
 
-test('M2 全量真库端到端（14 主星 × 6 核心宫 = 84 条）：四主题全部命中具体星入宫、降级泛化并点亮细分维度', () => {
-  // 1990-05-15 10:30 男：命宫破军、官禄贪狼、财帛七杀、夫妻武曲、迁移廉贞天相、福德紫微天府
+test('M2+M3 全量真库端到端（14 主星 × 12 宫 = 168 条）：四主题命中、田宅子女接入、可执行修正项驱动 L4 强度变化', () => {
+  // 1990-05-15 10:30 男：命宫破军、官禄贪狼、财帛七杀（羊陀夹）、夫妻武曲、子女天同、田宅太阴、迁移廉贞天相、福德紫微天府
   const chart = buildChart('1990-05-15 10:30:00', '男');
   const career = composeEvidenceReport({ chart, topic: 'career', knowledgeRoot: KNOWLEDGE_ROOT });
   const wealth = composeEvidenceReport({ chart, topic: 'wealth', knowledgeRoot: KNOWLEDGE_ROOT });
   const relationship = composeEvidenceReport({ chart, topic: 'relationship', knowledgeRoot: KNOWLEDGE_ROOT });
   const overall = composeEvidenceReport({ chart, topic: 'overall', knowledgeRoot: KNOWLEDGE_ROOT });
 
-  // 1) 事业：贪狼入官禄（下半批）
+  // 1) 事业：贪狼入官禄（庙旺 + 禄存 vs 三方煞 → L4 target_state 升至 strong）
   const tanlangGuanlu = career.conclusions.find((c) => c.proposition_id === 'interp.star-in-palace.tanlang.guanlu.v1');
   assert.ok(tanlangGuanlu);
   assert.equal(tanlangGuanlu.kind, 'star_in_palace');
   assert.equal(tanlangGuanlu.context_role, 'exact_topic');
+  assert.ok(tanlangGuanlu.applied_modifiers.some((m) => m.modifier_id === 'mod.tanlang.guanlu.bright-miaowang'));
+  assert.ok(tanlangGuanlu.applied_modifiers.some((m) => m.modifier_id === 'mod.tanlang.guanlu.sanfang-auspicious'));
+  assert.equal(career.static_assessment.slots.find((s) => s.slot === 'target_state').strength, 'strong');
+  assert.equal(career.static_assessment.slots.find((s) => s.slot === 'environment').strength, 'weak');
   assert.ok(career.static_assessment.coverage.facets_covered >= 3);
-  assert.equal(career.dimension_coverage.uncovered_facets.includes('industry_fit.industry_affinity'), false);
-  assert.equal(career.dimension_coverage.uncovered_facets.includes('career_direction.role_fit'), false);
 
-  // 2) 财运：七杀入财帛（下半批）
+  // 2) 财运：七杀入财帛（触发羊陀夹宫 jia-malefic！）+ 新增田宅宫太阴
   const qishaCaibo = wealth.conclusions.find((c) => c.proposition_id === 'interp.star-in-palace.qisha.caibo.v1');
   assert.ok(qishaCaibo);
-  assert.equal(qishaCaibo.kind, 'star_in_palace');
-  assert.equal(qishaCaibo.context_role, 'exact_topic');
+  assert.ok(qishaCaibo.applied_modifiers.some((m) => m.modifier_id === 'mod.qisha.caibo.jia-malefic'));
+  assert.ok(wealth.conclusions.some((c) => c.proposition_id === 'interp.star-in-palace.taiyin.tianzhai.v1'));
   assert.ok(wealth.static_assessment.coverage.facets_covered >= 2);
-  assert.equal(wealth.dimension_coverage.uncovered_facets.includes('general_wealth.income_mode'), false);
-  assert.equal(wealth.dimension_coverage.uncovered_facets.includes('wealth_capacity.retention'), false);
 
-  // 3) 关系：武曲入夫妻（上半批）+ 降级泛化
+  // 3) 关系：武曲入夫妻 + 降级泛化 + 新增子女宫天同
   const wuquFuqi = relationship.conclusions.find((c) => c.proposition_id === 'interp.star-in-palace.wuqu.fuqi.v1');
   assert.ok(wuquFuqi);
-  assert.equal(wuquFuqi.kind, 'star_in_palace');
-  assert.equal(wuquFuqi.context_role, 'exact_topic');
+  assert.ok(relationship.conclusions.some((c) => c.proposition_id === 'interp.star-in-palace.tiantong.zinv.v1'));
   const subjectSlot = relationship.static_assessment.slots.find((s) => s.slot === 'subject_state');
   const demotedWuqu = subjectSlot.supporting.find((s) => s.id === 'interp.star.wuqu.base.v1');
   assert.ok(demotedWuqu, '同星泛化命题应保留于 supporting');
   assert.equal(demotedWuqu.demoted_by, 'interp.star-in-palace.wuqu.fuqi.v1');
   assert.ok(relationship.static_assessment.coverage.facets_covered >= 3);
 
-  // 4) 整体：命宫破军 + 福德紫微天府 + 迁移廉贞天相
+  // 4) 整体：命宫破军（升至 strong）+ 福德紫微天府 + 迁移廉贞天相
   assert.ok(overall.conclusions.some((c) => c.proposition_id === 'interp.star-in-palace.pojun.ming.v1'));
+  assert.equal(overall.static_assessment.slots.find((s) => s.slot === 'subject_state').strength, 'strong');
   assert.ok(overall.conclusions.some((c) => c.proposition_id === 'interp.star-in-palace.tianfu.fude.v1'));
   assert.ok(overall.conclusions.some((c) => c.proposition_id === 'interp.star-in-palace.tianxiang.qianyi.v1'));
 

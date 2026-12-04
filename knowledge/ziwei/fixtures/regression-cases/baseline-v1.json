@@ -44,8 +44,8 @@
       "expected_conclusion_counts": {
         "overall": 15,
         "career": 18,
-        "wealth": 15,
-        "relationship": 13,
+        "wealth": 17,
+        "relationship": 14,
         "overall.annual_overview": 0
       }
     },
@@ -63,8 +63,8 @@
       "expected_conclusion_counts": {
         "overall": 13,
         "career": 16,
-        "wealth": 15,
-        "relationship": 15,
+        "wealth": 16,
+        "relationship": 17,
         "overall.annual_overview": 0
       }
     },
@@ -82,8 +82,8 @@
       "expected_conclusion_counts": {
         "overall": 14,
         "career": 17,
-        "wealth": 15,
-        "relationship": 12,
+        "wealth": 16,
+        "relationship": 13,
         "overall.annual_overview": 0
       }
     }
@@ -105,7 +105,7 @@
       "conflict_rate": 0
     },
     "p1": {
-      "reviewed_proposition_count": 107,
+      "reviewed_proposition_count": 191,
       "case_count": 5,
       "passed_case_count": 5,
       "interpretation_hit_rate": 1
@@ -113,7 +113,7 @@
     "reports": {
       "profile_count": 3,
       "report_count": 15,
-      "conclusion_count": 178,
+      "conclusion_count": 186,
       "no_evidence_conclusion_count": 0,
       "invalid_report_count": 0
     }

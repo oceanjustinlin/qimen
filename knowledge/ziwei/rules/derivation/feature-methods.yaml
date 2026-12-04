@@ -36,30 +36,30 @@
       "feature": "brightness_state",
       "school": "sanhe-core",
       "basis": "sourced_method",
-      "status": "pending_source",
-      "evidence": [],
+      "status": "reviewed",
+      "evidence": ["source.mingli-tianji.p51.brightness-scale"],
       "depends_on": ["ontology/stars.yaml#brightness_scale"],
-      "description": "把 CLI 亮度归一为有序等级（数值越大越亮）。等级顺序待原书摘录。"
+      "description": "把 CLI 亮度归一为有序等级（庙7>旺6>得5>利4>平3>不2>陷1）；与《命理天机》五级口径保守对齐，线上修正项仅使用庙旺（rank>=6）与落陷（rank<=1）。"
     },
     {
       "id": "method.feature.sanfang-aggregate.v1",
       "feature": "sanfang_aggregate",
       "school": "sanhe-core",
       "basis": "sourced_method",
-      "status": "pending_source",
-      "evidence": [],
+      "status": "reviewed",
+      "evidence": ["source.mingli-tianji.p51.star-groups-overview", "source.feixing-ziwei.p250.relations"],
       "depends_on": ["ontology/stars.yaml#groups"],
-      "description": "汇总某宫本宫、对宫、三合宫中的吉星、煞星、禄存、天马与生年四化，并保留所在宫和关系类型。星曜分组待原书摘录。"
+      "description": "汇总某宫本宫、对宫、三合宫中的六吉星、六煞星、禄存、天马与生年四化，并保留所在宫和关系类型。"
     },
     {
       "id": "method.feature.jia-palace.v1",
       "feature": "jia_palace",
       "school": "sanhe-core",
       "basis": "sourced_method",
-      "status": "pending_source",
-      "evidence": [],
+      "status": "reviewed",
+      "evidence": ["source.feixing-ziwei.p250.relations", "source.mingli-tianji.p51.jia-palace"],
       "depends_on": ["ontology/stars.yaml#pairs"],
-      "description": "识别成对星分居前后邻宫形成的夹宫。夹的定义见 p250，成对星清单待原书摘录。"
+      "description": "识别六对成对星（左右、昌曲、魁钺、羊陀、火铃、空劫）分居前后邻宫形成的辅/夹宫。"
     },
     {
       "id": "method.feature.flying-mutagen.v1",

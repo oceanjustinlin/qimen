@@ -64,7 +64,16 @@ test('特征方法全部登记，未补来源的方法保持 pending_source', ()
   const reviewed = [...methods.values()].filter((method) => method.status === 'reviewed');
   assert.deepEqual(
     reviewed.map((method) => method.feature).sort(),
-    ['overlay_map', 'palace_branch', 'palace_star_system', 'period_mutagen', 'relation_set'].sort(),
+    [
+      'brightness_state',
+      'jia_palace',
+      'overlay_map',
+      'palace_branch',
+      'palace_star_system',
+      'period_mutagen',
+      'relation_set',
+      'sanfang_aggregate',
+    ].sort(),
   );
   reviewed.filter((method) => method.basis === 'chart_fact').forEach((method) => {
     assert.equal(method.school, 'iztro-default', method.id);
@@ -75,19 +84,23 @@ test('reviewed 方法缺少来源或依赖未审核本体时拒绝加载', () =>
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ziwei-features-'));
   fs.cpSync(KNOWLEDGE_ROOT, root, { recursive: true });
   const methodsPath = path.join(root, 'rules', 'derivation', 'feature-methods.yaml');
+  const starsPath = path.join(root, 'ontology', 'stars.yaml');
   const original = JSON.parse(fs.readFileSync(methodsPath, 'utf8'));
 
-  const promoteSanfang = clone(original);
-  promoteSanfang.methods.find((m) => m.feature === 'sanfang_aggregate').status = 'reviewed';
-  fs.writeFileSync(methodsPath, JSON.stringify(promoteSanfang));
+  // 1) 无来源强行升 reviewed → 拒绝
+  const promoteFlying = clone(original);
+  promoteFlying.methods.find((m) => m.feature === 'flying_mutagen').status = 'reviewed';
+  fs.writeFileSync(methodsPath, JSON.stringify(promoteFlying));
   assert.throws(
     () => loadFeatureKnowledge({ knowledgeRoot: root }),
     (error) => error.code === 'FEATURE_METHOD_STATUS_INVALID',
   );
 
-  const sanfangWithSource = clone(promoteSanfang);
-  sanfangWithSource.methods.find((m) => m.feature === 'sanfang_aggregate').evidence = [VERIFIED_SOURCE];
-  fs.writeFileSync(methodsPath, JSON.stringify(sanfangWithSource));
+  // 2) 还原方法，但把 stars.yaml 降回 pending_source → 依赖未审核本体拒绝
+  fs.writeFileSync(methodsPath, JSON.stringify(original));
+  const pendingStars = JSON.parse(fs.readFileSync(starsPath, 'utf8'));
+  pendingStars.status = 'pending_source';
+  fs.writeFileSync(starsPath, JSON.stringify(pendingStars));
   assert.throws(
     () => loadFeatureKnowledge({ knowledgeRoot: root }),
     (error) => error.code === 'FEATURE_METHOD_STATUS_INVALID' && /依赖未审核/.test(error.message),
@@ -217,6 +230,9 @@ test('条件求值支持登记的操作符、绑定和取反', () => {
   assert.equal(hit({ all: [{ feature: 'sanfang_aggregate', palace: '命宫', path: 'malefic', operator: 'count_gte', value: 5 }] }), null);
   assert.ok(hit({ all: [{ feature: 'brightness_state', star: '破军', path: 'rank', operator: 'gte', value: 6 }] }));
   assert.ok(hit({ all: [{ feature: 'brightness_state', star: '太阳', path: 'rank', operator: 'lte', value: 1 }] }));
+  assert.ok(hit({ all: [{ feature: 'jia_palace', palace: '财帛宫', path: 'pairs', operator: 'contains', value: 'malefic' }] }));
+  assert.ok(hit({ all: [{ feature: 'jia_palace', palace: '财帛宫', path: 'pairs', operator: 'contains', value: 'qingyang-tuoluo' }] }));
+  assert.equal(hit({ all: [{ feature: 'jia_palace', palace: '财帛宫', path: 'pairs', operator: 'contains', value: 'auspicious' }] }), null);
   assert.ok(hit({ all: [{ feature: 'flying_mutagen', palace: '命宫', path: 'clash_palace', operator: 'equals', value: '疾厄宫' }] }));
   assert.deepEqual(hit({ all: [{ feature: 'empty_palace_borrow', palace: '命宫', operator: 'not_exists' }] }), []);
   assert.equal(hit({ not: { feature: 'palace_star_system', palace: '命宫', operator: 'exists' } }), null);
@@ -260,7 +276,7 @@ test('修正项按来源、方法状态和条件三道门禁求值', () => {
       },
       {
         id: 'mod.test.pending-feature',
-        when: { all: [{ feature: 'sanfang_aggregate', palace: '$matched_palace', path: 'malefic', operator: 'contains_any', value: ['地空', '地劫'] }] },
+        when: { all: [{ feature: 'flying_mutagen', palace: '$matched_palace', path: 'clash_palace', operator: 'equals', value: '疾厄宫' }] },
         effect: 'weaken',
         evidence: [VERIFIED_SOURCE],
       },
@@ -288,7 +304,7 @@ test('修正项按来源、方法状态和条件三道门禁求值', () => {
     evidence_ids: [VERIFIED_SOURCE],
   }]);
   assert.deepEqual(online.skipped, [
-    { modifier_id: 'mod.test.pending-feature', reason: 'feature_method_pending_source', details: ['sanfang_aggregate'] },
+    { modifier_id: 'mod.test.pending-feature', reason: 'feature_method_pending_source', details: ['flying_mutagen'] },
     { modifier_id: 'mod.test.unverified-source', reason: 'evidence_unverified', details: ['source.example.unverified'] },
     { modifier_id: 'mod.test.not-met', reason: 'condition_not_met' },
   ]);

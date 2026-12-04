@@ -196,8 +196,22 @@ function compactTopicConclusions(conclusions) {
     if (Array.isArray(out.matched_facts)) {
       out.matched_facts = out.matched_facts.map((f) => (f && typeof f === 'object' && f.fact_id ? f.fact_id : f));
     }
-    if (Array.isArray(out.applied_modifiers) && out.applied_modifiers.length === 0) delete out.applied_modifiers;
-    if (Array.isArray(out.skipped_modifiers) && out.skipped_modifiers.length === 0) delete out.skipped_modifiers;
+    if (Array.isArray(out.applied_modifiers)) {
+      if (out.applied_modifiers.length === 0) {
+        delete out.applied_modifiers;
+      } else {
+        out.applied_modifiers = out.applied_modifiers.map((m) => ({
+          id: m.modifier_id,
+          effect: m.effect,
+        }));
+      }
+    }
+    if (Array.isArray(out.skipped_modifiers)) {
+      // summary 模式省略未命中的 condition_not_met，仅保留方法待审/来源未核等门禁缺口
+      const nonTrivial = out.skipped_modifiers.filter((m) => m && m.reason !== 'condition_not_met');
+      if (nonTrivial.length === 0) delete out.skipped_modifiers;
+      else out.skipped_modifiers = nonTrivial;
+    }
     if (Array.isArray(out.dimensions) && out.dimensions.length === 0) delete out.dimensions;
     if (out.scope === 'natal') delete out.scope;
     if (out.risk === 'low') delete out.risk;
@@ -262,11 +276,31 @@ function summarizeZiwei(env) {
     trimmed = true;
   }
   if (Array.isArray(chart.periods)) {
+    const firstDecadalYear = new Map();
     for (const p of chart.periods) {
-      if (p && Array.isArray(p.dynamic_features)) {
+      if (!p || typeof p !== 'object') continue;
+      if (Array.isArray(p.dynamic_features)) {
         p.dynamic_features_summary = periodSummary(p.dynamic_features);
         delete p.dynamic_features;
         trimmed = true;
+      }
+      // dynamic_snapshots 与 decadal/yearly 的 stem_branch/life_palace_maps_to 完全重复
+      if (Array.isArray(p.dynamic_snapshots)) {
+        delete p.dynamic_snapshots;
+        trimmed = true;
+      }
+      // 同一大限的 role_to_natal 在连续多年完全相同：重复年份改为指向首次出现的年份
+      if (p.decadal && typeof p.decadal === 'object' && p.year !== undefined) {
+        const key = JSON.stringify(p.decadal);
+        if (firstDecadalYear.has(key)) {
+          p.decadal = {
+            same_as_year: firstDecadalYear.get(key),
+            stem_branch: p.decadal.stem_branch,
+          };
+          trimmed = true;
+        } else {
+          firstDecadalYear.set(key, p.year);
+        }
       }
     }
   }

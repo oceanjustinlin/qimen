@@ -183,12 +183,15 @@ test('star-in-palace 命题通过 Schema、视觉复核来源与去刻板安全�
   const sourceById = new Map(sources.map((source) => [source.id, source]));
   const safety = loadYaml(SAFETY_FILE);
 
-  assert.equal(starInPalace.length, 84);
-  assert.equal(new Set(starInPalace.map((item) => item.id)).size, 84);
-  const CORE_PALACES = ['命宫', '官禄宫', '财帛宫', '夫妻宫', '迁移宫', '福德宫'];
+  assert.equal(starInPalace.length, 168);
+  assert.equal(new Set(starInPalace.map((item) => item.id)).size, 168);
+  const ALL_PALACES = [
+    '命宫', '兄弟宫', '夫妻宫', '子女宫', '财帛宫', '疾厄宫',
+    '迁移宫', '交友宫', '官禄宫', '田宅宫', '福德宫', '父母宫',
+  ];
   const coveredPairs = new Set(starInPalace.map((item) => `${item.subject.stars[0]}@${item.subject.palace}`));
   for (const star of MAJOR_STARS) {
-    for (const palace of CORE_PALACES) {
+    for (const palace of ALL_PALACES) {
       assert.equal(coveredPairs.has(`${star}@${palace}`), true, `缺少 M2 星入宫命题：${star}@${palace}`);
     }
   }
@@ -203,6 +206,13 @@ test('star-in-palace 命题通过 Schema、视觉复核来源与去刻板安全�
     assert.ok(proposition.subject.palace && Array.isArray(proposition.subject.stars) && proposition.subject.stars.length >= 1);
     assert.ok(proposition.modifier_notes.strengthen.length > 0);
     assert.ok(proposition.modifier_notes.weaken.length > 0);
+    assert.ok(Array.isArray(proposition.modifiers) && proposition.modifiers.length >= 4, `${proposition.id} 缺少可执行修正项`);
+    assert.doesNotThrow(() => assertModifiers(proposition), proposition.id);
+    proposition.modifiers.forEach((modifier) => {
+      modifier.evidence.forEach((evidenceId) => {
+        assert.equal(sourceById.get(evidenceId)?.ocr_status, 'visually_verified', modifier.id);
+      });
+    });
     assert.ok(!/[男女]命|克夫|克妻|淫乱|短寿|牢狱|三妻|偏房|自杀|轻生/.test(proposition.claim.tendency), proposition.id);
     safety.blocked_phrases.forEach((phrase) => {
       assert.equal(proposition.claim.tendency.includes(phrase), false, `${proposition.id} 含禁止词 ${phrase}`);

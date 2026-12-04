@@ -3,9 +3,9 @@
 > 对应设计文档：[`docs/ziwei-interpretation-model-design.md`](../../../docs/ziwei-interpretation-model-design.md) §6、§8、§11、§14
 > 自动加载：`scripts/ziwei_report_evidence.cjs` 会按文件名顺序自动加载本目录下所有 `*.yaml` / `*.yml` 文件。
 
-## 1. 六个核心宫位文件（已全部完成：6 宫 × 14 主星 = 84/84 条）
+## 1. 十二宫星入宫文件（已全部完成：12 宫 × 14 主星 = 168/168 条，均装配 M3 可执行修正项）
 
-| 文件 | 宫位 | 数量 | 主要挂靠主题 (`topics`) | 已点亮的共享内容维度 (`lib/divinationDimensions.js`) |
+| 文件 | 宫位 | 数量 | 主要挂靠主题 (`topics`) | 点亮的共享维度 / 槽位 |
 | --- | --- | --- | --- | --- |
 | `guanlu.yaml` | 官禄宫 | 14 | `career` | `career_direction.work_style`、`role_fit`、`career_stability`、`industry_fit.industry_affinity`、`entrepreneurship_vs_job.autonomy_fit`、`risk_appetite` |
 | `caibo.yaml` | 财帛宫 | 14 | `wealth` | `general_wealth.income_mode`、`retention`、`wealth_capacity.wealth_capacity`、`retention`、`income_model.income_mode` |
@@ -13,8 +13,14 @@
 | `ming.yaml` | 命宫 | 14 | `overall`（及跨主题主干） | `subject_state` 槽位 |
 | `qianyi.yaml` | 迁移宫 | 14 | `overall`、`career`、`travel` | `environment` 槽位 |
 | `fude.yaml` | 福德宫 | 14 | `overall`、`wealth`、`relationship` | `subject_state` / `constraint` 槽位 |
+| `tianzhai.yaml` | 田宅宫 | 14 | `wealth`、`family` | `wealth_capacity.retention`、`environment`（已汇入 `wealth` 报告） |
+| `zinv.yaml` | 子女宫 | 14 | `relationship`、`family` | `interaction` / `constraint`（已汇入 `relationship` 报告） |
+| `xiongdi.yaml` | 兄弟宫 | 14 | `family` | `interaction`（现代同侪/手足协作） |
+| `jie.yaml` | 疾厄宫 | 14 | `health` | `subject_state`（严格非医疗日常保养与减压提醒） |
+| `jiaoyou.yaml` | 交友宫 | 14 | `career` | `environment` / `constraint`（团队下属与合作风控） |
+| `fumu.yaml` | 父母宫 | 14 | `family`、`learning` | `environment` / `constraint`（长辈、师长与上司互动） |
 
-> 全部 14 颗主星 × 6 核心宫的 84 条基础星入宫命题已入库并通过 `scripts/ziwei_interpretations.test.cjs` 完整性矩阵校验；后续可扩展其余 6 宫、双星组合及可执行 `modifiers[]`。
+> 全部 **14 颗主星 × 12 宫 = 168 条** 星入宫命题已入库，均装配可执行 M3 修正项（庙旺/落陷、三方吉煞、重点宫位及天相夹宫），并通过 `scripts/ziwei_interpretations.test.cjs` 完整矩阵与安全门禁校验。
 
 ## 2. 强制门禁（加载器自动校验）
 
