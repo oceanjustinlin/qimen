@@ -121,8 +121,8 @@ function compactFlying(v) {
   return s;
 }
 
-// relation_set 与 brightness_state 在 chart.palaces（relations、各星 brightness）里已有，摘要不重复
-const NATAL_SKIP = new Set(['relation_set', 'brightness_state']);
+// relation_set、palace_branch 与 brightness_state 在 chart.palaces（earthly_branch、relations、各星 brightness）里已有，摘要不重复
+const NATAL_SKIP = new Set(['relation_set', 'palace_branch', 'brightness_state']);
 
 function natalSummary(nf) {
   const byPalace = {};
@@ -172,6 +172,100 @@ function periodSummary(features) {
   return out;
 }
 
+function stripSlotEntryNoise(item) {
+  if (!item || typeof item !== 'object') return item;
+  const {
+    evidence_ids: _e,
+    source_type: srcType,
+    school: _s,
+    context_role: _cr,
+    applied_modifier_ids: mods,
+    ...rest
+  } = item;
+  if (srcType && srcType !== 'proposition') rest.source_type = srcType;
+  if (Array.isArray(mods) && mods.length > 0) rest.applied_modifier_ids = mods;
+  return rest;
+}
+
+function compactTopicConclusions(conclusions) {
+  if (!Array.isArray(conclusions)) return conclusions;
+  return conclusions.map((c) => {
+    if (!c || typeof c !== 'object') return c;
+    const out = { ...c };
+    // matched_facts 精简为 fact_id 列表（已含 scope/feature/宫星语义），完整 origin 见 detail: "full"
+    if (Array.isArray(out.matched_facts)) {
+      out.matched_facts = out.matched_facts.map((f) => (f && typeof f === 'object' && f.fact_id ? f.fact_id : f));
+    }
+    if (Array.isArray(out.applied_modifiers)) {
+      if (out.applied_modifiers.length === 0) {
+        delete out.applied_modifiers;
+      } else {
+        out.applied_modifiers = out.applied_modifiers.map((m) => ({
+          id: m.modifier_id,
+          effect: m.effect,
+        }));
+      }
+    }
+    if (Array.isArray(out.skipped_modifiers)) {
+      // summary 模式省略未命中的 condition_not_met，仅保留方法待审/来源未核等门禁缺口
+      const nonTrivial = out.skipped_modifiers.filter((m) => m && m.reason !== 'condition_not_met');
+      if (nonTrivial.length === 0) delete out.skipped_modifiers;
+      else out.skipped_modifiers = nonTrivial;
+    }
+    if (Array.isArray(out.dimensions) && out.dimensions.length === 0) delete out.dimensions;
+    if (out.scope === 'natal') delete out.scope;
+    if (out.risk === 'low') delete out.risk;
+    return out;
+  });
+}
+
+function compactStaticAssessment(sa) {
+  if (!sa || typeof sa !== 'object') return sa;
+  const out = { ...sa };
+  // palace_backgrounds 与 topic_report.conclusions 中的宫位命题原文重复，摘要只留 ID 列表
+  if (Array.isArray(out.palace_backgrounds)) {
+    out.palace_backgrounds = out.palace_backgrounds.map((b) => `${b.palace}:${b.proposition_id}`);
+  }
+  if (Array.isArray(out.slots)) {
+    out.slots = out.slots.map((s) => ({
+      ...s,
+      dominant: stripSlotEntryNoise(s.dominant),
+      supporting: Array.isArray(s.supporting) ? s.supporting.map(stripSlotEntryNoise) : [],
+      pressure: Array.isArray(s.pressure) ? s.pressure.map(stripSlotEntryNoise) : [],
+    }));
+  }
+  if (Array.isArray(out.facets)) {
+    out.facets = out.facets.map((f) => ({
+      ...f,
+      dominant: stripSlotEntryNoise(f.dominant),
+      supporting: Array.isArray(f.supporting) ? f.supporting.map(stripSlotEntryNoise) : [],
+      pressure: Array.isArray(f.pressure) ? f.pressure.map(stripSlotEntryNoise) : [],
+    }));
+  }
+  return out;
+}
+
+function summarizePeriodAssessments(assessments) {
+  const first = assessments[0]?.activations || null;
+  return {
+    note: '按年精简的运限激活与状态差分（Stage 8–9）。完整 activation 明细请传 detail: "full"',
+    focus_palace: first?.focus_palace || null,
+    ...(first?.period_hierarchy ? { period_hierarchy: first.period_hierarchy } : {}),
+    by_year: assessments.map((entry) => {
+      const delta = entry.state_delta?.deltas?.[0] || {};
+      return {
+        year: entry.year,
+        change: delta.change || 'unchanged',
+        activated_palaces: delta.activated_palaces || [],
+        ...(delta.repeated_focus_palaces?.length ? { repeated_focus_palaces: delta.repeated_focus_palaces } : {}),
+        activation_counts: delta.activation_counts || {},
+        mutagen_hits: delta.mutagen_hits || [],
+        ...(delta.limitations?.length ? { limitations: delta.limitations } : {}),
+      };
+    }),
+  };
+}
+
 function summarizeZiwei(env) {
   const chart = env.chart;
   if (!chart || typeof chart !== 'object') return false;
@@ -182,12 +276,59 @@ function summarizeZiwei(env) {
     trimmed = true;
   }
   if (Array.isArray(chart.periods)) {
+    const firstDecadalYear = new Map();
     for (const p of chart.periods) {
-      if (p && Array.isArray(p.dynamic_features)) {
+      if (!p || typeof p !== 'object') continue;
+      if (Array.isArray(p.dynamic_features)) {
         p.dynamic_features_summary = periodSummary(p.dynamic_features);
         delete p.dynamic_features;
         trimmed = true;
       }
+      // dynamic_snapshots 与 decadal/yearly 的 stem_branch/life_palace_maps_to 完全重复
+      if (Array.isArray(p.dynamic_snapshots)) {
+        delete p.dynamic_snapshots;
+        trimmed = true;
+      }
+      // 同一大限的 role_to_natal 在连续多年完全相同：重复年份改为指向首次出现的年份
+      if (p.decadal && typeof p.decadal === 'object' && p.year !== undefined) {
+        const key = JSON.stringify(p.decadal);
+        if (firstDecadalYear.has(key)) {
+          p.decadal = {
+            same_as_year: firstDecadalYear.get(key),
+            stem_branch: p.decadal.stem_branch,
+          };
+          trimmed = true;
+        } else {
+          firstDecadalYear.set(key, p.year);
+        }
+      }
+    }
+  }
+  const j = env.judgments;
+  if (j && typeof j === 'object') {
+    if (j.topic_report && Array.isArray(j.topic_report.conclusions) && j.topic_report.conclusions.length > 0) {
+      j.topic_report.conclusions = compactTopicConclusions(j.topic_report.conclusions);
+      trimmed = true;
+    }
+    if (j.topic_report && j.topic_report.static_assessment) {
+      j.topic_report.static_assessment = compactStaticAssessment(j.topic_report.static_assessment);
+      trimmed = true;
+    }
+    if (Array.isArray(j.annual_overviews) && j.annual_overviews.length > 0) {
+      let compactedAnnual = false;
+      j.annual_overviews = j.annual_overviews.map((a) => {
+        if (a?.report && Array.isArray(a.report.conclusions) && a.report.conclusions.length === 0) {
+          compactedAnnual = true;
+          return { year: a.year, conclusion_count: 0, warnings: a.report.warnings || [] };
+        }
+        return a;
+      });
+      if (compactedAnnual) trimmed = true;
+    }
+    if (Array.isArray(j.period_assessments) && j.period_assessments.length > 0) {
+      j.period_assessments_summary = summarizePeriodAssessments(j.period_assessments);
+      delete j.period_assessments;
+      trimmed = true;
     }
   }
   return trimmed;

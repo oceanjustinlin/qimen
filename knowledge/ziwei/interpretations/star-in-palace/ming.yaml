@@ -1,0 +1,2651 @@
+{
+  "schema_version": "ziwei-interpretations/v2",
+  "propositions": [
+    {
+      "id": "interp.star-in-palace.ziwei.ming.v1",
+      "title": "紫微入命宫的统筹与听言倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "紫微"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "紫微"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "紫微入命更偏向主导、自尊与统筹视角，面对压力常有一定自我缓冲能力；但若缺少良性辅佐与反馈机制，也容易耳根偏软、受他人言辞影响或在独断与犹豫间摇摆。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "见化权、化科或辅弼等吉曜会照，且现实中有清晰制度与坦诚反馈时，统筹与担当更稳健"
+        ],
+        "weaken": [
+          "孤立无援或煞忌集中时，易出现主观过强、轻信附和或决策摇摆"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.ziwei.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "紫微",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p51.ziwei-ming"
+          ],
+          "note": "紫微于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.ziwei.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "紫微",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p51.ziwei-ming"
+          ],
+          "note": "紫微于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.ziwei.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.ziwei.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.ziwei.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.ziwei.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "紫微入命宫的自我底盘与决策风格"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "天生帝王",
+          "注定掌权",
+          "一生孤僻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p51.ziwei-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianji.ming.v1",
+      "title": "天机入命宫的机敏与善思倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天机"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天机"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天机入命多表现为思维敏捷、善于观察分析与灵活应变，待人通常温和有礼；但因节奏偏快、思虑繁多，也较容易出现心急、反复权衡或情绪随外境起伏的状态。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺或会昌曲、化科及吉曜时，条理化思考、策划与学习能力更易稳定输出"
+        ],
+        "weaken": [
+          "落陷或煞忌集中时，容易因思虑过重、性急多变而增加内耗与试错成本"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianji.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天机",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p73.tianji-ming"
+          ],
+          "note": "天机于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianji.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天机",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p73.tianji-ming"
+          ],
+          "note": "天机于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianji.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianji.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianji.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianji.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天机入命宫的思考与应变底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必是天才",
+          "注定多变",
+          "必然劳碌"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p73.tianji-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyang.ming.v1",
+      "title": "太阳入命宫的外向与责任倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "太阳"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "太阳"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阳入命多呈外向热忱、乐于承担责任与公开表达的倾向，个人成就感常与社会认可和影响力挂钩；若能量偏弱或透支，则需留意虎头蛇尾、精力分散及名大于实的落差。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "落庙旺宫位并见吉曜或正向四化时，公信力、持续投入与外展能力更扎实"
+        ],
+        "weaken": [
+          "落陷或逢化忌、煞曜时，易出现先勤后倦、过度操心或付出与回报失衡"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.taiyang.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阳",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p92.taiyang-ming"
+          ],
+          "note": "太阳于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.taiyang.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阳",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p92.taiyang-ming"
+          ],
+          "note": "太阳于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.taiyang.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.taiyang.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.taiyang.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.taiyang.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阳入命宫的表达与担当底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必定显贵",
+          "大富大贵",
+          "注定成名"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p92.taiyang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.wuqu.ming.v1",
+      "title": "武曲入命宫的刚毅与实干倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "武曲"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "武曲"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "武曲入命偏向刚直果断、重信守诺与高效执行，具备务实经营与资源敏感度；短板常在沟通偏硬、不擅圆滑周旋，以及行动快于周密规划带来的冲动风险。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺或会天府、禄曜与吉星时，务实执行与长期资产经营更容易沉淀成果"
+        ],
+        "weaken": [
+          "逢煞忌或缺少协作缓冲时，易因过于刚硬、急躁或短虑造成人际与财务摩擦"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.wuqu.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "武曲",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p111.wuqu-ming"
+          ],
+          "note": "武曲于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.wuqu.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "武曲",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p111.wuqu-ming"
+          ],
+          "note": "武曲于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.wuqu.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.wuqu.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.wuqu.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.wuqu.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "武曲入命宫的刚毅执行底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然暴富",
+          "注定发财",
+          "性格孤独"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p111.wuqu-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tiantong.ming.v1",
+      "title": "天同入命宫的温和与构想倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天同"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天同"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天同入命多呈温和包容、善于协调与注重精神感受的特质，思考相对审慎且具学习与审美潜力；主要课题在于行动力偏被动、构想多而落地耐心不足，需要外部节奏推动。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并获化权、吉曜或适度历练激发时，温和亲和力更容易转化为持续成果"
+        ],
+        "weaken": [
+          "结构过于安逸或落陷见煞时，易因拖延、被动观望导致计划停留在构想层面"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tiantong.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天同",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p129.tiantong-ming"
+          ],
+          "note": "天同于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tiantong.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天同",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p129.tiantong-ming"
+          ],
+          "note": "天同于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tiantong.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tiantong.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tiantong.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tiantong.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天同入命宫的温和与行动力底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一生享福",
+          "注定懒散",
+          "必然长寿"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p129.tiantong-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.lianzhen.ming.v1",
+      "title": "廉贞入命宫的洒脱与张力倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "廉贞"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "廉贞"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "廉贞入命常具鲜明个性、强原则感与社交感染力，内有理想追求、外显干练洒脱；若缺乏规范约束或压力叠加，也容易表现出自信过强、情绪急躁或人际边界冲突。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会紫微、天府或昌曲禄马时，理想与自我要求更易转化为管理与实务成果"
+        ],
+        "weaken": [
+          "落陷或逢煞忌刑耗叠加时，需防冲动争执、合规风险与情绪化决策"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.lianzhen.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "廉贞",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p143.lianzhen-ming"
+          ],
+          "note": "廉贞于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.lianzhen.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "廉贞",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p143.lianzhen-ming"
+          ],
+          "note": "廉贞于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.lianzhen.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.lianzhen.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.lianzhen.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.lianzhen.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "廉贞入命宫的个性与边界底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必有官非",
+          "淫乱倾向",
+          "注定意外"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p143.lianzhen-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.ming.v1",
+      "title": "天府入命宫的稳重守成与统筹倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入命多呈现温和体面、稳健守成与擅长资源统筹的底盘，处事有毅力并善于协调分歧；需留意在缺乏外部助力时可能趋于保守计较、过重安稳或偏好掌控而不愿轻易改变。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会禄存、化禄、天相或辅弼吉曜时，稳健格局与统筹包容力更易发挥"
+        ],
+        "weaken": [
+          "独坐无吉辅或逢空劫煞曜时，易显斤斤计较、过度防备或守成有余而进取不足"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianfu.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天府",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p162.tianfu-ming"
+          ],
+          "note": "天府于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianfu.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天府",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p162.tianfu-ming"
+          ],
+          "note": "天府于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianfu.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianfu.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianfu.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianfu.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天府入命宫的稳健守成与统筹底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一生必富",
+          "注定大富",
+          "必然顺遂"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.ming.v1",
+      "title": "太阴入命宫的内敛细腻与善思倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入命多具文静细腻、观察入微与温和稳重的气质，擅长隐性积累、细节把控与同理沟通；同时内在思虑偏多、情绪倾向藏而不露，需要健康的表达出口以减少闷耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "落庙旺宫位并会昌曲、禄存或吉化时，细腻洞察、审美力与沉淀能力更突出"
+        ],
+        "weaken": [
+          "落陷或逢煞忌桃花交杂时，易出现过度敏感、情绪内耗或思虑反复"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.taiyin.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阴",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p175.taiyin-ming"
+          ],
+          "note": "太阴于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.taiyin.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阴",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p175.taiyin-ming"
+          ],
+          "note": "太阴于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.taiyin.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.taiyin.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.taiyin.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.taiyin.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阴入命宫的细腻内敛与思虑底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必克亲属",
+          "注定大富",
+          "天生富贵"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.ming.v1",
+      "title": "贪狼入命宫的多元好奇与交际拓展倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入命往往富有魅力、善于社交整合与捕捉多元机会，对新事物与文化艺术/技艺充满热情；核心课题在于克服“多学少精”与欲望分散，把广度收敛为可长期复用的专长。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会火铃、禄曜或辅弼正曜时，拓展力与多元才华更易沉淀为实质成果"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空耗、缺少自律边界时，易流于虚浮贪多、耐性不足或情绪摇摆"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tanlang.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "贪狼",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p192.tanlang-ming"
+          ],
+          "note": "贪狼于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tanlang.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "贪狼",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p192.tanlang-ming"
+          ],
+          "note": "贪狼于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tanlang.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tanlang.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tanlang.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tanlang.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "贪狼入命宫的多元探索与交际底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然富贵",
+          "注定贪婪",
+          "一生虚浮"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.ming.v1",
+      "title": "巨门入命宫的敏锐思辨与口才求真倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入命以洞察力、追问本质与专业表达见长，擅长在信息不透明的场景中发现盲点并建立专业话语权；需留意沟通措辞与信任边界，避免因多疑较真或锋芒过露引发无谓摩擦。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、化禄化权或禄存吉曜时，思辨与口才更易转化为专业公信力"
+        ],
+        "weaken": [
+          "落陷或逢化忌、煞曜时，易陷入反复怀疑、进退犹疑或沟通引发的是非消耗"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.jumen.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "巨门",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p210.jumen-ming"
+          ],
+          "note": "巨门于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.jumen.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "巨门",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p210.jumen-ming"
+          ],
+          "note": "巨门于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.jumen.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.jumen.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.jumen.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.jumen.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "巨门入命宫的思辨表达与多疑张力"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必惹官非",
+          "注定孤独",
+          "必然口舌"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.ming.v1",
+      "title": "天相入命宫的敦厚稳重与协调助人倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入命偏向温和守信、讲究分寸与善解人意的协调者底盘，做事周全且乐于协助他人；主要课题在于提升独立判断与拒绝能力，防止因心软轻信或过度顾全他人而被环境牵动。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并得财荫等正向辅佐夹拱时，稳重信用与协调口碑更容易赢得长期信任"
+        ],
+        "weaken": [
+          "落陷或受刑忌煞曜夹制时，易感左右为难、缺乏主见或因轻信承受额外代价"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianxiang.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天相",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p227.tianxiang-ming"
+          ],
+          "note": "天相于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianxiang.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天相",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p227.tianxiang-ming"
+          ],
+          "note": "天相于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianxiang.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianxiang.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianxiang.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianxiang.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天相入命宫的稳重协调与同理底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必居高位",
+          "注定受骗",
+          "一生丰足"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.ming.v1",
+      "title": "天梁入命宫的正直稳重与化险照拂倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入命偏重原则、公允与照拂他人的长者/顾问气质，面对复杂或突发问题常能冷静剖析、逢难化险；平时宜注意放软身段、减少过度说教或孤高疏离感。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、吉曜或科权禄时，公信力、专业威望与逢难化解力更突出"
+        ],
+        "weaken": [
+          "落陷或逢煞曜冲扰时，易显孤高固执、操心过多或经历较多先难后解的波折"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianliang.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天梁",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p241.tianliang-ming"
+          ],
+          "note": "天梁于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianliang.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天梁",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p241.tianliang-ming"
+          ],
+          "note": "天梁于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianliang.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianliang.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianliang.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianliang.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天梁入命宫的原则感与排难底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然长寿",
+          "注定孤寡",
+          "逢凶必无事"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.ming.v1",
+      "title": "七杀入命宫的独立魄力与起伏历练倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入命具有鲜明的独立决断、抗压攻坚与突破现状的魄力，不甘长期寄人篱下；主要课题在于管控急躁情绪与冒进冲动，坚持脚踏实地的实业/专业路线，避免孤注一掷的投机风险。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、禄存或吉曜调和时，魄力与谋略更易转化为稳健的事业建树"
+        ],
+        "weaken": [
+          "落陷或逢空劫大耗煞曜叠加时，易因急进、情绪波动或投机失衡引发剧烈起伏"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.qisha.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "七杀",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p257.qisha-ming"
+          ],
+          "note": "七杀于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.qisha.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "七杀",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p257.qisha-ming"
+          ],
+          "note": "七杀于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.qisha.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.qisha.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.qisha.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.qisha.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "七杀入命宫的独立攻坚与起伏底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必遇大难",
+          "必然破产",
+          "注定暴躁"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.ming.v1",
+      "title": "破军入命宫的破旧立新与极端节奏倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入命自带强烈的变革驱动力与开创魄力，擅长从零破局、推陈出新，处事坦白不喜虚伪；成长重点在于建立中长期耐性、风险止损线与财务留存纪律，避免频繁推倒重来。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并得化禄、化权或紫微吉曜制约引导时，革新力更易导向“先破后立”的实质成果"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空耗、缺少约束时，易因情绪冲动、缺乏耐性或过度冒险造成反复消耗"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.pojun.ming.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "破军",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p273.pojun-ming"
+          ],
+          "note": "破军于命宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.pojun.ming.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "破军",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p273.pojun-ming"
+          ],
+          "note": "破军于命宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.pojun.ming.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.pojun.ming.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.pojun.ming.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.pojun.ming.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "破军入命宫的革新魄力与波动底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然破败",
+          "注定孤克",
+          "必定破产"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    }
+  ]
+}
