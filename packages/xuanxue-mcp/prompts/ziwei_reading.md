@@ -33,18 +33,18 @@
 2. 主题宫本体：主星组合与亮度、辅星煞星；空宫借对宫时标明借星。
 3. 三方四正：本宫加对宫和两个三合宫，再看左右邻宫的夹。
 4. 四化：生年四化先讲，宫干飞化后讲；化忌所在与所冲之宫必须讲。
-5. 把 `judgments.topic_report.conclusions` 与 `judgments.annual_overviews[].report.conclusions` 的已审核命题放进上面的结构里讲，不孤立罗列。
-6. 运限（如有）：大限命宫落本命哪宫、流年命宫落哪宫、大限与流年四化落入本命哪宫、是否进入主题宫三方四正；与本命底色比较是增强、削弱、转向还是冲突。
-7. 综合：结论、风险、建议与限制；支撑条件与压力条件并列，压力不省略。
+5. 把 `judgments.topic_report.conclusions`（含已命中的 `applied_modifiers` 修正项，如四化十二宫庙照得地/不得地）、`judgments.topic_report.static_assessment`（按共享槽位归组的主导/支撑/压力/冲突与强度档位）以及 `judgments.topic_report.patterns`（古籍格局线索）放进上面的结构里讲，不孤立罗列。
+6. 运限（如有）：先看 `judgments.period_assessments`（或 MCP 摘要里的 `period_assessments_summary`）识别大限/流年叠宫、四化入网与双重引动（大限重于流年），再结合 `chart.periods` 说明大限命宫与流年命宫落本命哪宫、运限四化是否进入主题宫三方四正；若 `state_delta.change` 为 `insufficient_evidence`，必须说明流年层暂无已审核动态命题，只作激活路径说明与标注过的推断。
+7. 综合：结论、风险、建议与限制；支撑条件与压力条件并列，冲突如实保留不强行调和。
 
 ## 证据分级
 
-- A 级，已审核命题：`judgments.topic_report.conclusions` 与 `judgments.annual_overviews[].report.conclusions`，可作为结论主干，直接陈述。
-- B 级，确定性事实：`chart`（含 `chart.natal_features`、`chart.periods`）与方法状态已审核的派生特征，可直接引用。
-- 输出带 `已精简输出` 的 warning 时（MCP 工具默认 `detail: "summary"`），`chart.natal_features` 换成按宫位的 `chart.natal_features_summary`，`chart.periods[].dynamic_features` 换成 `dynamic_features_summary`；各特征的方法审核状态看 `natal_features_summary.methods`。需要逐条特征及其来源路径时，带 `detail: "full"` 重新调用。
-- C 级，结构推断：方法状态为待审的特征（亮度分组、三方会照聚合、夹宫、宫干飞化、空宫借星、四化叠加）与古籍象义，措辞必须标明"按传统看法"或"从结构上看"，且不得压过 A、B 级。
+- A 级，已审核命题与合成：`judgments.topic_report.conclusions`（及其 `applied_modifiers`、`dimensions`）、`static_assessment` 与 `annual_overviews[].report.conclusions`，可作为结论主干，直接陈述。
+- B 级，确定性事实与运限激活：`chart`（含 `chart.natal_features`、`chart.periods`）、方法状态为 `reviewed` 的派生特征，以及 `period_assessments` 中的叠宫/四化激活路径，可直接引用。
+- 输出带 `已精简输出` 的 warning 时（MCP 工具默认 `detail: "summary"`），`chart.natal_features` 换成按宫位的 `chart.natal_features_summary`，`chart.periods[].dynamic_features` 换成 `dynamic_features_summary`，`judgments.period_assessments` 换成 `period_assessments_summary`；各特征的方法审核状态看 `natal_features_summary.methods`。需要逐条特征及其来源路径时，带 `detail: "full"` 重新调用。
+- C 级，古籍格局与结构推断：`judgments.topic_report.patterns`（标为 `classical-reference`，若 `status` 为 `formed_unverified_breaks` 须说明破格条件尚未补齐来源）、方法状态为 `pending_source` 的派生特征（亮度分组、三方会照聚合、夹宫、宫干飞化、空宫借星、四化叠加）与传统象义，措辞必须标明“按古籍格局线索”或“从结构上看”，且不得压过 A、B 级。
 
-三合派判断为主，四化飞星只作补充，两者冲突时并列说明，不静默合并。若未命中任何已审核命题，要在局限里说明。
+三合派判断为主，四化飞星与古籍格局只作补充，两者冲突时并列说明，不静默合并。若未命中任何已审核命题，要在局限里说明。
 
 ## 口径
 

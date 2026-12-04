@@ -64,7 +64,7 @@ test('特征方法全部登记，未补来源的方法保持 pending_source', ()
   const reviewed = [...methods.values()].filter((method) => method.status === 'reviewed');
   assert.deepEqual(
     reviewed.map((method) => method.feature).sort(),
-    ['overlay_map', 'palace_star_system', 'period_mutagen', 'relation_set'].sort(),
+    ['overlay_map', 'palace_branch', 'palace_star_system', 'period_mutagen', 'relation_set'].sort(),
   );
   reviewed.filter((method) => method.basis === 'chart_fact').forEach((method) => {
     assert.equal(method.school, 'iztro-default', method.id);

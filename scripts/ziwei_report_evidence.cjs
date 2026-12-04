@@ -7,6 +7,8 @@ const Ajv = require('ajv');
 const YAML = require('yaml');
 const { deriveFeatureSet, loadFeatureKnowledge } = require('../lib/ziweiFeatureDeriver.cjs');
 const { assertModifiers, evaluateModifiers } = require('../lib/ziweiFeatureConditions.cjs');
+const { evaluatePatterns, loadPatternKnowledge } = require('../lib/ziweiPatternEvaluator.cjs');
+const { synthesizeStaticAssessment } = require('../lib/ziweiStaticAssessment.cjs');
 const { validateZiweiChart } = require('../lib/ziweiFactValidator.cjs');
 const { DIVINATION_CATEGORIES } = require('../lib/divinationCategories.js');
 const {
@@ -110,6 +112,7 @@ function getKnowledge(knowledgeRoot = DEFAULT_KNOWLEDGE_ROOT) {
       safety: buildSafetyPolicy(key),
       palaceAliases: buildPalaceAliases(key),
       featureKnowledge: loadFeatureKnowledge({ knowledgeRoot: key }),
+      patternKnowledge: loadPatternKnowledge({ knowledgeRoot: key }),
     }));
   }
   return knowledgeCache.get(key);
@@ -640,8 +643,31 @@ function validateReportOutput(
     }
   });
 
-  if (!valuesEqual(report.dimension_coverage, dimensionCoverage(report.conclusions, template, propositionById))) {
+  const expectedCoverage = dimensionCoverage(report.conclusions, template, propositionById);
+  if (!valuesEqual(report.dimension_coverage, expectedCoverage)) {
     throw makeReportError('REPORT_DIMENSION_MISMATCH', '报告的共享维度覆盖统计与结论不一致。');
+  }
+
+  const expectedPatterns = template.time_scope === 'natal'
+    ? evaluatePatterns(chart, { topic: template.topic, knowledge: knowledge.patternKnowledge })
+    : [];
+  if (report.patterns !== undefined && !valuesEqual(report.patterns, expectedPatterns)) {
+    throw makeReportError('REPORT_PATTERN_MISMATCH', '报告的格局匹配结果与当前命盘不一致。');
+  }
+
+  const baseStrengthByProposition = new Map(
+    knowledge.propositions.map((item) => [item.id, item.claim.strength]),
+  );
+  const expectedStaticAssessment = synthesizeStaticAssessment({
+    topic: template.topic,
+    template,
+    conclusions: report.conclusions,
+    patterns: expectedPatterns,
+    dimensionCoverage: expectedCoverage,
+    baseStrengthByProposition,
+  });
+  if (report.static_assessment !== undefined && !valuesEqual(report.static_assessment, expectedStaticAssessment)) {
+    throw makeReportError('REPORT_STATIC_ASSESSMENT_MISMATCH', '报告的静态主题合成结果与结论不一致。');
   }
 
   return {
@@ -711,6 +737,24 @@ function composeEvidenceReport({
       conclusionSortKey(right, template),
     ));
 
+  const propositionById = new Map(knowledge.propositions.map((item) => [item.id, item]));
+  const coverage = dimensionCoverage(conclusions, template, propositionById);
+  // 静动态隔离：流年报告不混入本命格局
+  const patterns = template.time_scope === 'natal'
+    ? evaluatePatterns(chart, { topic: template.topic, knowledge: knowledge.patternKnowledge })
+    : [];
+  const baseStrengthByProposition = new Map(
+    knowledge.propositions.map((item) => [item.id, item.claim.strength]),
+  );
+  const staticAssessment = synthesizeStaticAssessment({
+    topic: template.topic,
+    template,
+    conclusions,
+    patterns,
+    dimensionCoverage: coverage,
+    baseStrengthByProposition,
+  });
+
   const report = {
     schema_version: REPORT_SCHEMA_VERSION,
     template_id: template.id,
@@ -726,11 +770,9 @@ function composeEvidenceReport({
       safety_policy: template.evidence_policy.safety_policy,
     },
     conclusions,
-    dimension_coverage: dimensionCoverage(
-      conclusions,
-      template,
-      new Map(knowledge.propositions.map((item) => [item.id, item])),
-    ),
+    patterns,
+    static_assessment: staticAssessment,
+    dimension_coverage: coverage,
     warnings: [
       ...clone(chart.warnings || []),
       ...requestWarnings,
@@ -771,6 +813,7 @@ module.exports = {
   clearKnowledgeCache,
   composeEvidenceReport,
   conditionMatchFacts,
+  getKnowledge,
   loadPropositions,
   loadReportTemplates,
   projectChartFacts,

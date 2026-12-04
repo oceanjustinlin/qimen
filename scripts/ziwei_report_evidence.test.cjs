@@ -312,7 +312,7 @@ function knowledgeCopy(mutate) {
 
 const STARS_FILE = 'interpretations/stars/major-stars.yaml';
 
-test('报告挂到共享主题树，草稿标注不进入结论但计入待审核数量', () => {
+test('报告挂到共享主题树，已审核标注进入结论维度，草稿标注不进入结论但计入待审核数量', () => {
   const chart = buildChart();
   const career = composeEvidenceReport({ chart, topic: 'career', knowledgeRoot: KNOWLEDGE_ROOT });
   const overall = composeEvidenceReport({ chart, topic: 'overall', knowledgeRoot: KNOWLEDGE_ROOT });
@@ -321,12 +321,25 @@ test('报告挂到共享主题树，草稿标注不进入结论但计入待审�
   assert.deepEqual(career.dimension_coverage.subcategories, ['career_direction', 'industry_fit', 'entrepreneurship_vs_job']);
   assert.ok(career.dimension_coverage.facets.length > 0);
   assert.equal(career.dimension_coverage.facets.every((item) => item.covered === false), true);
-  assert.deepEqual(career.dimension_coverage.slots, {});
-  assert.ok(career.dimension_coverage.draft_annotation_count > 0);
-  assert.ok(career.conclusions.every((item) => Array.isArray(item.dimensions) && item.dimensions.length === 0));
+  assert.ok(career.dimension_coverage.slots.subject_state > 0);
+  assert.equal(career.dimension_coverage.draft_annotation_count, 0);
+  assert.ok(career.conclusions.filter((item) => item.kind !== 'palace').every((item) => item.dimensions.length > 0));
 
   assert.equal(overall.dimension_coverage.category, null);
   assert.deepEqual(overall.dimension_coverage.facets, []);
+
+  // 临时把主星标注降回 draft，确认草稿标注不会进入结论维度，但会计入 draft_annotation_count
+  const draftRoot = knowledgeCopy((_, io) => {
+    const doc = io.read(STARS_FILE);
+    doc.propositions.forEach((p) => {
+      p.facet_annotations.forEach((a) => { a.review_status = 'draft'; });
+    });
+    io.write(STARS_FILE, doc);
+  });
+  const draftCareer = composeEvidenceReport({ chart, topic: 'career', knowledgeRoot: draftRoot });
+  assert.equal(draftCareer.dimension_coverage.slots.subject_state, undefined);
+  assert.ok(draftCareer.dimension_coverage.draft_annotation_count > 0);
+  assert.ok(draftCareer.conclusions.filter((item) => item.kind === 'star').every((item) => item.dimensions.length === 0));
 });
 
 test('审核通过的标注进入结论维度与覆盖统计', () => {

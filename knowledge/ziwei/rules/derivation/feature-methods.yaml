@@ -12,6 +12,16 @@
       "description": "按 CLI 顺序汇总宫内主星，标记空宫。只重组盘面事实，不含解读口径。"
     },
     {
+      "id": "method.feature.palace-branch.v1",
+      "feature": "palace_branch",
+      "school": "iztro-default",
+      "basis": "chart_fact",
+      "status": "reviewed",
+      "evidence": [],
+      "depends_on": [],
+      "description": "直接读取 CLI 命盘中每宫的地支（子至亥）。只重组盘面事实，不含解读口径。"
+    },
+    {
       "id": "method.feature.relation-set.v1",
       "feature": "relation_set",
       "school": "sanhe-core",

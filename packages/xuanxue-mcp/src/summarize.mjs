@@ -121,8 +121,8 @@ function compactFlying(v) {
   return s;
 }
 
-// relation_set 与 brightness_state 在 chart.palaces（relations、各星 brightness）里已有，摘要不重复
-const NATAL_SKIP = new Set(['relation_set', 'brightness_state']);
+// relation_set、palace_branch 与 brightness_state 在 chart.palaces（earthly_branch、relations、各星 brightness）里已有，摘要不重复
+const NATAL_SKIP = new Set(['relation_set', 'palace_branch', 'brightness_state']);
 
 function natalSummary(nf) {
   const byPalace = {};
@@ -172,6 +172,51 @@ function periodSummary(features) {
   return out;
 }
 
+function stripSlotEntryNoise(item) {
+  if (!item || typeof item !== 'object') return item;
+  const { evidence_ids: _e, ...rest } = item;
+  return rest;
+}
+
+function compactStaticAssessment(sa) {
+  if (!sa || typeof sa !== 'object') return sa;
+  const out = { ...sa };
+  // palace_backgrounds 与 topic_report.conclusions 中的宫位命题原文重复，摘要只留 ID 列表
+  if (Array.isArray(out.palace_backgrounds)) {
+    out.palace_backgrounds = out.palace_backgrounds.map((b) => `${b.palace}:${b.proposition_id}`);
+  }
+  if (Array.isArray(out.slots)) {
+    out.slots = out.slots.map((s) => ({
+      ...s,
+      dominant: stripSlotEntryNoise(s.dominant),
+      supporting: Array.isArray(s.supporting) ? s.supporting.map(stripSlotEntryNoise) : [],
+      pressure: Array.isArray(s.pressure) ? s.pressure.map(stripSlotEntryNoise) : [],
+    }));
+  }
+  return out;
+}
+
+function summarizePeriodAssessments(assessments) {
+  const first = assessments[0]?.activations || null;
+  return {
+    note: '按年精简的运限激活与状态差分（Stage 8–9）。完整 activation 明细请传 detail: "full"',
+    focus_palace: first?.focus_palace || null,
+    ...(first?.period_hierarchy ? { period_hierarchy: first.period_hierarchy } : {}),
+    by_year: assessments.map((entry) => {
+      const delta = entry.state_delta?.deltas?.[0] || {};
+      return {
+        year: entry.year,
+        change: delta.change || 'unchanged',
+        activated_palaces: delta.activated_palaces || [],
+        ...(delta.repeated_focus_palaces?.length ? { repeated_focus_palaces: delta.repeated_focus_palaces } : {}),
+        activation_counts: delta.activation_counts || {},
+        mutagen_hits: delta.mutagen_hits || [],
+        ...(delta.limitations?.length ? { limitations: delta.limitations } : {}),
+      };
+    }),
+  };
+}
+
 function summarizeZiwei(env) {
   const chart = env.chart;
   if (!chart || typeof chart !== 'object') return false;
@@ -188,6 +233,29 @@ function summarizeZiwei(env) {
         delete p.dynamic_features;
         trimmed = true;
       }
+    }
+  }
+  const j = env.judgments;
+  if (j && typeof j === 'object') {
+    if (j.topic_report && j.topic_report.static_assessment) {
+      j.topic_report.static_assessment = compactStaticAssessment(j.topic_report.static_assessment);
+      trimmed = true;
+    }
+    if (Array.isArray(j.annual_overviews) && j.annual_overviews.length > 0) {
+      let compactedAnnual = false;
+      j.annual_overviews = j.annual_overviews.map((a) => {
+        if (a?.report && Array.isArray(a.report.conclusions) && a.report.conclusions.length === 0) {
+          compactedAnnual = true;
+          return { year: a.year, conclusion_count: 0, warnings: a.report.warnings || [] };
+        }
+        return a;
+      });
+      if (compactedAnnual) trimmed = true;
+    }
+    if (Array.isArray(j.period_assessments) && j.period_assessments.length > 0) {
+      j.period_assessments_summary = summarizePeriodAssessments(j.period_assessments);
+      delete j.period_assessments;
+      trimmed = true;
     }
   }
   return trimmed;
