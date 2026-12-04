@@ -354,6 +354,478 @@
       ],
       "confidence": "medium",
       "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.ming.v1",
+      "title": "天府入命宫的稳重守成与统筹倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入命多呈现温和体面、稳健守成与擅长资源统筹的底盘，处事有毅力并善于协调分歧；需留意在缺乏外部助力时可能趋于保守计较、过重安稳或偏好掌控而不愿轻易改变。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会禄存、化禄、天相或辅弼吉曜时，稳健格局与统筹包容力更易发挥"
+        ],
+        "weaken": [
+          "独坐无吉辅或逢空劫煞曜时，易显斤斤计较、过度防备或守成有余而进取不足"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天府入命宫的稳健守成与统筹底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一生必富",
+          "注定大富",
+          "必然顺遂"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.ming.v1",
+      "title": "太阴入命宫的内敛细腻与善思倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入命多具文静细腻、观察入微与温和稳重的气质，擅长隐性积累、细节把控与同理沟通；同时内在思虑偏多、情绪倾向藏而不露，需要健康的表达出口以减少闷耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "落庙旺宫位并会昌曲、禄存或吉化时，细腻洞察、审美力与沉淀能力更突出"
+        ],
+        "weaken": [
+          "落陷或逢煞忌桃花交杂时，易出现过度敏感、情绪内耗或思虑反复"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阴入命宫的细腻内敛与思虑底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必克亲属",
+          "注定大富",
+          "天生富贵"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.ming.v1",
+      "title": "贪狼入命宫的多元好奇与交际拓展倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入命往往富有魅力、善于社交整合与捕捉多元机会，对新事物与文化艺术/技艺充满热情；核心课题在于克服“多学少精”与欲望分散，把广度收敛为可长期复用的专长。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会火铃、禄曜或辅弼正曜时，拓展力与多元才华更易沉淀为实质成果"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空耗、缺少自律边界时，易流于虚浮贪多、耐性不足或情绪摇摆"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "贪狼入命宫的多元探索与交际底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然富贵",
+          "注定贪婪",
+          "一生虚浮"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.ming.v1",
+      "title": "巨门入命宫的敏锐思辨与口才求真倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入命以洞察力、追问本质与专业表达见长，擅长在信息不透明的场景中发现盲点并建立专业话语权；需留意沟通措辞与信任边界，避免因多疑较真或锋芒过露引发无谓摩擦。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、化禄化权或禄存吉曜时，思辨与口才更易转化为专业公信力"
+        ],
+        "weaken": [
+          "落陷或逢化忌、煞曜时，易陷入反复怀疑、进退犹疑或沟通引发的是非消耗"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "巨门入命宫的思辨表达与多疑张力"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必惹官非",
+          "注定孤独",
+          "必然口舌"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.ming.v1",
+      "title": "天相入命宫的敦厚稳重与协调助人倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入命偏向温和守信、讲究分寸与善解人意的协调者底盘，做事周全且乐于协助他人；主要课题在于提升独立判断与拒绝能力，防止因心软轻信或过度顾全他人而被环境牵动。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并得财荫等正向辅佐夹拱时，稳重信用与协调口碑更容易赢得长期信任"
+        ],
+        "weaken": [
+          "落陷或受刑忌煞曜夹制时，易感左右为难、缺乏主见或因轻信承受额外代价"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天相入命宫的稳重协调与同理底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必居高位",
+          "注定受骗",
+          "一生丰足"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.ming.v1",
+      "title": "天梁入命宫的正直稳重与化险照拂倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入命偏重原则、公允与照拂他人的长者/顾问气质，面对复杂或突发问题常能冷静剖析、逢难化险；平时宜注意放软身段、减少过度说教或孤高疏离感。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、吉曜或科权禄时，公信力、专业威望与逢难化解力更突出"
+        ],
+        "weaken": [
+          "落陷或逢煞曜冲扰时，易显孤高固执、操心过多或经历较多先难后解的波折"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天梁入命宫的原则感与排难底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然长寿",
+          "注定孤寡",
+          "逢凶必无事"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.ming.v1",
+      "title": "七杀入命宫的独立魄力与起伏历练倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入命具有鲜明的独立决断、抗压攻坚与突破现状的魄力，不甘长期寄人篱下；主要课题在于管控急躁情绪与冒进冲动，坚持脚踏实地的实业/专业路线，避免孤注一掷的投机风险。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、禄存或吉曜调和时，魄力与谋略更易转化为稳健的事业建树"
+        ],
+        "weaken": [
+          "落陷或逢空劫大耗煞曜叠加时，易因急进、情绪波动或投机失衡引发剧烈起伏"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "七杀入命宫的独立攻坚与起伏底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必遇大难",
+          "必然破产",
+          "注定暴躁"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.ming.v1",
+      "title": "破军入命宫的破旧立新与极端节奏倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入命自带强烈的变革驱动力与开创魄力，擅长从零破局、推陈出新，处事坦白不喜虚伪；成长重点在于建立中长期耐性、风险止损线与财务留存纪律，避免频繁推倒重来。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并得化禄、化权或紫微吉曜制约引导时，革新力更易导向“先破后立”的实质成果"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空耗、缺少约束时，易因情绪冲动、缺乏耐性或过度冒险造成反复消耗"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "破军入命宫的革新魄力与波动底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然破败",
+          "注定孤克",
+          "必定破产"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
     }
   ]
 }

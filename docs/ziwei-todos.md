@@ -2,12 +2,15 @@
 
 ## 等待原书页面（用户提供）
 
-- [ ] 核对《命理天机》第三章总论中的两处口径差异后，再决定是否升级 `knowledge/ziwei/ontology/stars.yaml` 及 `sanfang_aggregate`、`jia_palace`、`brightness_state`：
+- [ ] 核对《命理天机》第三章总论与辅煞章中的三处口径差异后，再决定是否升级 `knowledge/ziwei/ontology/stars.yaml` 及 `sanfang_aggregate`、`jia_palace`、`brightness_state`：
   - 亮度等级：《命理天机》采用 5 级（庙/旺/得地/平/陷），而 `iztro` 输出 7 级（庙/旺/得/利/平/不/陷），需确认 5 级与 7 级的映射口径。
-  - 六煞星 OCR 误差：`03_第三章_星曜总论与庙旺表.md` 中“六煞星”两处把“陀罗”误识别为重复的“火星”，需对照原书确认。
-- [ ] 完成 M2 剩余下半批（天府至破军 8 星 × 6 核心宫 = 48 条）及第五章「推断步骤和分类规则集锦」（p416 起）。
+  - 六煞星 OCR 误差与命名差异：`03` 文件“六煞星”两处把“陀罗”误识别为重复的“火星”；`06` 文件把“地空”记作“天空”（与 `iztro` 的“地空”不同），解冻前需统一映射。
+- [x] **M2 全部完成（14 主星 × 6 核心宫 = 84/84 条）**：
   - [x] M2 引擎底座（自动加载 `interpretations/star-in-palace/*.yaml`、宫星条件门禁、L4 `star_in_palace > star` 覆写与 `demoted_by` 追溯、`facets[]` 细分合成）已落地。
-  - [x] M2 上半批（紫微、天机、太阳、武曲、天同、廉贞 6 星 × 命/官禄/财帛/夫妻/迁移/福德 6 宫 = 36 条已审核命题 + 36 条短摘录）已入库并更新回归基线。
+  - [x] M2 上半批（紫微至廉贞 6 星 × 6 核心宫 = 36 条）与下半批（天府至破军 8 星 × 6 核心宫 = 48 条）全部入库，共 84 条已审核星入宫命题 + 84 条短摘录（总计 107 条已审核命题 / 178 条回归基线报告结论）。
+- [ ] 下一步扩展（原书材料已齐备：`06_第三章_辅煞杂曜与十天干四化.md`、`07_第四章_流年斗君与流月流日流时.md`、`08_第五章_推断步骤与分类规则集锦.md`）：
+  - 推进 `stars.yaml` 解冻与 M2/M3 可执行修正项（结合亮度、三方吉煞、双星同宫/夹宫及十天干四化碰撞规则）。
+  - 推进剩余 6 宫（田宅、疾厄、兄弟、子女、交友、父母）或第五章分类规则（职业、合伙、择偶、合婚、宫干四化）的结构化命题。
 - [x] 《飞星紫微斗数》第六卷 p249–270 已逐页原图校订入库（`knowledge/ziwei/sources/feixing-ziwei/`，新增 36 条摘录）：四化庙照、宫位五行受制得地、看命总论、大限重于流年、富贵贫贱杂局、星曜吉凶分组、博士十二神、诸星格局条件。
   - [x] 四化庙照修正项（M3 保守口径，8 条可执行修正项）已落地 `knowledge/ziwei/interpretations/transformations/core-mutagens.yaml`（配合纯事实特征 `palace_branch`）。
   - [x] L2 古籍格局识别层（28 条，标 `classical-reference`）已落地 `knowledge/ziwei/rules/pattern/classical-patterns.yaml` 与 `lib/ziweiPatternEvaluator.cjs`。

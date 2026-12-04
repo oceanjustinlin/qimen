@@ -3,18 +3,18 @@
 > 对应设计文档：[`docs/ziwei-interpretation-model-design.md`](../../../docs/ziwei-interpretation-model-design.md) §6、§8、§11、§14
 > 自动加载：`scripts/ziwei_report_evidence.cjs` 会按文件名顺序自动加载本目录下所有 `*.yaml` / `*.yml` 文件。
 
-## 1. 六个核心宫位文件规划（先做 6 宫 × 14 主星 = 84 条）
+## 1. 六个核心宫位文件（已全部完成：6 宫 × 14 主星 = 84/84 条）
 
-| 文件 | 宫位 | 主要挂靠主题 (`topics`) | 优先点亮的共享内容维度 (`lib/divinationDimensions.js`) |
-| --- | --- | --- | --- |
-| `guanlu.yaml` | 官禄宫 | `career` | `career_direction.work_style`、`role_fit`、`career_stability`、`industry_fit.industry_affinity`、`entrepreneurship_vs_job.autonomy_fit` |
-| `caibo.yaml` | 财帛宫 | `wealth` | `general_wealth.income_mode`、`retention`、`wealth_capacity.wealth_capacity`、`income_model.income_mode` |
-| `fuqi.yaml` | 夫妻宫 | `relationship` | `marriage_pattern.interaction_style`、`relationship_stability`、`expectation_gap`、`partner_profile.partner_traits` |
-| `ming.yaml` | 命宫 | `overall`（及跨主题主干） | `subject_state` 槽位及按星情挂靠具体子类维度 |
-| `qianyi.yaml` | 迁移宫 | `overall`、`career`、`travel` | `environment` / `interaction` 槽位 |
-| `fude.yaml` | 福德宫 | `overall`、`wealth`、`relationship` | `subject_state` / `constraint` 槽位 |
+| 文件 | 宫位 | 数量 | 主要挂靠主题 (`topics`) | 已点亮的共享内容维度 (`lib/divinationDimensions.js`) |
+| --- | --- | --- | --- | --- |
+| `guanlu.yaml` | 官禄宫 | 14 | `career` | `career_direction.work_style`、`role_fit`、`career_stability`、`industry_fit.industry_affinity`、`entrepreneurship_vs_job.autonomy_fit`、`risk_appetite` |
+| `caibo.yaml` | 财帛宫 | 14 | `wealth` | `general_wealth.income_mode`、`retention`、`wealth_capacity.wealth_capacity`、`retention`、`income_model.income_mode` |
+| `fuqi.yaml` | 夫妻宫 | 14 | `relationship` | `marriage_pattern.interaction_style`、`relationship_stability`、`expectation_gap`、`partner_profile.partner_traits` |
+| `ming.yaml` | 命宫 | 14 | `overall`（及跨主题主干） | `subject_state` 槽位 |
+| `qianyi.yaml` | 迁移宫 | 14 | `overall`、`career`、`travel` | `environment` 槽位 |
+| `fude.yaml` | 福德宫 | 14 | `overall`、`wealth`、`relationship` | `subject_state` / `constraint` 槽位 |
 
-> 建议按**主题高价值顺序**分批入库：先做 `guanlu.yaml`（事业）→ `caibo.yaml`（财运）→ `fuqi.yaml`（婚恋）→ `ming.yaml`（命宫）→ `qianyi.yaml` / `fude.yaml`。
+> 全部 14 颗主星 × 6 核心宫的 84 条基础星入宫命题已入库并通过 `scripts/ziwei_interpretations.test.cjs` 完整性矩阵校验；后续可扩展其余 6 宫、双星组合及可执行 `modifiers[]`。
 
 ## 2. 强制门禁（加载器自动校验）
 

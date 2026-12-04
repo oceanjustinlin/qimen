@@ -174,8 +174,35 @@ function periodSummary(features) {
 
 function stripSlotEntryNoise(item) {
   if (!item || typeof item !== 'object') return item;
-  const { evidence_ids: _e, ...rest } = item;
+  const {
+    evidence_ids: _e,
+    source_type: srcType,
+    school: _s,
+    context_role: _cr,
+    applied_modifier_ids: mods,
+    ...rest
+  } = item;
+  if (srcType && srcType !== 'proposition') rest.source_type = srcType;
+  if (Array.isArray(mods) && mods.length > 0) rest.applied_modifier_ids = mods;
   return rest;
+}
+
+function compactTopicConclusions(conclusions) {
+  if (!Array.isArray(conclusions)) return conclusions;
+  return conclusions.map((c) => {
+    if (!c || typeof c !== 'object') return c;
+    const out = { ...c };
+    // matched_facts 精简为 fact_id 列表（已含 scope/feature/宫星语义），完整 origin 见 detail: "full"
+    if (Array.isArray(out.matched_facts)) {
+      out.matched_facts = out.matched_facts.map((f) => (f && typeof f === 'object' && f.fact_id ? f.fact_id : f));
+    }
+    if (Array.isArray(out.applied_modifiers) && out.applied_modifiers.length === 0) delete out.applied_modifiers;
+    if (Array.isArray(out.skipped_modifiers) && out.skipped_modifiers.length === 0) delete out.skipped_modifiers;
+    if (Array.isArray(out.dimensions) && out.dimensions.length === 0) delete out.dimensions;
+    if (out.scope === 'natal') delete out.scope;
+    if (out.risk === 'low') delete out.risk;
+    return out;
+  });
 }
 
 function compactStaticAssessment(sa) {
@@ -245,6 +272,10 @@ function summarizeZiwei(env) {
   }
   const j = env.judgments;
   if (j && typeof j === 'object') {
+    if (j.topic_report && Array.isArray(j.topic_report.conclusions) && j.topic_report.conclusions.length > 0) {
+      j.topic_report.conclusions = compactTopicConclusions(j.topic_report.conclusions);
+      trimmed = true;
+    }
     if (j.topic_report && j.topic_report.static_assessment) {
       j.topic_report.static_assessment = compactStaticAssessment(j.topic_report.static_assessment);
       trimmed = true;

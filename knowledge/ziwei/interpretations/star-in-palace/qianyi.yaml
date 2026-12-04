@@ -364,6 +364,491 @@
       ],
       "confidence": "medium",
       "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.qianyi.v1",
+      "title": "天府入迁移宫的外部贵人扶持与稳妥出行倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入迁移宫利于在更广阔的外部平台与稳健圈层中建立合作，外出办事或跨区域发展通常较易得到长辈、机构或贵人扶持；遇煞忌年份外务宜重合同与财物安全。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会武曲、禄曜或众吉拱照时，异地拓展与外部资源支持更顺遂"
+        ],
+        "weaken": [
+          "逢空劫、羊陀火煞或文曲化忌时，易在外遭遇小人牵绊、财物疏失或风控隐患"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天府入迁移宫的稳健外援与贵人环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "无往不利",
+          "必遭横祸",
+          "外出必发"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.qianyi.v1",
+      "title": "太阴入迁移宫的温和结缘与避开恶性竞争倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入迁移宫在外部拓展上更适合深耕口碑、合作共赢与低调积累，不必强行卷入高对抗度的恶性竞争；状态偏弱时外务宜求稳避险，防范信息不对称带来的暗亏。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天同、众吉拱照时，异地人缘与温和稳进的外部机遇更佳"
+        ],
+        "weaken": [
+          "落陷或会铃陀火羊等煞曜时，易出现奔忙低效、暗中摩擦或对外安全感不足"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "太阴入迁移宫的温和人缘与低对抗外展"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "出外必有灾",
+          "异地必成大富"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.qianyi.v1",
+      "title": "贪狼入迁移宫的活跃社交与外务应酬倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入迁移宫很适合通过行业交流、跨界社群与外部合作拓展机会，在活跃社交环境中如鱼得水；外出打拼时建议筛选高质量社交并注意精力与健康节奏，避免无效消耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜、武曲或吉化时，外部人脉活跃度更易转化为实质合作资源"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空耗时，易陷入无谓应酬、奔忙劳神或因分心错失重点"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "贪狼入迁移宫的活跃应酬与外展环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "闹中必发",
+          "出门必遇桃花劫"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.qianyi.v1",
+      "title": "巨门入迁移宫的外出劳心与言辞风控课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入迁移宫走出去时既具专业传播与谈判潜质，也更易面临人际误解和隐性摩擦；跨区域工作或与外部合作方打交道时，务必注重沟通分寸、书面留痕与低调务实。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会化禄、化权、禄存或太阳吉曜时，异地专业影响力与谈判开拓力更佳"
+        ],
+        "weaken": [
+          "落陷或逢太阳化忌、巨门化忌及六煞天刑时，易起口舌纠纷、人缘受损与奔波劳碌"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "巨门入迁移宫的外出沟通摩擦与风控面"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必有牢狱",
+          "必遭血光",
+          "出外必大发"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.qianyi.v1",
+      "title": "天相入迁移宫的友善人缘与夹宫环境依赖",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入迁移宫通常具备出色的外部亲和力与口碑基础，容易在新环境中迅速建立友善合作关系；做出异地迁徙或重大外部合作决定前，应充分做尽职调查，避开规则失范的环境。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、武曲或得财荫吉曜辅佐时，异地口碑与贵人助力更突出"
+        ],
+        "weaken": [
+          "受刑忌煞曜夹制或对宫武破无吉助时，易在外部环境中遇阻、少援或惹是非"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天相入迁移宫的外圈人缘与环境依赖"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "无往不利",
+          "必惹刑事官非"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.qianyi.v1",
+      "title": "天梁入迁移宫的外出得助与远游历练倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入迁移宫在异地交流、跨城发展或外部专业合作中，容易凭借靠谱稳重的形象赢得长辈与资深圈层认可；若处于能量偏弱期，外出拓展宜量力而行，避开恶性竞争场景。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并见辅弼、吉化时，外出发展更易遇贵人扶助并建立长期声誉"
+        ],
+        "weaken": [
+          "落陷或逢羊陀、六煞化忌时，易出现单打独斗的奔波劳碌与外部竞争受挫"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天梁入迁移宫的异地贵人缘与远行历练"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必成富商",
+          "淫乱倾向",
+          "注定飘泊"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.qianyi.v1",
+      "title": "七杀入迁移宫的忙中安身与外展威望倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入迁移宫适合主动在动态外部市场中历练打拼，气场独立、不易被人轻视，且常在忙碌推进中找到定位；异地奔走期间应严守出行安全与商业契约风控，避免意气用事。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、禄曜或吉星调和时，外出历练更易获得高位认可与实质机遇"
+        ],
+        "weaken": [
+          "逢六煞、天刑、大耗或武曲/廉贞化忌时，需高度重视出行安全、情绪克制与合作纠纷"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "七杀入迁移宫的忙中历练与外务风控"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必遭车祸",
+          "必有牢狱",
+          "流浪天涯"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.qianyi.v1",
+      "title": "破军入迁移宫的技艺立身与奔波收敛课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入迁移宫走出去最靠得住的通行证是过硬的专业技能、技术或独特专长，而非泛泛人情；在外部条件尚未成熟时，宜先凭专长稳步切入，切忌重资产盲目异地扩张。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "居子午庙旺位或会紫微、吉曜时，异地发展更易凭借专长获认可与贵人提携"
+        ],
+        "weaken": [
+          "落陷或逢四煞、空劫同会时，易感奔走劳碌、人缘偏弱或临门一脚遇阻"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "破军入迁移宫的专长立身与异地奔波张力"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "奔走无力",
+          "必遭车祸",
+          "必然破败"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
     }
   ]
 }

@@ -43,11 +43,13 @@
       ],
       "expected_matches": [
         "interp.palace.caibo.base.v1",
-        "interp.star.tianfu.base.v1"
+        "interp.star.tianfu.base.v1",
+        "interp.star-in-palace.tianfu.caibo.v1"
       ],
       "expected_non_matches": [
         "interp.palace.guanlu.base.v1",
-        "interp.star.wuqu.base.v1"
+        "interp.star.wuqu.base.v1",
+        "interp.star-in-palace.tianfu.ming.v1"
       ]
     },
     {

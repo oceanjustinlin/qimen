@@ -376,6 +376,513 @@
       ],
       "confidence": "medium",
       "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.fude.v1",
+      "title": "天府入福德宫的谨慎知足与安稳享福倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入福德宫的精神底色是踏实、爱惜羽毛与知足安稳，现实秩序越清晰内心越舒展；平时只需留意放松过度防备的神经，减少因小事计较或提前焦虑造成的隐性消耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜时，内心安宁度、生活质感与抗焦虑能力更佳"
+        ],
+        "weaken": [
+          "落陷或逢陀罗、火星、煞忌时，易陷入过度谨慎、琐碎计较或无必要忧虑"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天府入福德宫的稳重知足与谨慎心态"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达八十五",
+          "一生富足无缺"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.fude.v1",
+      "title": "太阴入福德宫的浪漫博学与情绪疏导课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入福德宫往往拥有细腻丰盈的精神世界与艺术/学习情趣，独处时也能自得滋养；当压力叠加或状态低迷时，切忌把所有心事闷在心里，及时与信任的人交流或寻求支持能有效减压。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、昌曲或吉曜时，浪漫审美与内心宁静感更充沛"
+        ],
+        "weaken": [
+          "落陷或逢自化忌、四煞纠缠时，易出现情绪闷郁、过度自省与精神内耗"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "太阴入福德宫的情绪内收与疏导需求"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达七十五",
+          "必致轻生",
+          "奸诈虚伪"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.fude.v1",
+      "title": "贪狼入福德宫的喜乐奔忙与欲望节制课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入福德宫的精神能量活跃、热爱新鲜体验与生活情趣，很难在单调乏味中久安；提升内在幸福感的关键在于区分“真正滋养的爱好”与“填补空虚的过度消费/奔忙”，适度做减法。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会三吉化或吉曜时，乐天风趣与多元生活情趣更容易带来愉悦感"
+        ],
+        "weaken": [
+          "落陷或逢化忌、煞曜时，易因祈求过多、不安现状或反复折腾导致烦躁疲惫"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "贪狼入福德宫的享乐活力与欲望平衡"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达六十三",
+          "一生无福",
+          "注定贫苦"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.fude.v1",
+      "title": "巨门入福德宫的劳心费神与减压松弛课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入福德宫的大脑常处于“高频巡检与深度思考”模式，即便外部顺遂也容易自己操心费神；建立规律睡眠、适度授权他人以及减少事后反复反刍，是提升身心舒适度的核心功课。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天同、太阳或吉曜少煞时，深度思考更易保持建设性而不致过度内耗"
+        ],
+        "weaken": [
+          "落陷或逢化忌、羊陀火铃时，易出现思虑过重、失眠焦虑、胸闷气结与反复追悔"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "巨门入福德宫的劳心费神与反刍内耗"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达七十",
+          "必然追悔",
+          "无福可享"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.fude.v1",
+      "title": "天相入福德宫的品位知足与定见培养倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入福德宫的内在需求偏向优雅、和谐与有质感的日常生活，懂得欣赏美与体谅他人；心态保养重点在于稳住自己的价值准绳，避免被周围人的情绪或评价牵着走。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会天府、禄存、辅弼时，生活品位、心态平和与精神满足度更佳"
+        ],
+        "weaken": [
+          "落陷或逢四煞、空劫、化忌时，易出现多思犹豫、心神不宁或受外界支配"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天相入福德宫的品位知足与心态平衡"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达八十",
+          "注定无福",
+          "必然偏激"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.fude.v1",
+      "title": "天梁入福德宫的清雅哲思与防拖延浮躁提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入福德宫看重内心自洽、思想深度与精神体面，对文化、哲学或公益助人抱有天然好感；平时只需防范“想得透彻却行动拖延”或因过于爱讲道理而陷入无谓辩驳。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、天同、辅弼魁钺等吉曜时，精神从容度与清雅自适感更突出"
+        ],
+        "weaken": [
+          "落陷或逢四煞、空劫大耗时，易出现拖延散漫、思想浮躁或奔忙不安"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天梁入福德宫的清雅哲思与从容心态"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达八十三",
+          "注定懒惰",
+          "飘蓬无依"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.fude.v1",
+      "title": "七杀入福德宫的高志忙碌与情绪调适课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入福德宫的内在引擎是成就感与掌控感，很难真正闲下来，面对不顺时容易把挫败归因于外境而积攒委屈或不甘；建立规律运动与情绪泄压机制，能明显提升幸福感与专注度。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会紫微、吉曜调和时，高志向更易转化为昂扬斗志与自律节奏"
+        ],
+        "weaken": [
+          "平陷或逢四煞叠加时，易因过度好强、挫折感堆积导致心态紧绷或消极烦躁"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "七杀入福德宫的高压劳心与挫折情绪张力"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达六十",
+          "注定无福",
+          "必然消极"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.fude.v1",
+      "title": "破军入福德宫的亲力决断与思变减压课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "wealth",
+        "relationship"
+      ],
+      "subject": {
+        "palace": "福德宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "福德宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入福德宫的精神状态很难长期停在静止舒适区，常在“想推翻重来”与“亲力推进”间高速运转；学会抓大放小、减少事后反刍追悔并给身心留出停机恢复期，能大幅减轻消耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会紫微或吉曜引导时，果断魄力更易带来痛快利落的掌控感与自得其乐"
+        ],
+        "weaken": [
+          "落陷或逢火铃羊陀、空劫化忌时，易出现焦虑紧绷、举棋不定或反复追悔"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "破军入福德宫的亲力辛劳与思变焦虑"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "寿达五十七",
+          "短命之虞",
+          "一生劳碌"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-fude"
+      ],
+      "confidence": "medium",
+      "risk": "low"
     }
   ]
 }

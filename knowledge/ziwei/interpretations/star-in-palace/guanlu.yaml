@@ -422,6 +422,606 @@
       ],
       "confidence": "medium",
       "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.guanlu.v1",
+      "title": "天府入官禄宫的稳健管理与实业守成倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入官禄宫适合在成熟平台、运营管理、实业体系或资产守成领域稳步做深做大，优势在于控盘稳健与抗波动；需避免过度求稳错失窗口，同时远离缺乏基本面支撑的投机赛道。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会禄存、天相、辅弼或吉化时，事业规模与管理权威更稳固"
+        ],
+        "weaken": [
+          "落陷或逢煞忌文曲化忌时，易因过分谨慎局促或轻信投机方案导致停滞受损"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "career_stability",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "role_fit",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "career_business",
+          "subcategory": "entrepreneurship_vs_job",
+          "facet": "risk_appetite",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然大贵",
+          "必发大财",
+          "注定庸常"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.guanlu.v1",
+      "title": "太阴入官禄宫的细水长流与专业实业倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入官禄宫的职业优势在于细腻执行、长线耐心与服务品质，适配财务管理、文化设计、咨询服务、公共机构或稳健型企业运营；忌急功近利和激烈恶性竞争，重在持续复利。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会辅弼、昌曲、禄存或机月同梁吉化时，事业成就与收益转化更稳健"
+        ],
+        "weaken": [
+          "落陷或逢化忌、四煞冲照时，易因竞争损耗、方向摇摆或能量不足进展偏缓"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "work_style",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "industry_fit",
+          "facet": "industry_affinity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必掌大权",
+          "注定平常",
+          "必然致富"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.guanlu.v1",
+      "title": "贪狼入官禄宫的外务公关与多元拓展倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入官禄宫在对外连接、市场开拓、品牌公关与消费体验类行业颇具天赋，善于在人际互动中促成资源合作；建议在多元尝试中确立清晰主业护城河，避免战线过长稀释积累。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会火铃、禄曜或紫微武曲吉辅时，外务拓展与开创力更易放大成果"
+        ],
+        "weaken": [
+          "落陷或逢四煞化忌时，易因频繁变动、过度应酬或精力分散导致根基不稳"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "industry_fit",
+          "facet": "industry_affinity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "role_fit",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "career_stability",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "富贵双全",
+          "必然权贵",
+          "注定平常"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.guanlu.v1",
+      "title": "巨门入官禄宫的专门技能与口才辨析倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入官禄宫适合依托硬核专业技能、深度调研或口才表达建立职业壁垒，如法律合规、咨询顾问、教育培训、医疗技术、传播谈判等；职场经营须重沟通润滑与留痕合规，减少是非阻力。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会化禄、化权、禄存或太阳吉曜时，专业话语权与事业格局更易提升"
+        ],
+        "weaken": [
+          "落陷或逢化忌、羊陀火铃空劫时，易面临职场口舌纠纷、岗位不稳或事倍功半"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "industry_fit",
+          "facet": "industry_affinity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "work_style",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "career_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必有官非",
+          "必遭失职",
+          "注定徒劳"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.guanlu.v1",
+      "title": "天相入官禄宫的辅佐副职与协调稳定倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入官禄宫在组织中更契合“二把手”、项目统筹、业务运营、客户伙伴管理或制度执行类角色，能借助平台与协作网络发挥最大价值；独立创业或单打独斗时，宜找强势互补搭档。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天府、禄存、辅弼或三吉化时，平台借力与职业稳健度更突出"
+        ],
+        "weaken": [
+          "落陷或对宫煞忌重、受刑忌夹制时，易出现立场受夹、推进受阻或稳定性下降"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "role_fit",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "entrepreneurship_vs_job",
+          "facet": "autonomy_fit",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "食禄千钟",
+          "必遭攻击",
+          "必然跻身政界"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.guanlu.v1",
+      "title": "天梁入官禄宫的监察审核与专业管理倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入官禄宫具备天然的把关、审核、制度设计与专业顾问优势，契合风控审计、法务合规、质量管理、咨询规划、教育医疗或公共服务领域；职业选择宜重专业纵深与平台稳健度。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会辅弼魁钺、化禄权科或太阳吉曜时，专业声望与管理地位更稳固"
+        ],
+        "weaken": [
+          "落陷或与煞曜纠缠时，易出现多计划少落地、清高孤立或职场节奏偏慢"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "role_fit",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "industry_fit",
+          "facet": "industry_affinity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "entrepreneurship_vs_job",
+          "facet": "autonomy_fit",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必居高位",
+          "注定无成",
+          "必然扬名"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.guanlu.v1",
+      "title": "七杀入官禄宫的硬核实业与防投机倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入官禄宫适合在目标明确、竞争激烈、需要硬核交付的实业、技术工程、运维攻坚或一线带队岗位发力；核心职场风控是克制投机冲动，走“实业/硬技术 + 稳健风控”路线。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会紫微、禄存或众吉守照时，带队攻坚与实业拓展更容易成规模"
+        ],
+        "weaken": [
+          "平陷或逢煞忌空劫又涉足高杠杆投机时，易遭遇剧烈风波或阶段性挫败"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "industry_fit",
+          "facet": "industry_affinity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "career_business",
+          "subcategory": "entrepreneurship_vs_job",
+          "facet": "risk_appetite",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "career_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "绝对破败",
+          "注定庸常",
+          "必居高位"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.guanlu.v1",
+      "title": "破军入官禄宫的技艺兴家与波折攻坚倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "career"
+      ],
+      "subject": {
+        "palace": "官禄宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "官禄宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入官禄宫在变革改造、技术工艺、工厂实业或从零开创类任务中颇具爆发力，但职业进程往往伴随阶段性重组与风浪；最稳策略是以硬技艺或核心产品为锚，建立现金流缓冲以穿越周期。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并见化禄、化权、禄存与辅佐吉曜时，抗压反弹力强，能经波折而立业"
+        ],
+        "weaken": [
+          "落陷或逢化忌、羊陀空劫时，易面临业务剧烈波动、资金链承压或定位反复"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "career_direction",
+          "facet": "career_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "career_business",
+          "subcategory": "entrepreneurship_vs_job",
+          "facet": "risk_appetite",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "career_business",
+          "subcategory": "industry_fit",
+          "facet": "industry_affinity",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "到处乞求",
+          "必然破产",
+          "国家重臣"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-guanlu"
+      ],
+      "confidence": "medium",
+      "risk": "low"
     }
   ]
 }

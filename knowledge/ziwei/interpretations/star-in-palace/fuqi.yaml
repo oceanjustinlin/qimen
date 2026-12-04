@@ -456,6 +456,628 @@
       ],
       "confidence": "medium",
       "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.fuqi.v1",
+      "title": "天府入夫妻宫的务实持家与平淡保鲜课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入夫妻宫倾向吸引稳重能干、擅长打理现实生活的伴侣，关系基础通常较注重安全感与物质秩序；长期经营需刻意保留情感表达与共同情趣，避免把亲密关系过成单纯的事务搭档。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜、双方在生活节奏与情感表达上保持温情互动时，关系稳固长久"
+        ],
+        "weaken": [
+          "逢煞忌或对宫七杀廉贞冲击、且缺乏坦诚沟通时，易出现表面维系而情感疏离"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然外遇",
+          "注定生离",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.fuqi.v1",
+      "title": "太阴入夫妻宫的温润体贴与情绪敏感课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入夫妻宫在关系中看重温柔陪伴、情感默契与舒适的家庭氛围，容易吸引气质温和、心思细腻的伴侣；经营重点在于鼓励把委屈和需求说出口，并共同维护清晰的情感边界。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阳、吉曜且双方坦诚沟通情绪需求时，关系温和滋养且具默契"
+        ],
+        "weaken": [
+          "落陷或逢煞忌、桃花过旺时，易因敏感猜度、闷气积累或界限不清造成感情波折"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "interaction_style",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然外遇",
+          "注定克害",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.fuqi.v1",
+      "title": "贪狼入夫妻宫的活力吸引与边界自律课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入夫妻宫容易展开充满吸引力与话题感的恋情，伴侣多具个性魅力与生活热情；核心课题在于为关系建立稳定的信任契约与自律边界，避免因追求新鲜感或外部干扰动摇长期承诺。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会紫微、天刑空曜约束或双方成熟自律、共同拓展生活新鲜感时，关系生动而稳固"
+        ],
+        "weaken": [
+          "落陷或逢六煞化忌、过度纵情缺乏边界时，易因信任危机或情绪摇摆引发反复波折"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "expectation_gap",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "三度婚姻",
+          "必有外遇",
+          "注定离婚",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.fuqi.v1",
+      "title": "巨门入夫妻宫的言语磨合与信任沟通课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入夫妻宫的亲密关系常伴随高频观点碰撞，若沟通方式偏辩论或猜度，容易把小分歧放大为信任裂痕；建立“对事不对人、不翻旧账、坦诚核对而非猜测”的沟通习惯可大幅改善体验。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会太阳入庙、天梁、禄曜且双方保持理性包容与透明沟通时，磨合后反见深层默契"
+        ],
+        "weaken": [
+          "落陷或逢化忌、四煞纠缠时，易因口舌反复、猜疑冷战或表达失当消耗感情"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "interaction_style",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "expectation_gap",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "生离死别",
+          "污名失节",
+          "必致离婚",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.fuqi.v1",
+      "title": "天相入夫妻宫的熟人结缘与温和照应倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入夫妻宫在关系中重视得体、可靠与日常互助，缘分往往更容易在熟悉圈层、工作学习伙伴或信任朋友的介绍中萌芽；平时宜注意在照顾他人感受之余，也坦诚表达自己的真实底线。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并得财荫或天府吉曜会照时，伴侣助力与关系体面稳定度更佳"
+        ],
+        "weaken": [
+          "逢刑忌夹制或煞曜冲扰时，易受外部意见干扰或因过度迁就累积隐性委屈"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "interaction_style",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必配亲戚",
+          "注定幸福",
+          "必藏私房钱"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.fuqi.v1",
+      "title": "天梁入夫妻宫的成熟照拂与磨合定局倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入夫妻宫倾向吸引心智成熟、有主见且在关键时刻靠得住的伴侣，年龄或阅历互补往往更合拍；相处中需避免一方过度扮演“导师/评判者”角色，多用平等倾听替代讲道理。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并见化禄、化权或吉曜调和，且双方尊重彼此独立人格时，关系厚重可靠"
+        ],
+        "weaken": [
+          "落陷或逢刑煞孤寡叠加时，易因过度较真、冷硬疏离或阶段性聚少离多产生隔阂"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "interaction_style",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "生离死别",
+          "必为偏房",
+          "注定再婚",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.fuqi.v1",
+      "title": "七杀入夫妻宫的独立强势与晚定缓冲课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入夫妻宫常吸引干练独立、能独当一面的强势型伴侣，彼此在现实能力上可互相欣赏；经营关键在于避免权力博弈与情绪硬扛，给双方留足自主空间，在充分磨合后再作长期承诺。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会禄存、紫微或吉化，且双方懂得欣赏彼此独立性时，伴侣助力可观"
+        ],
+        "weaken": [
+          "落陷或逢煞忌刑耗叠加时，易因脾气急冲、互不相让或现实压力引发关系震荡"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "interaction_style",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "克三妻",
+          "克三夫",
+          "生离死别",
+          "必致倾家",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.fuqi.v1",
+      "title": "破军入夫妻宫的强势主导与非传统磨合课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "relationship"
+      ],
+      "subject": {
+        "palace": "夫妻宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "夫妻宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入夫妻宫在亲密关系中容易遇到个性强烈、不甘平庸的伴侣，关系往往需要打破固有期待、共同摸索适合彼此的相处规则；避免以控制欲代替亲密感，给感情留出成长与喘息空间。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微或昌曲吉曜，且双方心智成熟、平等协商生活节奏时，关系更具活力"
+        ],
+        "weaken": [
+          "逢六煞、天刑、空劫叠加或情绪化争强时，易因激烈分歧与信任耗损导致关系动荡"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "portrait",
+          "category": "relationship",
+          "subcategory": "partner_profile",
+          "facet": "partner_traits",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "relationship_stability",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "category": "relationship",
+          "subcategory": "marriage_pattern",
+          "facet": "expectation_gap",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "三妻以上",
+          "须做偏房",
+          "妻夺夫权",
+          "必然离婚",
+          "克夫",
+          "克妻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-fuqi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
     }
   ]
 }

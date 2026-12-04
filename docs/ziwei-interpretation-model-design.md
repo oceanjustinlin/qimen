@@ -563,6 +563,6 @@ M1 可以立即开始，是后续所有层的地基。
 | L4 主题合成层（Stage 6） | `lib/ziweiStaticAssessment.cjs`、`scripts/ziwei_report_evidence.cjs` | 输出 `StaticAssessment/v1`；有序三档强度（不打分）、`sanhe-core` 独占 `dominant`、保留 `unresolved` 冲突 |
 | L5 运限激活与状态差分（Stage 8–9） | `lib/ziweiDynamicAssessment.cjs`、`scripts/ziwei_skill_cli.cjs`、`packages/xuanxue-mcp/src/summarize.mjs` | 识别 6 类许可连接并引入“大限重于流年”（p251）与四化层级（p409）；无动态命题时状态严格为 `insufficient_evidence` |
 | 测试 | `scripts/ziwei_unfreeze_pipeline.test.cjs` | 覆盖 M3 修正项、L2 三态与门禁、L4 流派与冲突、L5 激活与差分及端到端信封校验 |
-| M2 星入宫引擎底座 | `scripts/ziwei_report_evidence.cjs`、`lib/ziweiStaticAssessment.cjs`、`packages/xuanxue-mcp/src/summarize.mjs` | 自动加载 `interpretations/star-in-palace/*.yaml`、强制 `palace_has_star` 宫星一致性、`star_in_palace` 优先排序与同星泛化降级（`demoted_by`）、输出细分 `static_assessment.facets[]` |
-| M2 上半批知识入库（36/84） | `knowledge/ziwei/interpretations/star-in-palace/{ming,guanlu,caibo,fuqi,qianyi,fude}.yaml`、`sources/mingli-tianji/excerpts.jsonl` | 紫微、天机、太阳、武曲、天同、廉贞 × 六核心宫 36 条已审核命题与 36 条去刻板短摘录；回归基线升级至 59 条已审核命题 / 152 条报告结论；其余 8 星（天府至破军 = 48 条）待下半册原书到位后补齐 |
+| M2 星入宫引擎底座 | `scripts/ziwei_report_evidence.cjs`、`lib/ziweiStaticAssessment.cjs`、`packages/xuanxue-mcp/src/summarize.mjs` | 自动加载 `interpretations/star-in-palace/*.yaml`、强制 `palace_has_star` 宫星一致性、`star_in_palace` 优先排序与同星泛化降级（`demoted_by`）、输出细分 `static_assessment.facets[]`；MCP `summary` 模式同步精简冗余 `matched_facts` 与槽位重复字段 |
+| M2 全量知识入库（84/84 完成） | `knowledge/ziwei/interpretations/star-in-palace/{ming,guanlu,caibo,fuqi,qianyi,fude}.yaml`、`sources/mingli-tianji/excerpts.jsonl` | 全部 14 主星（紫微至破军）× 六核心宫 84 条已审核命题与 84 条去刻板短摘录入库完成；回归基线升级至 107 条已审核命题 / 178 条报告结论 |
 
