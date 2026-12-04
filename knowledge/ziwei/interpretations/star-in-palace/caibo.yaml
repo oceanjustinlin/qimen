@@ -1,0 +1,433 @@
+{
+  "schema_version": "ziwei-interpretations/v2",
+  "propositions": [
+    {
+      "id": "interp.star-in-palace.ziwei.caibo.v1",
+      "title": "紫微入财帛宫的职权带财与体面收支倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth"
+      ],
+      "subject": {
+        "palace": "财帛宫",
+        "stars": [
+          "紫微"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "财帛宫",
+            "star": "紫微"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "紫微入财帛宫的进财方式多与岗位级别、专业声望或资源调度相关，倾向有稳定可用之财与体面消费；但紫微本身重名甚于逐利，能否长期沉淀资产仍依赖禄曜与主动储蓄纪律。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会天府且见禄存、化禄或吉曜时，资源调度与长期资产沉淀更扎实"
+        ],
+        "weaken": [
+          "缺少禄曜承接或见煞忌耗散时，易出现体面支出偏高、进账多而留存有限"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "income_mode",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "income_model",
+          "facet": "income_mode",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然巨富",
+          "注定大富",
+          "必然发财"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p51.ziwei-caibo"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianji.caibo.v1",
+      "title": "天机入财帛宫的动脑生财与现金流波动倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth"
+      ],
+      "subject": {
+        "palace": "财帛宫",
+        "stars": [
+          "天机"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "财帛宫",
+            "star": "天机"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天机入财帛宫更适合依靠知识服务、专业技术、策划咨询、信息差或巧艺白手进财，收入随市场与项目变化较明显；理财重点在于防范资金高频流动导致的财来财去，建立自动化留存机制。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会太阴、禄存或化禄并见吉曜时，专业变现与长期财务规划更易兼得"
+        ],
+        "weaken": [
+          "落陷或见煞忌时，易因频繁尝试、短线切换增加试错支出与资金起伏"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "income_mode",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "income_model",
+          "facet": "income_mode",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然破产",
+          "注定财来财去",
+          "必成巨富"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p73.tianji-caibo"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyang.caibo.v1",
+      "title": "太阳入财帛宫的散财倾向与储蓄课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth"
+      ],
+      "subject": {
+        "palace": "财帛宫",
+        "stars": [
+          "太阳"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "财帛宫",
+            "star": "太阳"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阳入财帛宫在赚钱上多凭公开口碑、专业输出或团队协作带动，同时带有慷慨大方、开销偏快、不易在活期留住现金的特点；财务管理上更宜通过强制储蓄、稳健置产或分账预算增强守财能力。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会太阴或禄曜、且田宅/合作方具备守财结构时，更容易实现先散后聚"
+        ],
+        "weaken": [
+          "见刑煞化忌或过度顾及面子与人情支出时，易出现辛劳付出而结余偏薄"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "注定破财",
+          "一生无财",
+          "必成富翁"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p92.taiyang-caibo"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.wuqu.caibo.v1",
+      "title": "武曲入财帛宫的实质生财与经营倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth"
+      ],
+      "subject": {
+        "palace": "财帛宫",
+        "stars": [
+          "武曲"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "财帛宫",
+            "star": "武曲"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "武曲入财帛宫处于得位状态，对实质收益、成本核算与务实变现敏感度高，适合通过实业经营、硬技能交付或系统化资产运作积累财富；但须严守风控，避免冲动加杠杆或高风险博弈。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会禄存、化禄、天马或天府时，现金流与资产积累能力更突出"
+        ],
+        "weaken": [
+          "无吉助或逢煞忌冲照时，易陷入高强度劳碌进财或资金大进大出"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "wealth_capacity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "income_mode",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "家财万贯",
+          "倾家荡产",
+          "必然暴富"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p111.wuqu-caibo"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tiantong.caibo.v1",
+      "title": "天同入财帛宫的薄资起家与缓聚倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth"
+      ],
+      "subject": {
+        "palace": "财帛宫",
+        "stars": [
+          "天同"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "财帛宫",
+            "star": "天同"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天同入财帛宫多走白手起步、细水长流的温和生财路径，适合结合服务体验、文化消费或专业口碑逐步放大利润，往往越往中后期越见沉淀；平时需留意随性消费与预算松散问题。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会太阴、天梁或禄存吉曜时，稳健聚财与持续现金流更顺畅"
+        ],
+        "weaken": [
+          "落陷或煞忌集中、又缺乏储蓄纪律时，易出现随手消耗与难聚余财"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "income_mode",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "retention",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然富足终身",
+          "注定贫穷",
+          "必然发财"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p129.tiantong-caibo"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.lianzhen.caibo.v1",
+      "title": "廉贞入财帛宫的竞争求财与风控课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth"
+      ],
+      "subject": {
+        "palace": "财帛宫",
+        "stars": [
+          "廉贞"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "财帛宫",
+            "star": "廉贞"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "廉贞入财帛宫的进财场景多带竞争性、交际性或高变化度，擅长在动态市场中捕捉机会；同时资金波动与合规摩擦风险高于平均水平，务必重视契约规范、税务合规与风险隔离。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天府、天相或正向禄曜时，竞争进财更易转化为稳健留存"
+        ],
+        "weaken": [
+          "落陷或逢刑耗劫忌叠加时，需高度警惕合作纠纷、契约失误与冲动损财"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "general_wealth",
+          "facet": "income_mode",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "廉贞入财帛宫的竞争纠纷与合规风控约束"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必惹官非",
+          "必然贫穷",
+          "必然横发"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p143.lianzhen-caibo"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    }
+  ]
+}

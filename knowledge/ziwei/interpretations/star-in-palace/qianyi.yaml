@@ -1,0 +1,369 @@
+{
+  "schema_version": "ziwei-interpretations/v2",
+  "propositions": [
+    {
+      "id": "interp.star-in-palace.ziwei.qianyi.v1",
+      "title": "紫微入迁移宫的外部声望与贵人助力倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "紫微"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "紫微"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "紫微入迁移宫利于拓展更高层级的外部平台与社交圈层，在异地、出差或外部合作中容易获得尊重与提携；若遇煞忌干扰，则需主动放下身段、避免孤高疏离。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会左辅右弼、天府或吉曜时，异地发展与外部贵人支持更明显"
+        ],
+        "weaken": [
+          "逢空劫化忌或缺少地气衔接时，易在外感到孤立寡合或沟通成本偏高"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "紫微入迁移宫的外部环境与贵人面"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然富贵双全",
+          "外出必发"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p51.ziwei-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianji.qianyi.v1",
+      "title": "天机入迁移宫的动中求机与外展适配倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "天机"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "天机"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天机入迁移宫偏向在流动与变化中寻找机会，适度出差、跨区域业务、换环境或接触多元圈层往往更能激发状态，长期一成不变反而容易心烦生倦；需防范为动而动带来的奔波损耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会太阴、禄存、化禄或吉曜时，跨区域拓展与多方奔走更易带来实质收益"
+        ],
+        "weaken": [
+          "逢四煞化忌时，易因频繁变动、沟通误解或奔波过度导致心力分散"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天机入迁移宫的流动适应与外展环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "出门必发",
+          "留本地必有灾"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p73.tianji-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyang.qianyi.v1",
+      "title": "太阳入迁移宫的外向拓名与奔波留意",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "太阳"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "太阳"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阳入迁移宫适合主动向外拓展舞台、参与公开交流与行业露出，容易在外部场域建立口碑与人脉；但需分辨有效曝光与无效奔忙，并注意财务与体力的现实承接。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并见吉曜时，外出发展与公开声望更容易获得外部助推"
+        ],
+        "weaken": [
+          "落陷或逢化忌煞曜时，易出现四处奔忙、事倍功半或劳神透支"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阳入迁移宫的外部曝光与奔波张力"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "出门必病灾",
+          "必定改嫁",
+          "必发大财"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p92.taiyang-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.wuqu.qianyi.v1",
+      "title": "武曲入迁移宫的异域实干与是非防范",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "武曲"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "武曲"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "武曲入迁移宫在外发展以行动落地、商贸开拓和硬实力见长，若有充足资源与团队支撑，跨区域经营潜力可观；若只身硬拼或逢煞忌，则容易面临高强度奔劳与合作摩擦。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会天府、天相、禄马等吉曜时，异地实务与商业拓展更顺利"
+        ],
+        "weaken": [
+          "见煞忌或单打独斗时，易在外部竞争中产生是非摩擦与身心劳累"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "武曲入迁移宫的异地实务与竞争环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必生是非",
+          "必成巨商",
+          "必然发财"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p111.wuqu-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tiantong.qianyi.v1",
+      "title": "天同入迁移宫的外出得助与温和适应倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "天同"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "天同"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天同入迁移宫往往具备不错的外部人缘与环境适应度，走出去学习、合作或异地发展时较易遇友善助力；若遇煞忌空劫干扰，外出决策与行程安排宜更稳妥保守，减少意外损耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会天梁、太阴或众吉守照时，外出贵人运与舒适度更佳"
+        ],
+        "weaken": [
+          "见六煞或空劫大耗时，易因准备不足、被动拖延导致外务受挫或额外开销"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天同入迁移宫的外部亲和与贵人面"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然大发达",
+          "滞留他乡",
+          "必有灾祸"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p129.tiantong-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.lianzhen.qianyi.v1",
+      "title": "廉贞入迁移宫的外向历练与风控提示",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall",
+        "career",
+        "travel"
+      ],
+      "subject": {
+        "palace": "迁移宫",
+        "stars": [
+          "廉贞"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "迁移宫",
+            "star": "廉贞"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "廉贞入迁移宫在外部社交、商务拓展与动态环境中往往更能施展活力，适合通过走出去打开局面；同时对外交往须严守规则与防骗风控，避免在压力叠加期冲动行事。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会天府、天相或禄曜时，外向开拓更容易形成稳定合作成果"
+        ],
+        "weaken": [
+          "逢四煞、化忌或刑耗叠加时，需高度重视出行安全、合同审核与人际是非"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "廉贞入迁移宫的外向拓展与风险边界"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "客死他乡",
+          "路边埋尸",
+          "必遭车祸"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p143.lianzhen-qianyi"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    }
+  ]
+}

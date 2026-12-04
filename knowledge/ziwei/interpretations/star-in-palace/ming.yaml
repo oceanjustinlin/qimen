@@ -1,0 +1,359 @@
+{
+  "schema_version": "ziwei-interpretations/v2",
+  "propositions": [
+    {
+      "id": "interp.star-in-palace.ziwei.ming.v1",
+      "title": "紫微入命宫的统筹与听言倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "紫微"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "紫微"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "紫微入命更偏向主导、自尊与统筹视角，面对压力常有一定自我缓冲能力；但若缺少良性辅佐与反馈机制，也容易耳根偏软、受他人言辞影响或在独断与犹豫间摇摆。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "见化权、化科或辅弼等吉曜会照，且现实中有清晰制度与坦诚反馈时，统筹与担当更稳健"
+        ],
+        "weaken": [
+          "孤立无援或煞忌集中时，易出现主观过强、轻信附和或决策摇摆"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "紫微入命宫的自我底盘与决策风格"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "天生帝王",
+          "注定掌权",
+          "一生孤僻"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p51.ziwei-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianji.ming.v1",
+      "title": "天机入命宫的机敏与善思倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天机"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天机"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天机入命多表现为思维敏捷、善于观察分析与灵活应变，待人通常温和有礼；但因节奏偏快、思虑繁多，也较容易出现心急、反复权衡或情绪随外境起伏的状态。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺或会昌曲、化科及吉曜时，条理化思考、策划与学习能力更易稳定输出"
+        ],
+        "weaken": [
+          "落陷或煞忌集中时，容易因思虑过重、性急多变而增加内耗与试错成本"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天机入命宫的思考与应变底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必是天才",
+          "注定多变",
+          "必然劳碌"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p73.tianji-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyang.ming.v1",
+      "title": "太阳入命宫的外向与责任倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "太阳"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "太阳"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阳入命多呈外向热忱、乐于承担责任与公开表达的倾向，个人成就感常与社会认可和影响力挂钩；若能量偏弱或透支，则需留意虎头蛇尾、精力分散及名大于实的落差。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "落庙旺宫位并见吉曜或正向四化时，公信力、持续投入与外展能力更扎实"
+        ],
+        "weaken": [
+          "落陷或逢化忌、煞曜时，易出现先勤后倦、过度操心或付出与回报失衡"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阳入命宫的表达与担当底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必定显贵",
+          "大富大贵",
+          "注定成名"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p92.taiyang-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.wuqu.ming.v1",
+      "title": "武曲入命宫的刚毅与实干倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "武曲"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "武曲"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "武曲入命偏向刚直果断、重信守诺与高效执行，具备务实经营与资源敏感度；短板常在沟通偏硬、不擅圆滑周旋，以及行动快于周密规划带来的冲动风险。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺或会天府、禄曜与吉星时，务实执行与长期资产经营更容易沉淀成果"
+        ],
+        "weaken": [
+          "逢煞忌或缺少协作缓冲时，易因过于刚硬、急躁或短虑造成人际与财务摩擦"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "武曲入命宫的刚毅执行底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然暴富",
+          "注定发财",
+          "性格孤独"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p111.wuqu-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tiantong.ming.v1",
+      "title": "天同入命宫的温和与构想倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "天同"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "天同"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天同入命多呈温和包容、善于协调与注重精神感受的特质，思考相对审慎且具学习与审美潜力；主要课题在于行动力偏被动、构想多而落地耐心不足，需要外部节奏推动。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并获化权、吉曜或适度历练激发时，温和亲和力更容易转化为持续成果"
+        ],
+        "weaken": [
+          "结构过于安逸或落陷见煞时，易因拖延、被动观望导致计划停留在构想层面"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天同入命宫的温和与行动力底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一生享福",
+          "注定懒散",
+          "必然长寿"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p129.tiantong-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.lianzhen.ming.v1",
+      "title": "廉贞入命宫的洒脱与张力倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "overall"
+      ],
+      "subject": {
+        "palace": "命宫",
+        "stars": [
+          "廉贞"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "命宫",
+            "star": "廉贞"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "廉贞入命常具鲜明个性、强原则感与社交感染力，内有理想追求、外显干练洒脱；若缺乏规范约束或压力叠加，也容易表现出自信过强、情绪急躁或人际边界冲突。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "会紫微、天府或昌曲禄马时，理想与自我要求更易转化为管理与实务成果"
+        ],
+        "weaken": [
+          "落陷或逢煞忌刑耗叠加时，需防冲动争执、合规风险与情绪化决策"
+        ]
+      },
+      "modifiers": [],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "廉贞入命宫的个性与边界底盘"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必有官非",
+          "淫乱倾向",
+          "注定意外"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p143.lianzhen-ming"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    }
+  ]
+}

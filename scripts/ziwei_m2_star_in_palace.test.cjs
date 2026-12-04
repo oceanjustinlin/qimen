@@ -32,6 +32,14 @@ function buildChart(birthDate = '1990-05-15 10:30:00', gender = '男') {
 function makeTempKnowledge(setup) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ziwei-m2-'));
   fs.cpSync(KNOWLEDGE_ROOT, root, { recursive: true });
+  const sipDir = path.join(root, 'interpretations', 'star-in-palace');
+  if (fs.existsSync(sipDir)) {
+    for (const file of fs.readdirSync(sipDir)) {
+      if (file.endsWith('.yaml') || file.endsWith('.yml')) {
+        fs.unlinkSync(path.join(sipDir, file));
+      }
+    }
+  }
   setup(root);
   return root;
 }
@@ -242,3 +250,29 @@ test('M2 门禁：star-in-palace 缺少宫位条件约束或状态未达 reviewe
     fs.rmSync(draftOnly, { recursive: true, force: true });
   }
 });
+
+test('M2 上半批真库端到端：紫微至廉贞 × 六核心宫 36 条命题自动生效并点亮细分维度与降级泛化', () => {
+  // 1990-05-15 10:30 男：夫妻宫有武曲，迁移宫有廉贞
+  const chart = buildChart('1990-05-15 10:30:00', '男');
+  const relationship = composeEvidenceReport({ chart, topic: 'relationship', knowledgeRoot: KNOWLEDGE_ROOT });
+
+  const wuquFuqi = relationship.conclusions.find((c) => c.proposition_id === 'interp.star-in-palace.wuqu.fuqi.v1');
+  assert.ok(wuquFuqi, '夫妻宫武曲应命中真实 M2 星入宫命题');
+  assert.equal(wuquFuqi.kind, 'star_in_palace');
+  assert.equal(wuquFuqi.context_role, 'exact_topic');
+  assert.equal(wuquFuqi.palace, '夫妻宫');
+
+  // L4：武曲入夫妻宫应作为主判并降级同星泛化命题，同时点亮 3 个关系细分 facet
+  const subjectSlot = relationship.static_assessment.slots.find((s) => s.slot === 'subject_state');
+  const demotedWuqu = subjectSlot.supporting.find((s) => s.id === 'interp.star.wuqu.base.v1');
+  assert.ok(demotedWuqu, '同星泛化命题应保留于 supporting');
+  assert.equal(demotedWuqu.demoted_by, 'interp.star-in-palace.wuqu.fuqi.v1');
+
+  assert.ok(relationship.static_assessment.coverage.star_in_palace_count >= 1);
+  assert.ok(relationship.static_assessment.coverage.facets_covered >= 3);
+  assert.equal(relationship.dimension_coverage.uncovered_facets.includes('partner_profile.partner_traits'), false);
+  assert.equal(relationship.dimension_coverage.uncovered_facets.includes('marriage_pattern.interaction_style'), false);
+  assert.equal(relationship.dimension_coverage.uncovered_facets.includes('marriage_pattern.expectation_gap'), false);
+  assert.equal(validateReportOutput(relationship, { chart, knowledgeRoot: KNOWLEDGE_ROOT }).valid, true);
+});
+
