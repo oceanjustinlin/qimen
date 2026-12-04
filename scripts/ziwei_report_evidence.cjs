@@ -213,13 +213,66 @@ function assertFacetAnnotations(proposition) {
   });
 }
 
+const STAR_IN_PALACE_DIR = path.join('interpretations', 'star-in-palace');
+
+function discoverInterpretationFiles(knowledgeRoot) {
+  const files = [...INTERPRETATION_FILES];
+  const starInPalaceRoot = path.join(knowledgeRoot, STAR_IN_PALACE_DIR);
+  if (fs.existsSync(starInPalaceRoot) && fs.statSync(starInPalaceRoot).isDirectory()) {
+    const extras = fs.readdirSync(starInPalaceRoot)
+      .filter((name) => name.endsWith('.yaml') || name.endsWith('.yml'))
+      .sort()
+      .map((name) => path.join(STAR_IN_PALACE_DIR, name));
+    files.push(...extras);
+  }
+  return files;
+}
+
+function collectConditionPredicates(condition, out = []) {
+  if (!condition || typeof condition !== 'object') return out;
+  if (own(condition, 'all')) condition.all.forEach((item) => collectConditionPredicates(item, out));
+  else if (own(condition, 'any')) condition.any.forEach((item) => collectConditionPredicates(item, out));
+  else if (own(condition, 'not')) collectConditionPredicates(condition.not, out);
+  else out.push(condition);
+  return out;
+}
+
+/**
+ * M2 门禁：star-in-palace 命题（或同时声明 subject.palace 与 subject.stars 的命题）
+ * 必须在 conditions 中显式约束该宫位与每一颗主体星，杜绝无宫位约束的伪星入宫命题。
+ */
+function assertStarInPalaceConsistency(proposition, relativePath) {
+  const isStarInPalaceDir = relativePath.split(path.sep).includes('star-in-palace');
+  const hasBoth = Boolean(proposition.subject?.palace && Array.isArray(proposition.subject?.stars) && proposition.subject.stars.length);
+  if (!isStarInPalaceDir && !hasBoth) return;
+  if (!hasBoth) {
+    throw makeReportError(
+      'REPORT_PROPOSITION_INVALID',
+      `${proposition.id} 位于 star-in-palace 目录，但未同时声明 subject.palace 与 subject.stars。`,
+    );
+  }
+  const predicates = collectConditionPredicates(proposition.conditions);
+  const { palace, stars } = proposition.subject;
+  stars.forEach((star) => {
+    const matched = predicates.some((p) => (
+      p.feature === 'palace_has_star' && p.palace === palace && p.star === star
+    ));
+    if (!matched) {
+      throw makeReportError(
+        'REPORT_PROPOSITION_INVALID',
+        `${proposition.id} 的 conditions 缺少对 ${palace}·${star} 的显式 palace_has_star 约束。`,
+      );
+    }
+  });
+}
+
 function buildPropositions(knowledgeRoot) {
   const schema = readJson(path.join(knowledgeRoot, 'schemas', 'interpretation.schema.json'));
   const validate = new Ajv({ allErrors: true, strict: true }).compile(schema);
   const propositions = [];
   const ids = new Set();
 
-  INTERPRETATION_FILES.forEach((relativePath) => {
+  discoverInterpretationFiles(knowledgeRoot).forEach((relativePath) => {
     const document = readYaml(path.join(knowledgeRoot, relativePath));
     if (document?.schema_version !== 'ziwei-interpretations/v2') {
       throw makeReportError(
@@ -235,6 +288,7 @@ function buildPropositions(knowledgeRoot) {
           clone(validate.errors),
         );
       }
+      assertStarInPalaceConsistency(proposition, relativePath);
       assertFacetAnnotations(proposition);
       try {
         assertModifiers(proposition);
@@ -464,6 +518,9 @@ function dimensionCoverage(conclusions, template, propositionById) {
 }
 
 function propositionType(proposition) {
+  if (proposition.subject.palace && Array.isArray(proposition.subject.stars) && proposition.subject.stars.length) {
+    return 'star_in_palace';
+  }
   if (proposition.subject.palace) return 'palace';
   if (proposition.subject.stars) return 'star';
   if (proposition.subject.mutagens) return 'mutagen';
@@ -491,11 +548,14 @@ function highestPriorityPalace(matchedFacts, template) {
 
 function conclusionSortKey(conclusion, template) {
   const palaceOrder = template.palace_priority.indexOf(conclusion.palace);
-  const readingOrder = template.reading_order.indexOf(conclusion.kind);
+  const readingKind = conclusion.kind === 'star_in_palace' ? 'star' : conclusion.kind;
+  const readingOrder = template.reading_order.indexOf(readingKind);
+  const specificityOrder = conclusion.kind === 'star_in_palace' ? 0 : 1;
   const schoolOrder = template.school_order.indexOf(conclusion.school);
   return [
     palaceOrder < 0 ? Number.MAX_SAFE_INTEGER : palaceOrder,
     readingOrder < 0 ? Number.MAX_SAFE_INTEGER : readingOrder,
+    specificityOrder,
     schoolOrder < 0 ? Number.MAX_SAFE_INTEGER : schoolOrder,
     conclusion.proposition_id,
   ];
@@ -658,6 +718,9 @@ function validateReportOutput(
   const baseStrengthByProposition = new Map(
     knowledge.propositions.map((item) => [item.id, item.claim.strength]),
   );
+  const subjectByProposition = new Map(
+    knowledge.propositions.map((item) => [item.id, item.subject]),
+  );
   const expectedStaticAssessment = synthesizeStaticAssessment({
     topic: template.topic,
     template,
@@ -665,6 +728,7 @@ function validateReportOutput(
     patterns: expectedPatterns,
     dimensionCoverage: expectedCoverage,
     baseStrengthByProposition,
+    subjectByProposition,
   });
   if (report.static_assessment !== undefined && !valuesEqual(report.static_assessment, expectedStaticAssessment)) {
     throw makeReportError('REPORT_STATIC_ASSESSMENT_MISMATCH', '报告的静态主题合成结果与结论不一致。');
@@ -746,6 +810,9 @@ function composeEvidenceReport({
   const baseStrengthByProposition = new Map(
     knowledge.propositions.map((item) => [item.id, item.claim.strength]),
   );
+  const subjectByProposition = new Map(
+    knowledge.propositions.map((item) => [item.id, item.subject]),
+  );
   const staticAssessment = synthesizeStaticAssessment({
     topic: template.topic,
     template,
@@ -753,6 +820,7 @@ function composeEvidenceReport({
     patterns,
     dimensionCoverage: coverage,
     baseStrengthByProposition,
+    subjectByProposition,
   });
 
   const report = {

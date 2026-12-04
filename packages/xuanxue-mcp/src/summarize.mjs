@@ -193,6 +193,14 @@ function compactStaticAssessment(sa) {
       pressure: Array.isArray(s.pressure) ? s.pressure.map(stripSlotEntryNoise) : [],
     }));
   }
+  if (Array.isArray(out.facets)) {
+    out.facets = out.facets.map((f) => ({
+      ...f,
+      dominant: stripSlotEntryNoise(f.dominant),
+      supporting: Array.isArray(f.supporting) ? f.supporting.map(stripSlotEntryNoise) : [],
+      pressure: Array.isArray(f.pressure) ? f.pressure.map(stripSlotEntryNoise) : [],
+    }));
+  }
   return out;
 }
 
