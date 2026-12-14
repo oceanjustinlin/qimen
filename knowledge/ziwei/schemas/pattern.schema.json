@@ -1,0 +1,267 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qimen.local/schemas/ziwei/pattern.schema.json",
+  "title": "Ziwei Pattern Rule (L2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "school",
+    "status",
+    "anchor_palace",
+    "topics",
+    "requires",
+    "breaks",
+    "summary",
+    "evidence",
+    "confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^pattern\\.[a-z0-9-]+\\.v[1-9][0-9]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": ["auspicious", "pressure", "mixed"]
+    },
+    "school": {
+      "enum": ["sanhe-core", "feixing-aux", "classical-reference"]
+    },
+    "status": {
+      "enum": ["draft_ocr", "extracted", "visually_verified", "cross_checked", "reviewed", "deprecated"]
+    },
+    "anchor_palace": {
+      "enum": [
+        "命宫",
+        "身宫",
+        "命身宫",
+        "兄弟宫",
+        "夫妻宫",
+        "子女宫",
+        "财帛宫",
+        "疾厄宫",
+        "迁移宫",
+        "交友宫",
+        "官禄宫",
+        "田宅宫",
+        "福德宫",
+        "父母宫",
+        "任意宫"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["overall", "career", "wealth", "relationship"]
+      }
+    },
+    "requires": {
+      "$ref": "#/definitions/conditionGroup"
+    },
+    "breaks": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/definitions/conditionGroup" }
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requires", "breaks"],
+      "properties": {
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z0-9-]+\\.[a-z0-9.-]+$"
+          }
+        },
+        "breaks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^source\\.[a-z0-9-]+\\.[a-z0-9.-]+$"
+          }
+        }
+      }
+    },
+    "confidence": {
+      "enum": ["low", "medium", "high"]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "palaceRef": {
+      "enum": [
+        "$anchor",
+        "命宫",
+        "兄弟宫",
+        "夫妻宫",
+        "子女宫",
+        "财帛宫",
+        "疾厄宫",
+        "迁移宫",
+        "交友宫",
+        "官禄宫",
+        "田宅宫",
+        "福德宫",
+        "父母宫"
+      ]
+    },
+    "branch": {
+      "enum": ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+    },
+    "mutagen": {
+      "enum": ["禄", "权", "科", "忌"]
+    },
+    "leaf": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "scope", "stars", "match"],
+          "properties": {
+            "op": { "const": "palace_has_stars" },
+            "palace": { "$ref": "#/definitions/palaceRef" },
+            "scope": { "enum": ["self", "opposite", "trine", "sanfang", "adjacent"] },
+            "stars": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "match": { "enum": ["all", "any"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "branches"],
+          "properties": {
+            "op": { "const": "palace_branch_in" },
+            "palace": { "$ref": "#/definitions/palaceRef" },
+            "branches": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/definitions/branch" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "scope", "mutagens", "match"],
+          "properties": {
+            "op": { "const": "palace_has_mutagens" },
+            "palace": { "$ref": "#/definitions/palaceRef" },
+            "scope": { "enum": ["self", "opposite", "trine", "sanfang"] },
+            "mutagens": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/definitions/mutagen" }
+            },
+            "match": { "enum": ["all", "any"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "stars"],
+          "properties": {
+            "op": { "const": "adjacent_pair" },
+            "palace": { "$ref": "#/definitions/palaceRef" },
+            "stars": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "branch", "stars", "match"],
+          "properties": {
+            "op": { "const": "branch_has_stars" },
+            "branch": { "$ref": "#/definitions/branch" },
+            "stars": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "match": { "enum": ["all", "any"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "required", "with_any"],
+          "properties": {
+            "op": { "const": "same_palace_stars" },
+            "required": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "with_any": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "condition": {
+      "anyOf": [
+        { "$ref": "#/definitions/leaf" },
+        { "$ref": "#/definitions/conditionGroup" }
+      ]
+    },
+    "conditionGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "all": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/condition" }
+        },
+        "any": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/condition" }
+        },
+        "not": {
+          "$ref": "#/definitions/condition"
+        }
+      }
+    }
+  }
+}

@@ -23,7 +23,8 @@ function walk(d) {
 before(() => {
   tmp = mkdtempSync(join(tmpdir(), 'xuanxue-pack-'));
   const out = execFileSync(npm, ['pack', '--json', '--pack-destination', tmp], { cwd: pkgDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
-  const info = JSON.parse(out)[0];
+  const parsed = JSON.parse(out);
+  const info = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0];
   tgz = join(tmp, info.filename);
   console.error(`pack: ${info.filename} size=${info.size} unpacked=${info.unpackedSize} files=${info.entryCount}`);
   const app = join(tmp, 'app');

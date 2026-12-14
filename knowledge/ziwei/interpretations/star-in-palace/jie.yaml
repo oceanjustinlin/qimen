@@ -1,0 +1,2123 @@
+{
+  "schema_version": "ziwei-interpretations/v2",
+  "propositions": [
+    {
+      "id": "interp.star-in-palace.ziwei.jie.v1",
+      "title": "紫微入疾厄宫的饮食节律与消化保养提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "紫微"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "紫微"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "紫微入疾厄宫通常具备较强的自我恢复意识，日常保养宜把重点放在三餐规律、饮食清淡均衡以及舒缓胸闷气滞上；遇压力期注意不过度应酬进补，定期体检即可（非医疗诊断）。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜时，日常体能底子与恢复适应力相对稳健"
+        ],
+        "weaken": [
+          "逢煞忌重重或生活饮食失节时，易因肠胃负担、作息紊乱引发不适感"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.ziwei.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "紫微",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p51.ziwei-jie"
+          ],
+          "note": "紫微于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.ziwei.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "紫微",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p51.ziwei-jie"
+          ],
+          "note": "紫微于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.ziwei.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.ziwei.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "紫微入疾厄宫的饮食节律与日常保养提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一生无病",
+          "必患结石",
+          "必得暗病"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p51.ziwei-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianji.jie.v1",
+      "title": "天机入疾厄宫的神经舒缓与用脑减压提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "天机"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "天机"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天机入疾厄宫最常见的透支来自“脑子停不下来”，日常养生重点在于建立下班/睡前关机习惯、保护视力与缓解肩颈紧绷，减少长期熬夜和过度思虑（仅作生活参考）。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜且作息规律时，精力恢复与情绪平稳度更佳"
+        ],
+        "weaken": [
+          "落陷或逢火铃煞忌时，易因思虑过重、睡眠不足引发疲劳与状态下滑"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianji.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天机",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p73.tianji-jie"
+          ],
+          "note": "天机于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianji.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天机",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p73.tianji-jie"
+          ],
+          "note": "天机于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianji.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianji.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天机入疾厄宫的用脑节律与减压提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必患肝病",
+          "必然手术",
+          "注定体弱"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p73.tianji-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyang.jie.v1",
+      "title": "太阳入疾厄宫的用眼防护与降燥减压提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "太阳"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "太阳"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阳入疾厄宫往往精力投入度高、习惯硬扛忙碌，日常养生重在“防透支、降燥火、护视力”——减少长时间盯屏与情绪急躁，留足午休或有氧运动以平衡节律。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜时，整体精力充沛、恢复节奏较快"
+        ],
+        "weaken": [
+          "落陷或逢羊陀化忌时，需格外重视视力保护、规律休息与压力管理"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.taiyang.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阳",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p92.taiyang-jie"
+          ],
+          "note": "太阳于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.taiyang.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阳",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p92.taiyang-jie"
+          ],
+          "note": "太阳于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.taiyang.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.taiyang.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阳入疾厄宫的护眼与降燥减压提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必患高血压",
+          "必然失明",
+          "必脑溢血"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p92.taiyang-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.wuqu.jie.v1",
+      "title": "武曲入疾厄宫的呼吸防护与运动安全提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "武曲"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "武曲"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "武曲入疾厄宫常有“轻伤不下火线”的硬扛习惯，日常宜养成温和持续的有氧习惯、注重空气与呼吸防护，同时在健身、驾驶或体能活动中做好热身与安全防护。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会吉曜时，整体耐力与恢复基础相对稳健"
+        ],
+        "weaken": [
+          "落陷或逢四煞、空劫刑耗时，更须注意安全防护、规律休养与定期检查"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.wuqu.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "武曲",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p111.wuqu-jie"
+          ],
+          "note": "武曲于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.wuqu.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "武曲",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p111.wuqu-jie"
+          ],
+          "note": "武曲于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.wuqu.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.wuqu.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "武曲入疾厄宫的呼吸防护与运动安全提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必动手术",
+          "必患重病",
+          "必然伤残"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p111.wuqu-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tiantong.jie.v1",
+      "title": "天同入疾厄宫的温润调养与作息规律提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "天同"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "天同"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天同入疾厄宫往往适合循序渐进的温和养生（如散步、游泳、泡脚与规律睡眠），既避免过度透支也防范久坐不动导致的体能偏软，定期体检保持良好生活习惯即可。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会吉曜时，整体身心恢复节奏较为平稳"
+        ],
+        "weaken": [
+          "落陷或逢煞忌时，易因作息松散、久坐受凉或情绪郁闷影响日常状态"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tiantong.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天同",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p129.tiantong-jie"
+          ],
+          "note": "天同于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tiantong.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天同",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p129.tiantong-jie"
+          ],
+          "note": "天同于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tiantong.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tiantong.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天同入疾厄宫的温和调养与作息提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必患肾病",
+          "必得怪病"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p129.tiantong-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.lianzhen.jie.v1",
+      "title": "廉贞入疾厄宫的情绪降噪与作息节制提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "廉贞"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "廉贞"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "廉贞入疾厄宫在高压期容易出现上火、失眠或情绪紧绷，日常建议控制刺激性饮食与熬夜频次，通过运动、冥想或艺术爱好及时释放情绪压力，保持健康边界。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天府、吉曜时，整体精力与恢复基础较稳"
+        ],
+        "weaken": [
+          "落陷或逢化忌、六煞叠加时，更须严守作息节律、安全出行并定期体检"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.lianzhen.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "廉贞",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p143.lianzhen-jie"
+          ],
+          "note": "廉贞于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.lianzhen.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "廉贞",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p143.lianzhen-jie"
+          ],
+          "note": "廉贞于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.lianzhen.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.lianzhen.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "廉贞入疾厄宫的降火减压与作息节制提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必患癌症",
+          "必遭意外伤亡",
+          "必得性病"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p143.lianzhen-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.jie.v1",
+      "title": "天府入疾厄宫的脾胃养护与体态管理提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入疾厄宫注重生活品质与口腹享受，日常只需把握“七分饱、少夜宵、多活动”的简单原则，配合定期常规体检，通常就能保持较平稳的精力状态。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜时，整体体格基础与日常恢复能力较佳"
+        ],
+        "weaken": [
+          "逢六煞、陀罗火煞或饮食失节时，易出现脾胃不适、倦怠或代谢偏慢"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianfu.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天府",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p162.tianfu-jie"
+          ],
+          "note": "天府于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianfu.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天府",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p162.tianfu-jie"
+          ],
+          "note": "天府于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianfu.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianfu.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天府入疾厄宫的脾胃养护与规律生活提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一生无病",
+          "必胃出血"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.jie.v1",
+      "title": "太阴入疾厄宫的防寒祛湿与情绪滋养提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入疾厄宫常有晚睡习惯或情绪内化倾向，日常建议把睡前仪式、适度晒太阳与温和运动融入生活，同时避免生冷油腻，有助于维持稳定的身心能量。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会太阳、吉曜时，身心平衡与日常恢复节奏较佳"
+        ],
+        "weaken": [
+          "落陷或逢化忌、四煞时，易因熬夜内耗、气血偏弱感到疲倦敏感"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.taiyin.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阴",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p175.taiyin-jie"
+          ],
+          "note": "太阴于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.taiyin.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阴",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p175.taiyin-jie"
+          ],
+          "note": "太阴于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.taiyin.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.taiyin.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阴入疾厄宫的作息保暖与情绪滋养提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必患痨伤",
+          "必然伤残"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.jie.v1",
+      "title": "贪狼入疾厄宫的应酬节制与作息自律提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入疾厄宫往往精力活跃、社交与夜生活诱因较多，真正容易消耗状态的是不规律作息和过量应酬；建立稳定的运动与睡眠底线、定期体检，能很好守住健康基本盘。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会吉曜且生活节律自律时，精力充沛、状态恢复较快"
+        ],
+        "weaken": [
+          "落陷或逢羊陀火星煞曜且长期熬夜应酬时，易出现体能透支与代谢失衡"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tanlang.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "贪狼",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p192.tanlang-jie"
+          ],
+          "note": "贪狼于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tanlang.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "贪狼",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p192.tanlang-jie"
+          ],
+          "note": "贪狼于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tanlang.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tanlang.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "贪狼入疾厄宫的应酬节制与作息自律提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然夭折",
+          "必患性病",
+          "必然残疾"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.jie.v1",
+      "title": "巨门入疾厄宫的肠胃舒缓与情绪解压提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入疾厄宫的情绪压力常会直接反映在肠胃或咽喉/睡眠上，日常宜保持清淡饮食、减少辛辣熬夜，并养成及时倾诉或户外呼吸放松的习惯，避免情绪积郁。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会太阳、吉曜时，日常状态更明朗、恢复适应力较好"
+        ],
+        "weaken": [
+          "平陷或逢化忌、四煞时，易因思虑郁结、作息失调引发肠胃或呼吸不适"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.jumen.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "巨门",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p210.jumen-jie"
+          ],
+          "note": "巨门于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.jumen.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "巨门",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p210.jumen-jie"
+          ],
+          "note": "巨门于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.jumen.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.jumen.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "巨门入疾厄宫的肠胃护嗓与情绪减压提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必患胃癌",
+          "必得怪病"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.jie.v1",
+      "title": "天相入疾厄宫的水液代谢与皮肤护理提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入疾厄宫平时重视整洁与生活品质，坚持规律饮水、清淡均衡饮食和适度运动，并留意换季皮肤护理与常规体检指标，往往能维持较稳定的身心状态。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会吉曜时，日常体能平稳、恢复适应度较好"
+        ],
+        "weaken": [
+          "落陷或逢火铃四煞时，更应加强安全防护、作息管理与定期健康筛查"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianxiang.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天相",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p227.tianxiang-jie"
+          ],
+          "note": "天相于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianxiang.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天相",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p227.tianxiang-jie"
+          ],
+          "note": "天相于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianxiang.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianxiang.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianxiang.jie.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianxiang.jie.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天相入疾厄宫的代谢节律与皮肤保养提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必有残疾",
+          "必患糖尿病"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.jie.v1",
+      "title": "天梁入疾厄宫的逢难调适与脾胃保养提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入疾厄宫往往自带养生意识与自律习惯，日常把重点放在规律饮食、温和有氧和减少无谓操心上，配合定期体检，整体身心状态通常较为从容稳健。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会吉曜时，日常恢复力与健康管理意识俱佳"
+        ],
+        "weaken": [
+          "落陷或逢煞忌时，易因操心劳神、饮食不节引发肠胃或疲惫波动"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianliang.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天梁",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p241.tianliang-jie"
+          ],
+          "note": "天梁于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianliang.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天梁",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p241.tianliang-jie"
+          ],
+          "note": "天梁于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianliang.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianliang.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天梁入疾厄宫的稳健调养与脾胃保养提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "与医院无缘",
+          "必然长寿"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.jie.v1",
+      "title": "七杀入疾厄宫的呼吸防护与防急躁外伤提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入疾厄宫常因节奏过急、好强硬扛而忽视身体预警，日常建议放慢作息切换速度、做好呼吸环境与运动防护，学会在疲惫前主动休息，定期体检把控隐患。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、吉曜且注重劳逸平衡时，体能抗压与恢复力较强"
+        ],
+        "weaken": [
+          "平陷或逢六煞、羊陀冲扰时，更需高度重视出行安全、防外伤与情绪管理"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.qisha.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "七杀",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p257.qisha-jie"
+          ],
+          "note": "七杀于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.qisha.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "七杀",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p257.qisha-jie"
+          ],
+          "note": "七杀于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.qisha.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.qisha.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "七杀入疾厄宫的呼吸防护与安全降温提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "终身残疾",
+          "必有伤灾"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.jie.v1",
+      "title": "破军入疾厄宫的防透支劳损与安全防护提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "health"
+      ],
+      "subject": {
+        "palace": "疾厄宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "疾厄宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入疾厄宫往往在投入事情时容易忘我透支，日常保养的关键是建立强制休整节律，注意运动与出行中的安全细节，减少熬夜硬拼和情绪剧烈起伏。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会紫微、吉曜且作息有度时，精力恢复与抗压状态更稳"
+        ],
+        "weaken": [
+          "落陷或逢煞忌冲扰时，更须防范过度劳损、外伤磕碰与呼吸/牙周护理疏忽"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.pojun.jie.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "破军",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p273.pojun-jie"
+          ],
+          "note": "破军于疾厄宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.pojun.jie.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "破军",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p273.pojun-jie"
+          ],
+          "note": "破军于疾厄宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.pojun.jie.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.pojun.jie.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "破军入疾厄宫的防透支与安全休整提醒"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必有破相",
+          "必患十年牙病"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-jie"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    }
+  ]
+}

@@ -9,9 +9,10 @@
 const fs = require('fs');
 const path = require('path');
 const { run: runZiweiCli } = require('./ziwei_cli.cjs');
-const { composeEvidenceReport } = require('./ziwei_report_evidence.cjs');
+const { composeEvidenceReport, getKnowledge } = require('./ziwei_report_evidence.cjs');
 const { deriveFeatureSet } = require('../lib/ziweiFeatureDeriver.cjs');
 const { deriveDynamicFeatureSet } = require('../lib/ziweiDynamicFeatures.cjs');
+const { resolveActivations, synthesizeStateDelta } = require('../lib/ziweiDynamicAssessment.cjs');
 const { parseBirth } = require('../lib/birthInput.cjs');
 const { ok, toFailure } = require('../lib/cliEnvelope.cjs');
 
@@ -186,22 +187,45 @@ function loadSourceMeta() {
   return sourceMetaCache;
 }
 
-function collectEvidence(reports) {
+function collectEvidence(reports, periodAssessments = []) {
   const meta = loadSourceMeta();
   const seen = new Set();
   const items = [];
+  const push = (ruleId, sourceId) => {
+    const key = `${ruleId}|${sourceId}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const m = meta.get(sourceId) || {};
+    const item = { rule_id: ruleId, source_id: sourceId };
+    if (typeof m.title === 'string') item.title = m.title;
+    if (typeof m.printed_page === 'string' || typeof m.printed_page === 'number') item.printed_page = m.printed_page;
+    if (typeof m.section === 'string') item.section = m.section;
+    items.push(item);
+  };
   for (const report of reports) {
-    for (const conclusion of report.conclusions) {
-      for (const sourceId of conclusion.evidence_ids) {
-        const key = `${conclusion.proposition_id}|${sourceId}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        const m = meta.get(sourceId) || {};
-        const item = { rule_id: conclusion.proposition_id, source_id: sourceId };
-        if (typeof m.title === 'string') item.title = m.title;
-        if (typeof m.printed_page === 'string' || typeof m.printed_page === 'number') item.printed_page = m.printed_page;
-        if (typeof m.section === 'string') item.section = m.section;
-        items.push(item);
+    for (const conclusion of report.conclusions || []) {
+      for (const sourceId of conclusion.evidence_ids || []) {
+        push(conclusion.proposition_id, sourceId);
+      }
+      for (const modifier of conclusion.applied_modifiers || []) {
+        for (const sourceId of modifier.evidence_ids || []) {
+          push(modifier.modifier_id, sourceId);
+        }
+      }
+    }
+    for (const pattern of report.patterns || []) {
+      for (const sourceId of pattern.evidence_ids || []) {
+        push(pattern.pattern_id, sourceId);
+      }
+    }
+  }
+  for (const assessment of periodAssessments) {
+    for (const sourceId of assessment.activations?.period_hierarchy?.evidence_ids || []) {
+      push('rule.period.hierarchy.v1', sourceId);
+    }
+    for (const activation of assessment.activations?.activations || []) {
+      for (const sourceId of activation.evidence_ids || []) {
+        push(`activation.${activation.relation}`, sourceId);
       }
     }
   }
@@ -250,6 +274,7 @@ function run(input = {}, { now = new Date() } = {}) {
 
   const periods = [];
   const annualOverviews = [];
+  const dynamicEntries = [];
   for (const year of normalized.years) {
     // 取当年 7 月 1 日：确保落在该干支流年内（农历新年之后），避免 1–2 月仍属上一流年。
     let chart;
@@ -272,7 +297,11 @@ function run(input = {}, { now = new Date() } = {}) {
       dynamic_features: dynamic.features,
       ...(inp.options?.include_raw_horoscope ? { raw_horoscope: chart.horoscope } : {}),
     });
-    if (evidenceMode) annualOverviews.push({ year, report: runReport(chart, 'overall', 'annual_overview') });
+    if (evidenceMode) {
+      const annualReport = runReport(chart, 'overall', 'annual_overview');
+      annualOverviews.push({ year, report: annualReport });
+      dynamicEntries.push({ year, chart, dynamic, annualReport });
+    }
   }
 
   const judgments = {};
@@ -281,13 +310,39 @@ function run(input = {}, { now = new Date() } = {}) {
   let confidence = null;
   if (evidenceMode) {
     const topicReport = runReport(natalChart, normalized.topic, 'standard');
+    const knowledge = getKnowledge();
+    const topicTemplate = knowledge.templates.get(`${normalized.topic}:standard`);
+    const periodAssessments = dynamicEntries.map(({ year, chart, dynamic, annualReport }) => {
+      const activations = resolveActivations({
+        chart,
+        topic: normalized.topic,
+        year,
+        template: topicTemplate,
+        dynamicFeatureSet: dynamic,
+        palaceAliases: knowledge.palaceAliases,
+      });
+      const stateDelta = synthesizeStateDelta({
+        topic: normalized.topic,
+        year,
+        staticAssessment: topicReport.static_assessment,
+        activationSet: activations,
+        annualReport,
+      });
+      return { year, activations, state_delta: stateDelta };
+    });
+
     judgments.topic_report = topicReport;
     judgments.annual_overviews = annualOverviews;
+    if (periodAssessments.length) judgments.period_assessments = periodAssessments;
+
     const reports = [topicReport, ...annualOverviews.map((a) => a.report)];
-    evidence = collectEvidence(reports);
+    evidence = collectEvidence(reports, periodAssessments);
     confidence = deriveConfidence(reports);
     if (topicReport.conclusions.length === 0) {
       limitations.push('该主题没有命中已审核命题，解读只能基于盘面结构推断，须如实标注。');
+    }
+    if (topicReport.patterns?.some((p) => p.status === 'formed_unverified_breaks')) {
+      limitations.push('命中的古籍格局（classical-reference）部分缺少原书破格条件来源（formed_unverified_breaks），仅作结构线索，不得覆盖三合派主论。');
     }
     if (annualOverviews.length && annualOverviews.every((a) => a.report.conclusions.length === 0)) {
       limitations.push('流年层暂无已审核命题；运限部分只能读取叠宫与四化落点等确定性事实，再做标注过的推断。');

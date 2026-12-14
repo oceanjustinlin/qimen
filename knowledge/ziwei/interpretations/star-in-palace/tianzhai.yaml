@@ -1,0 +1,2774 @@
+{
+  "schema_version": "ziwei-interpretations/v2",
+  "propositions": [
+    {
+      "id": "interp.star-in-palace.ziwei.tianzhai.v1",
+      "title": "紫微入田宅宫的置业愿景与稳健承接倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "紫微"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "紫微"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "紫微入田宅宫偏好宽敞体面、配套成熟或有地标感的居住与办公环境，对置业和打造家庭根基有较强动力；实务中需匹配稳定现金流与储蓄计划，避免为追求体面过度透支预算。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会左辅右弼、天府或禄曜时，置业承接与家庭资产稳固度更佳"
+        ],
+        "weaken": [
+          "缺少辅佐或逢煞忌空劫时，易因预算失衡、维护成本高造成资产留存压力"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.ziwei.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "紫微",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p51.ziwei-tianzhai"
+          ],
+          "note": "紫微于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.ziwei.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "紫微",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p51.ziwei-tianzhai"
+          ],
+          "note": "紫微于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.ziwei.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.ziwei.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.ziwei.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.ziwei.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "紫微入田宅宫的居住品质与机构平台环境"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然大富",
+          "注定破败",
+          "必拥多产"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p51.ziwei-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianji.tianzhai.v1",
+      "title": "天机入田宅宫的居所迁动与机构转换倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "天机"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "天机"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天机入田宅宫在居住安排与服务机构上往往富有变动性，较容易经历跨区搬迁、居住升级或更换公司平台；资产配置上宜兼顾流动性与稳健留存，避免频繁折腾增加交易损耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会太阴、禄曜或众吉拱照时，动态调整中仍能稳步建立固定资产"
+        ],
+        "weaken": [
+          "落陷或逢四煞化忌时，易因居住环境嘈杂、频繁搬迁或平台变动分散积蓄"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianji.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天机",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p73.tianji-tianzhai"
+          ],
+          "note": "天机于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianji.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天机",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p73.tianji-tianzhai"
+          ],
+          "note": "天机于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianji.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianji.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianji.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianji.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "天机入田宅宫的居所流动与机构切换特征"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "注定无产",
+          "必然退祖"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p73.tianji-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyang.tianzhai.v1",
+      "title": "太阳入田宅宫的先散后聚与机构变动提醒",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "太阳"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "太阳"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阳入田宅宫偏好采光开阔、明亮活跃的居住或办公空间，对既有资产往往守成意愿弱于开拓；建议用清晰的产权界定与稳健资产配置来平衡流动性，避免因人情或共有事务耗损家底。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会太阴、禄存或吉曜时，自置能力与组织平台能见度较佳"
+        ],
+        "weaken": [
+          "落陷或逢煞忌刑曜时，易出现居所频繁变动、房产纠纷或职场机构动荡"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.taiyang.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阳",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p92.taiyang-tianzhai"
+          ],
+          "note": "太阳于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.taiyang.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阳",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p92.taiyang-tianzhai"
+          ],
+          "note": "太阳于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.taiyang.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.taiyang.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.taiyang.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.taiyang.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "太阳入田宅宫的开阔居所与组织流动特征"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然败产",
+          "注定无宅"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p92.taiyang-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.wuqu.tianzhai.v1",
+      "title": "武曲入田宅宫的实产沉淀与见财成库倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "武曲"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "武曲"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "武曲入田宅宫对拥有实在资产、稳固家底有清晰追求，擅长通过务实经营逐步把现金流沉淀为不动产或稳健资产；配置节奏宜量力而行、严控负债率，忌盲目加杠杆。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天府、禄存、化禄或吉曜时，资产留存与不动产增值承接力突出"
+        ],
+        "weaken": [
+          "落陷或逢七杀、煞忌空劫时，易经历先耗后积或因负债过重产生周转压力"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.wuqu.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "武曲",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p111.wuqu-tianzhai"
+          ],
+          "note": "武曲于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.wuqu.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "武曲",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p111.wuqu-tianzhai"
+          ],
+          "note": "武曲于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.wuqu.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.wuqu.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.wuqu.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.wuqu.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "wealth_capacity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必得巨产",
+          "必然败家"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p111.wuqu-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tiantong.tianzhai.v1",
+      "title": "天同入田宅宫的舒适安居与由少渐增倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "天同"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "天同"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天同入田宅宫更看重家的松弛感、美感与生活便利，置产不必急于一步到位，按阶段从小到大升级往往更顺畅；日常只需控制改善型软装与享乐消费节奏，让积蓄稳步垫厚。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会太阴、禄曜或众吉时，安居舒适度与资产渐进积累俱佳"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空劫时，易因起步资源有限或消费随性导致置产进度偏慢"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tiantong.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天同",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p129.tiantong-tianzhai"
+          ],
+          "note": "天同于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tiantong.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天同",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p129.tiantong-tianzhai"
+          ],
+          "note": "天同于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tiantong.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tiantong.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tiantong.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tiantong.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天同入田宅宫的舒适居家与文化服务机构氛围"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必成大富",
+          "注定无房"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p129.tiantong-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.lianzhen.tianzhai.v1",
+      "title": "廉贞入田宅宫的资产波动与产权风控课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "廉贞"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "廉贞"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "廉贞入田宅宫在置业或家庭资产管理上容易经历反复比较与现实波折，所处工作机构也常具较强竞争张力；办理大额房产交易、租约或装修合同时务必条款清晰、留足备付金。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会天府、天相或禄曜时，资产承接与组织环境稳定性明显增强"
+        ],
+        "weaken": [
+          "落陷或逢化忌、煞刑耗曜时，易因产权争议、合作摩擦或维护失误造成损财"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.lianzhen.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "廉贞",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p143.lianzhen-tianzhai"
+          ],
+          "note": "廉贞于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.lianzhen.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "廉贞",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p143.lianzhen-tianzhai"
+          ],
+          "note": "廉贞于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.lianzhen.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.lianzhen.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.lianzhen.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.lianzhen.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "廉贞入田宅宫的产权合约与资产波动风控"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "祖业必败",
+          "家宅必有丧"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p143.lianzhen-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianfu.tianzhai.v1",
+      "title": "天府入田宅宫的厚实家底与工作环境安定倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "天府"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "天府"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天府入田宅宫在置产与家庭储蓄上属于典型的稳健守库结构，倾向在成熟可靠的社区安居、在稳定平台长期发展；配合持续禄源注入，家庭资产的长期安全垫往往较为厚实。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会禄存、化禄、武曲或众吉时，不动产沉淀与职场环境稳健度俱佳"
+        ],
+        "weaken": [
+          "无禄空库或逢煞忌刑曜时，易遇公司人事消耗或资产结构偏僵化"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianfu.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天府",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p162.tianfu-tianzhai"
+          ],
+          "note": "天府于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianfu.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天府",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p162.tianfu-tianzhai"
+          ],
+          "note": "天府于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianfu.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianfu.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianfu.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianfu.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天府入田宅宫的稳固家宅与安定工作机构"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必承巨产",
+          "永不失业"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p162.tianfu-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.taiyin.tianzhai.v1",
+      "title": "太阴入田宅宫的田宅主得位与长线储产倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "太阴"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "太阴"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "太阴入田宅宫处于得位状态，看重家的静谧、整洁与长久归属感，理财上也天然偏向用稳健置产和长期储蓄筑牢底盘；若能量偏弱，宜量入为出、稳步积累，避免急进背债。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会辅弼、禄存、化禄化权时，长期置产与家庭财富留存优势突出"
+        ],
+        "weaken": [
+          "落陷或逢六煞、化忌天刑时，易出现资产盈亏反复、搬迁折腾或置业阻力"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.taiyin.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阴",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p175.taiyin-tianzhai"
+          ],
+          "note": "太阴于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.taiyin.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "太阴",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p175.taiyin-tianzhai"
+          ],
+          "note": "太阴于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.taiyin.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.taiyin.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.taiyin.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.taiyin.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "target_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "wealth_capacity",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "太阴入田宅宫的静谧整洁居家与储产环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然家业丰隆",
+          "注定全无产业"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p175.taiyin-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tanlang.tianzhai.v1",
+      "title": "贪狼入田宅宫的居家焕新与防散耗课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "贪狼"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "贪狼"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "贪狼入田宅宫对居住环境的颜値与新鲜感要求较高，常有装修升级、换房或调整生活空间的念头；资产沉淀重点在于减少冲动消耗与房屋相关是非，重大置产宜放稳节奏、做好风控。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会火铃、禄曜或紫微吉辅时，中后期仍可逐步置办可观资产"
+        ],
+        "weaken": [
+          "落陷或逢化忌、空劫大耗煞曜时，易因家宅修缮超支、交易是非或散耗难聚"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tanlang.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "贪狼",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p192.tanlang-tianzhai"
+          ],
+          "note": "贪狼于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tanlang.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "贪狼",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p192.tanlang-tianzhai"
+          ],
+          "note": "贪狼于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tanlang.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tanlang.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tanlang.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tanlang.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "贪狼入田宅宫的居所焕新与流动偏好"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "一世贫穷",
+          "必遭火灾"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p192.tanlang-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.jumen.tianzhai.v1",
+      "title": "巨门入田宅宫的产权细核与邻里边界课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "巨门"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "巨门"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "巨门入田宅宫在置产与居家生活中更需要清晰边界与安静空间，买房、租房或家庭大额开支前务必逐条核对权属与合同细节；平时与邻里、家人保持温和直白沟通可大幅减少内耗。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并见化禄、化权、太阳吉曜时，自置与置换升级的承接力更稳"
+        ],
+        "weaken": [
+          "落陷或逢化忌、四煞时，易因房产纠纷、邻里口舌或频繁变动徒增损耗"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.jumen.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "巨门",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p210.jumen-tianzhai"
+          ],
+          "note": "巨门于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.jumen.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "巨门",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p210.jumen-tianzhai"
+          ],
+          "note": "巨门于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.jumen.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.jumen.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.jumen.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.jumen.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "neutral",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "巨门入田宅宫的产权合约与邻里沟通约束"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必遭盗窃",
+          "注定无产"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p210.jumen-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianxiang.tianzhai.v1",
+      "title": "天相入田宅宫的安稳家宅与平台承接倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "天相"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "天相"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天相入田宅宫偏好社区成熟、氛围友善的安居环境，也善于在规范化组织中稳健积累家庭资产；若处于夹宫承压或落陷结构，置业与合作经营宜稳扎稳打、严控外部风险。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、天府、财荫夹拱或众吉时，安居与资产沉淀更顺畅"
+        ],
+        "weaken": [
+          "落陷或受刑忌煞曜夹制、对宫武破无吉助时，易遇置产阻力或平台动荡"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianxiang.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天相",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p227.tianxiang-tianzhai"
+          ],
+          "note": "天相于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianxiang.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天相",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p227.tianxiang-tianzhai"
+          ],
+          "note": "天相于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianxiang.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianxiang.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianxiang.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianxiang.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天相入田宅宫的体面社区与规范机构环境"
+        },
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必承巨额祖业",
+          "注定艰难"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p227.tianxiang-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.tianliang.tianzhai.v1",
+      "title": "天梁入田宅宫的荫庇守成与稳妥置业倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "天梁"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "天梁"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "天梁入田宅宫偏好安静、可靠、有生活烟火气与秩序感的居所，资产安排宜走低风险长期持有路线；若家庭存在多方共有的房产或资源，以坦诚契约替代含糊默契更为稳妥。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "入庙并会吉曜禄存时，家庭根基稳固度与长期安居保障更佳"
+        ],
+        "weaken": [
+          "落陷或逢煞忌冲扰时，易出现自置周期拉长、反复修缮或房产协调摩擦"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.tianliang.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天梁",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p241.tianliang-tianzhai"
+          ],
+          "note": "天梁于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.tianliang.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "天梁",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p241.tianliang-tianzhai"
+          ],
+          "note": "天梁于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.tianliang.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.tianliang.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.tianliang.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.tianliang.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "positive",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "environment",
+          "polarity": "positive",
+          "review_status": "reviewed",
+          "note": "天梁入田宅宫的传统稳重居住环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必得遗产",
+          "注定无份"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p241.tianliang-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.qisha.tianzhai.v1",
+      "title": "七杀入田宅宫的白手置产与周期起伏课题",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "七杀"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "七杀"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "七杀入田宅宫在安家置业上偏向独立自主、靠硬实力从零打拼，不喜依赖他人；资产管理上要特别防范“打下江山却难守住”的波动风险，在收入高点及时做稳健资产锁定。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并会紫微、天府或禄曜助益时，白手置产与资产留存能力显著提升"
+        ],
+        "weaken": [
+          "独坐平陷或逢煞忌空劫时，易经历居住与机构动荡、资产回撤或置产推迟"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.qisha.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "七杀",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p257.qisha-tianzhai"
+          ],
+          "note": "七杀于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.qisha.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "七杀",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p257.qisha-tianzhai"
+          ],
+          "note": "七杀于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.qisha.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.qisha.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.qisha.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.qisha.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "environment",
+          "polarity": "neutral",
+          "review_status": "reviewed",
+          "note": "七杀入田宅宫的白手开拓与高波动环境"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必倾家产",
+          "必赚大钱"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p257.qisha-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    },
+    {
+      "id": "interp.star-in-palace.pojun.tianzhai.v1",
+      "title": "破军入田宅宫的先破后立与旧业翻新倾向",
+      "school": "sanhe-core",
+      "scope": "natal",
+      "status": "reviewed",
+      "topics": [
+        "wealth",
+        "family"
+      ],
+      "subject": {
+        "palace": "田宅宫",
+        "stars": [
+          "破军"
+        ]
+      },
+      "conditions": {
+        "all": [
+          {
+            "feature": "palace_has_star",
+            "palace": "田宅宫",
+            "star": "破军"
+          }
+        ]
+      },
+      "claim": {
+        "tendency": "破军入田宅宫对现有居住状态或既有格局常有推倒重来、彻底改造的冲动，适合通过阶段性置换或翻新提升生活品质；但大额房产决策务必留足安全垫，防止过度折腾伤及家底。",
+        "strength": "medium"
+      },
+      "modifier_notes": {
+        "strengthen": [
+          "庙旺并见化禄、化权或吉曜拱照时，先破后立、自主置产的成色更足"
+        ],
+        "weaken": [
+          "落陷或逢煞忌空劫时，易出现资产耗散、频繁变动或难以长期留存"
+        ]
+      },
+      "modifiers": [
+        {
+          "id": "mod.pojun.tianzhai.bright-miaowang",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "破军",
+                "path": "rank",
+                "operator": "gte",
+                "value": 6
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p273.pojun-tianzhai"
+          ],
+          "note": "破军于田宅宫居庙旺位（rank≥6），星力明朗，正向发挥与承接力增强"
+        },
+        {
+          "id": "mod.pojun.tianzhai.bright-xian",
+          "when": {
+            "all": [
+              {
+                "feature": "brightness_state",
+                "palace": "$matched_palace",
+                "star": "破军",
+                "path": "rank",
+                "operator": "lte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.brightness-scale",
+            "source.mingli-tianji.p273.pojun-tianzhai"
+          ],
+          "note": "破军于田宅宫居落陷位（rank=1），星力偏弱且易增加波折消耗"
+        },
+        {
+          "id": "mod.pojun.tianzhai.sanfang-auspicious",
+          "when": {
+            "any": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "auspicious",
+                "operator": "count_gte",
+                "value": 2
+              },
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "lucun",
+                "operator": "count_gte",
+                "value": 1
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六吉星或见禄存，主星结构得助增强"
+        },
+        {
+          "id": "mod.pojun.tianzhai.sanfang-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "sanfang_aggregate",
+                "palace": "$matched_palace",
+                "path": "malefic",
+                "operator": "count_gte",
+                "value": 2
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.star-groups-overview",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "三方四正会见两颗以上六煞星，阻力、摩擦或波动消耗上升"
+        },
+        {
+          "id": "mod.pojun.tianzhai.jia-auspicious",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "auspicious"
+              }
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六吉星辅夹本宫，外部托举与缓冲力增强"
+        },
+        {
+          "id": "mod.pojun.tianzhai.jia-malefic",
+          "when": {
+            "all": [
+              {
+                "feature": "jia_palace",
+                "palace": "$matched_palace",
+                "path": "pairs",
+                "operator": "contains",
+                "value": "malefic"
+              }
+            ]
+          },
+          "effect": "weaken",
+          "evidence": [
+            "source.mingli-tianji.p51.jia-palace",
+            "source.feixing-ziwei.p250.relations"
+          ],
+          "note": "前后邻宫成对六煞星夹制本宫，外界掣肘与承压风险上升"
+        }
+      ],
+      "facet_annotations": [
+        {
+          "slot": "subject_state",
+          "category": "finance_wealth",
+          "subcategory": "wealth_capacity",
+          "facet": "retention",
+          "polarity": "negative",
+          "review_status": "reviewed"
+        },
+        {
+          "slot": "constraint",
+          "polarity": "negative",
+          "review_status": "reviewed",
+          "note": "破军入田宅宫的改造消耗与守产起伏"
+        }
+      ],
+      "language_policy": {
+        "deterministic": false,
+        "forbidden_phrases": [
+          "必然破败",
+          "注定无份"
+        ]
+      },
+      "evidence": [
+        "source.mingli-tianji.p273.pojun-tianzhai"
+      ],
+      "confidence": "medium",
+      "risk": "low"
+    }
+  ]
+}

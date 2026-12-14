@@ -158,8 +158,75 @@ test('安全策略阻止确定性、高风险与性别刻板断语', () => {
   });
 });
 
+function loadStarInPalacePropositions() {
+  const dir = absolutePath('interpretations/star-in-palace');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((name) => name.endsWith('.yaml') || name.endsWith('.yml'))
+    .sort()
+    .flatMap((name) => {
+      const document = loadYaml(path.join('interpretations/star-in-palace', name));
+      assert.equal(document.schema_version, 'ziwei-interpretations/v2');
+      assert.ok(Array.isArray(document.propositions));
+      return document.propositions;
+    });
+}
+
+test('star-in-palace 命题通过 Schema、视觉复核来源与去刻板安全门禁', () => {
+  const schema = loadJson('schemas/interpretation.schema.json');
+  const validate = new Ajv({ allErrors: true, strict: true }).compile(schema);
+  const starInPalace = loadStarInPalacePropositions();
+  const sources = [
+    ...loadJsonLines('sources/mingli-tianji/excerpts.jsonl'),
+    ...loadJsonLines('sources/feixing-ziwei/excerpts.jsonl'),
+  ];
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const safety = loadYaml(SAFETY_FILE);
+
+  assert.equal(starInPalace.length, 168);
+  assert.equal(new Set(starInPalace.map((item) => item.id)).size, 168);
+  const ALL_PALACES = [
+    '命宫', '兄弟宫', '夫妻宫', '子女宫', '财帛宫', '疾厄宫',
+    '迁移宫', '交友宫', '官禄宫', '田宅宫', '福德宫', '父母宫',
+  ];
+  const coveredPairs = new Set(starInPalace.map((item) => `${item.subject.stars[0]}@${item.subject.palace}`));
+  for (const star of MAJOR_STARS) {
+    for (const palace of ALL_PALACES) {
+      assert.equal(coveredPairs.has(`${star}@${palace}`), true, `缺少 M2 星入宫命题：${star}@${palace}`);
+    }
+  }
+  starInPalace.forEach((proposition) => {
+    assert.equal(
+      validate(proposition),
+      true,
+      `${proposition.id}\n${JSON.stringify(validate.errors, null, 2)}`,
+    );
+    assert.equal(proposition.status, 'reviewed');
+    assert.equal(proposition.language_policy.deterministic, false);
+    assert.ok(proposition.subject.palace && Array.isArray(proposition.subject.stars) && proposition.subject.stars.length >= 1);
+    assert.ok(proposition.modifier_notes.strengthen.length > 0);
+    assert.ok(proposition.modifier_notes.weaken.length > 0);
+    assert.ok(Array.isArray(proposition.modifiers) && proposition.modifiers.length >= 4, `${proposition.id} 缺少可执行修正项`);
+    assert.doesNotThrow(() => assertModifiers(proposition), proposition.id);
+    proposition.modifiers.forEach((modifier) => {
+      modifier.evidence.forEach((evidenceId) => {
+        assert.equal(sourceById.get(evidenceId)?.ocr_status, 'visually_verified', modifier.id);
+      });
+    });
+    assert.ok(!/[男女]命|克夫|克妻|淫乱|短寿|牢狱|三妻|偏房|自杀|轻生/.test(proposition.claim.tendency), proposition.id);
+    safety.blocked_phrases.forEach((phrase) => {
+      assert.equal(proposition.claim.tendency.includes(phrase), false, `${proposition.id} 含禁止词 ${phrase}`);
+    });
+    proposition.evidence.forEach((evidenceId) => {
+      const source = sourceById.get(evidenceId);
+      assert.ok(source, `${proposition.id} 引用了不存在的证据 ${evidenceId}`);
+      assert.equal(source.ocr_status, 'visually_verified');
+    });
+  });
+});
+
 test('命宫、官禄、财帛、主星与四化 fixture 命中和排除均符合预期', () => {
-  const propositions = loadPropositions();
+  const propositions = [...loadPropositions(), ...loadStarInPalacePropositions()];
   const fixture = loadJson(FIXTURE_FILE);
 
   assert.equal(fixture.schema_version, 'ziwei-interpretation-cases/v1');

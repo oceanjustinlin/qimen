@@ -551,3 +551,19 @@ M1 可以立即开始，是后续所有层的地基。
 | 报告输出 | 结论的 `dimensions`、报告的 `dimension_coverage`，校验时重新计算比对 |
 
 未改动奇门、八字的运行时输出与路由；它们目前只是在共享层中登记了映射。
+
+## 19. 紫微引擎解冻实现记录（M3 保守口径 / L2 / L4 / L5 首期）
+
+| 内容 | 位置 | 说明 |
+| --- | --- | --- |
+| 18 条维度标注升 `reviewed` | `knowledge/ziwei/interpretations/stars/major-stars.yaml`、`transformations/core-mutagens.yaml` | 14 主星 → `subject_state`、禄权科 → `support`、忌 → `constraint`，报告 `dimensions` 与 `dimension_coverage.slots` 正式生效 |
+| 盘面事实特征 `palace_branch` | `lib/ziweiFeatureDeriver.cjs`、`rules/derivation/feature-methods.yaml` | `chart_fact` + `iztro-default` + `reviewed`，支撑四化十二宫庙照求值 |
+| M3 四化十二宫庙照修正项（保守口径） | `knowledge/ziwei/interpretations/transformations/core-mutagens.yaml` | 8 条可执行修正项，引用 `p249.mutagen-palace-a/b`；跳过午宫“避凶”、子宫“忌不准”、卯酉“忌得地”等存疑项 |
+| L2 古籍格局识别层 | `knowledge/ziwei/schemas/pattern.schema.json`、`rules/pattern/classical-patterns.yaml`、`lib/ziweiPatternEvaluator.cjs` | 28 条基于《飞星紫微斗数》p254–255、p264–270 的 `classical-reference` 格局；无破格来源严格输出 `formed_unverified_breaks`，流年报告不混入本命格局 |
+| L4 主题合成层（Stage 6） | `lib/ziweiStaticAssessment.cjs`、`scripts/ziwei_report_evidence.cjs` | 输出 `StaticAssessment/v1`；有序三档强度（不打分）、`sanhe-core` 独占 `dominant`、保留 `unresolved` 冲突 |
+| L5 运限激活与状态差分（Stage 8–9） | `lib/ziweiDynamicAssessment.cjs`、`scripts/ziwei_skill_cli.cjs`、`packages/xuanxue-mcp/src/summarize.mjs` | 识别 6 类许可连接并引入“大限重于流年”（p251）与四化层级（p409）；无动态命题时状态严格为 `insufficient_evidence` |
+| 测试 | `scripts/ziwei_unfreeze_pipeline.test.cjs` | 覆盖 M3 修正项、L2 三态与门禁、L4 流派与冲突、L5 激活与差分及端到端信封校验 |
+| M2 星入宫引擎底座 | `scripts/ziwei_report_evidence.cjs`、`lib/ziweiStaticAssessment.cjs`、`packages/xuanxue-mcp/src/summarize.mjs` | 自动加载 `interpretations/star-in-palace/*.yaml`、强制 `palace_has_star` 宫星一致性、`star_in_palace` 优先排序与同星泛化降级（`demoted_by`）、输出细分 `static_assessment.facets[]`；MCP `summary` 模式精简冗余 `matched_facts`/`skipped_modifiers` 并对跨期重复 `decadal` 去重 |
+| M3 本体解冻与可执行修正项 | `knowledge/ziwei/ontology/stars.yaml`、`rules/derivation/feature-methods.yaml`、`lib/ziweiFeatureConditions.cjs` | `stars.yaml`、`brightness_state`、`sanfang_aggregate`、`jia_palace` 升为 `reviewed`（保守对齐 5/7 级亮度、校回陀罗、对齐地空=天空）；扩展 `jia_palace` 支持按 `pair_id`/`group` 匹配；全部 168 条星入宫命题装配庙旺/落陷/三方吉煞/夹宫可执行 `modifiers[]` 实时驱动 L4 强度变化 |
+| M2 十二宫全量入库（168/168 完成） | `knowledge/ziwei/interpretations/star-in-palace/*.yaml`（12 文件）、`sources/mingli-tianji/excerpts.jsonl` | 全部 14 主星 × 12 宫 = 168 条已审核命题与 194 条短摘录入库完成（田宅汇入 `wealth`、子女汇入 `relationship`，疾厄仅作非医疗保养提醒）；回归基线升级至 191 条已审核命题 / 186 条报告结论 |
+

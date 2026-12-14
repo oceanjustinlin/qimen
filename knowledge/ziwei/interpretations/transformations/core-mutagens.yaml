@@ -15,8 +15,38 @@
         "strengthen": ["所化星曜庙旺，且宫位主题、三方四正与运限层级同向"],
         "weaken": ["与化忌或煞曜冲突，或只见化禄而缺少现实资源承接"]
       },
-      "modifiers": [],
-      "facet_annotations": [{"slot": "support", "polarity": "positive", "review_status": "draft", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
+      "modifiers": [
+        {
+          "id": "mod.mutagen.lu.palace-dedi.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "丑"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "卯"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "辰"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "戌"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "亥"}
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 十二宫禄权科忌庙照论：丑卯辰戌亥为化禄得地/并吉/最佳宫位（寅巳未中平不作修正）。"
+        },
+        {
+          "id": "mod.mutagen.lu.palace-budedi.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "子"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "午"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "申"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "酉"}
+            ]
+          },
+          "effect": "weaken",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 十二宫禄权科忌庙照论：子午申酉为化禄不得地宫位。"
+        }
+      ],
+      "facet_annotations": [{"slot": "support", "polarity": "positive", "review_status": "reviewed", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
       "language_policy": {"deterministic": false, "forbidden_phrases": ["必然发财", "见禄必富"]},
       "evidence": ["source.feixing-ziwei.p249.mutagen-context", "source.mingli-tianji.p409.period-scope"],
       "confidence": "medium",
@@ -36,8 +66,38 @@
         "strengthen": ["所化星曜本身适合执行或管理，且宫位与运限主题一致"],
         "weaken": ["煞忌集中、权责不匹配或现实环境缺少授权"]
       },
-      "modifiers": [],
-      "facet_annotations": [{"slot": "support", "polarity": "positive", "review_status": "draft", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
+      "modifiers": [
+        {
+          "id": "mod.mutagen.quan.palace-dedi.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "子"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "丑"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "卯"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "辰"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "申"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "戌"}
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 十二宫禄权科忌庙照论：子丑卯辰申戌为化权得地/并吉/最佳宫位（寅巳未中平不作修正）。"
+        },
+        {
+          "id": "mod.mutagen.quan.palace-budedi.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "午"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "酉"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "亥"}
+            ]
+          },
+          "effect": "weaken",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 十二宫禄权科忌庙照论：午酉亥为化权不得地宫位。"
+        }
+      ],
+      "facet_annotations": [{"slot": "support", "polarity": "positive", "review_status": "reviewed", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
       "language_policy": {"deterministic": false, "forbidden_phrases": ["必然掌权", "见权必升职"]},
       "evidence": ["source.feixing-ziwei.p249.mutagen-context", "source.mingli-tianji.p409.period-scope"],
       "confidence": "medium",
@@ -57,8 +117,38 @@
         "strengthen": ["所化星曜与学习、表达、专业认证等现实主题相符"],
         "weaken": ["只见化科而缺少成果、制度或公开呈现的现实载体"]
       },
-      "modifiers": [],
-      "facet_annotations": [{"slot": "support", "polarity": "positive", "review_status": "draft", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
+      "modifiers": [
+        {
+          "id": "mod.mutagen.ke.palace-dedi.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "丑"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "卯"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "辰"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "午"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "申"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "戌"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "亥"}
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 十二宫禄权科忌庙照论：丑卯辰午申戌亥为化科得地/并吉/最佳宫位（寅巳未中平不作修正）。"
+        },
+        {
+          "id": "mod.mutagen.ke.palace-budedi.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "子"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "酉"}
+            ]
+          },
+          "effect": "weaken",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 十二宫禄权科忌庙照论：子酉为化科不得地宫位。"
+        }
+      ],
+      "facet_annotations": [{"slot": "support", "polarity": "positive", "review_status": "reviewed", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
       "language_policy": {"deterministic": false, "forbidden_phrases": ["注定有名", "见科必有学历"]},
       "evidence": ["source.feixing-ziwei.p249.mutagen-context", "source.mingli-tianji.p409.period-scope"],
       "confidence": "medium",
@@ -78,8 +168,37 @@
         "strengthen": ["同一主题在本命与运限重复引动，并有清楚的现实压力证据"],
         "weaken": ["吉曜、化解结构或现实支持足以降低阻滞，且没有重复引动"]
       },
-      "modifiers": [],
-      "facet_annotations": [{"slot": "constraint", "polarity": "negative", "review_status": "draft", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
+      "modifiers": [
+        {
+          "id": "mod.mutagen.ji.palace-heavy.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "丑"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "寅"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "巳"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "戌"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "亥"}
+            ]
+          },
+          "effect": "strengthen",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 保守口径：丑寅（忌不宜）、巳戌（忌凶）、亥（忌不佳）加剧阻滞感；午宫原文作“避凶”存疑暂跳过。"
+        },
+        {
+          "id": "mod.mutagen.ji.palace-mild.v1",
+          "when": {
+            "any": [
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "辰"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "未"},
+              {"feature": "palace_branch", "palace": "$matched_palace", "path": "branch", "operator": "equals", "value": "申"}
+            ]
+          },
+          "effect": "weaken",
+          "evidence": ["source.feixing-ziwei.p249.mutagen-palace-a", "source.feixing-ziwei.p249.mutagen-palace-b"],
+          "note": "《飞星紫微斗数》p249 保守口径：辰未（忌无力）、申（忌吉）减轻阻滞感；子宫“忌不准”与卯酉“忌得地”语义存疑暂跳过。"
+        }
+      ],
+      "facet_annotations": [{"slot": "constraint", "polarity": "negative", "review_status": "reviewed", "note": "四化通论；所化星曜与落宫决定具体落点，未绑定具体子类。"}],
       "language_policy": {"deterministic": false, "forbidden_phrases": ["必有灾祸", "见忌必凶"]},
       "evidence": ["source.feixing-ziwei.p249.mutagen-context", "source.mingli-tianji.p409.period-scope"],
       "confidence": "medium",

@@ -1,0 +1,677 @@
+{
+  "schema_version": "ziwei-patterns/v1",
+  "notes": "首批 L2 古籍格局规则，全部出自《飞星紫微斗数》第六卷已视觉复核摘录（p254–255、p264–270），统一标为 classical-reference，仅作结构线索，不覆盖 sanhe-core。原书未载破格条件时 breaks 置 null，运行时输出 formed_unverified_breaks。",
+  "patterns": [
+    {
+      "id": "pattern.sanqi-jiahui.v1",
+      "name": "三奇加会格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "sanfang", "mutagens": ["禄", "权", "科"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：命宫三方四正齐会生年化禄、化权、化科，提示资源、推动力与认可度具备同时发力的结构条件，仍须结合煞忌与运限承接。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p264.patterns-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.fuxiang-chaoyuan.v1",
+      "name": "府相朝垣格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["天府", "天相"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：天府、天相会照命宫三方四正，提示治理、协调与稳健承接的结构优势，具体表现视主星组合与煞忌而定。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p264.patterns-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.zifu-tonggong.v1",
+      "name": "紫府同宫格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["寅", "申"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["紫微", "天府"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：寅申宫安命且紫微、天府同宫，提示统筹与守成并具的底盘特征，仍须检验辅佐与煞忌干扰。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p265.patterns-b"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.zifu-chaoyuan.v1",
+      "name": "紫府朝垣格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["寅"]},
+          {
+            "any": [
+              {
+                "all": [
+                  {"op": "branch_has_stars", "branch": "午", "stars": ["紫微"], "match": "all"},
+                  {"op": "branch_has_stars", "branch": "戌", "stars": ["天府"], "match": "all"}
+                ]
+              },
+              {
+                "all": [
+                  {"op": "branch_has_stars", "branch": "戌", "stars": ["紫微"], "match": "all"},
+                  {"op": "branch_has_stars", "branch": "午", "stars": ["天府"], "match": "all"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：寅宫安命而午、戌三合宫分见紫微与天府来朝，提示借助体制、平台与合作资源支撑发展的结构倾向。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p255.gui-ju-c"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.junchen-qinghui.v1",
+      "name": "君臣庆会格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["紫微", "左辅", "右弼"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：紫微与左辅、右弼同守命宫，呼应“帝星不宜独立、方为有佐之君”，提示统筹能力更容易获得团队与协作支撑。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.gui-ju-a", "source.feixing-ziwei.p251.kanming-essentials"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.fubi-gongzhu.v1",
+      "name": "辅弼拱主格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["紫微"], "match": "all"},
+          {
+            "any": [
+              {"op": "adjacent_pair", "palace": "$anchor", "stars": ["左辅", "右弼"]},
+              {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["左辅", "右弼"], "match": "all"}
+            ]
+          }
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：紫微守命并得左辅、右弼夹拱或三方会照，提示在组织与协作中更容易获得外援助力。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.gui-ju-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.jixiang-liming.v1",
+      "name": "极向离明格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["午"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["紫微"], "match": "all"}
+        ]
+      },
+      "breaks": {
+        "any": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["擎羊", "陀罗", "火星", "铃星", "地空", "地劫"], "match": "any"}
+        ]
+      },
+      "summary": "古籍格局线索：紫微居午宫守命且无煞凑，提示主见、号召力与公开担当更易呈现；见煞凑则结构受扰。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p269.patterns-f"],
+        "breaks": ["source.feixing-ziwei.p269.patterns-f"]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.tianfu-chaoyuan.v1",
+      "name": "天府朝垣格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "wealth", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["戌"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["天府"], "match": "all"}
+        ]
+      },
+      "breaks": {
+        "any": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["擎羊", "陀罗", "火星", "铃星", "地空", "地劫"], "match": "any"}
+        ]
+      },
+      "summary": "古籍格局线索：天府在戌宫守命且无煞凑，提示资源积累、守成与稳健治理的结构优势；见煞凑则稳健度下降。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p269.patterns-f"],
+        "breaks": ["source.feixing-ziwei.p269.patterns-f"]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.qisha-chaodou.v1",
+      "name": "七杀朝斗格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命身宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["寅", "申", "子", "午"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["七杀"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：七杀居寅申子午守命或身宫，提示决断力、攻坚执行与独立开辟局面的倾向更突出，仍需以制度与协作约束冲劲。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p255.gui-ju-c"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.juji-tonglin.v1",
+      "name": "巨机同临格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["卯"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["巨门", "天机"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：巨门、天机同守卯宫命宫，提示分析、策谋与表达协同发力的结构特征，仍需留意沟通边界与变化成本。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p270.patterns-g", "source.feixing-ziwei.p262.dedi-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.richu-fusang.v1",
+      "name": "日出扶桑格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "any": [
+          {
+            "all": [
+              {"op": "palace_branch_in", "palace": "命宫", "branches": ["卯"]},
+              {"op": "palace_has_stars", "palace": "命宫", "scope": "self", "stars": ["太阳"], "match": "all"}
+            ]
+          },
+          {
+            "all": [
+              {"op": "palace_branch_in", "palace": "官禄宫", "branches": ["卯"]},
+              {"op": "palace_has_stars", "palace": "官禄宫", "scope": "self", "stars": ["太阳"], "match": "all"}
+            ]
+          }
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：太阳在卯宫守命宫或官禄宫，提示公开表达、外向担当与可见度上升的结构优势。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.gui-ju-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.yuelang-tianmen.v1",
+      "name": "月朗天门格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["亥"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["太阴"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：太阴在亥宫守命，提示细腻规划、稳步积累与内在定力更容易显现；原书亦提及夜生人更合局。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.gui-ju-a", "source.feixing-ziwei.p268.patterns-e"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.shouxing-rumiao.v1",
+      "name": "寿星入庙格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["午"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["天梁"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：天梁居午宫守命，提示规划、监督、原则性与风险缓冲能力更突出，不作寿数推断。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p270.patterns-g"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.yingxing-rumiao.v1",
+      "name": "英星入庙格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["午"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["破军"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：破军居午宫守命，提示破旧立新、开创新局面的行动力更集中，仍需控制变动与消耗节奏。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p270.patterns-g"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.wuqu-shouyuan.v1",
+      "name": "武曲守垣格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "wealth", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_branch_in", "palace": "$anchor", "branches": ["卯"]},
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["武曲"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：武曲在卯宫守命，提示果断执行与务实经营倾向更清晰，仍需结合三方煞忌观察。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p255.gui-ju-c", "source.feixing-ziwei.p262.dedi-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.wenxing-angong.v1",
+      "name": "文星暗拱格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "adjacent_pair", "palace": "$anchor", "stars": ["文昌", "文曲"]}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：文昌、文曲分居命宫左右邻宫夹命，提示文字、学术、制度理解与表达环境具备辅助条件。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p266.patterns-c", "source.feixing-ziwei.p250.relations"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.tianyi-gongming.v1",
+      "name": "天乙拱命格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["天魁", "天钺"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：天魁、天钺会照命宫三方四正，提示在关键节点更容易获得赏识、引荐或外部支持线索。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p266.patterns-c", "source.feixing-ziwei.p254.gui-ju-b"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.luhe-yuanyang.v1",
+      "name": "禄合鸳鸯格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命身宫",
+      "topics": ["overall", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["禄存"], "match": "all"},
+          {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "self", "mutagens": ["禄"], "match": "all"}
+        ]
+      },
+      "breaks": {
+        "any": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["地空", "地劫"], "match": "any"}
+        ]
+      },
+      "summary": "古籍格局线索：禄存与生年化禄同临命或身宫，提示资源聚合与现金流线索集中；若同宫遇空劫则形成“两重华盖”破格压力。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p266.patterns-c", "source.feixing-ziwei.p254.gui-ju-b"],
+        "breaks": ["source.feixing-ziwei.p255.pinjian-ju"]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.shuanglu-chaoyuan.v1",
+      "name": "双禄朝元格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["禄存"], "match": "all"},
+          {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "sanfang", "mutagens": ["禄"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：禄存与生年化禄在命宫三方四正会朝，提示资源与进财管道具备叠加条件，仍需结合空劫与化忌检视。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p266.patterns-c"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.luma-jiaochi.v1",
+      "name": "禄马交驰格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命身宫",
+      "topics": ["overall", "wealth", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "sanfang", "stars": ["禄存", "天马"], "match": "all"}
+        ]
+      },
+      "breaks": {
+        "any": [
+          {"op": "same_palace_stars", "required": ["天马"], "with_any": ["地空", "地劫"]}
+        ]
+      },
+      "summary": "古籍格局线索：禄存与天马会照命或身宫，提示在流动、跨区域拓展或主动奔走中更容易形成资源转换；若天马同宫落空劫则转化受折。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.gui-ju-b"],
+        "breaks": ["source.feixing-ziwei.p255.pinjian-ju"]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.riyue-jiaming.v1",
+      "name": "日月夹命格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall"],
+      "requires": {
+        "all": [
+          {"op": "adjacent_pair", "palace": "$anchor", "stars": ["太阳", "太阴"]}
+        ]
+      },
+      "breaks": {
+        "any": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["地空", "地劫"], "match": "any"}
+        ]
+      },
+      "summary": "古籍格局线索：太阳、太阴分居命宫左右邻宫相夹，原书指出不坐空亡且本宫有吉时更显辅助；若命宫坐空劫则夹力削弱。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.gui-ju-a"],
+        "breaks": ["source.feixing-ziwei.p254.gui-ju-a"]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.riyue-zhaobi.v1",
+      "name": "日月照壁格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "田宅宫",
+      "topics": ["overall", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "田宅宫", "scope": "self", "stars": ["太阳", "太阴"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：太阳、太阴同临田宅宫，原书以之为不动产与家业沉淀的辅助线索，尤喜居四墓库宫。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p254.fu-ju"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.tanwu-tongxing.v1",
+      "name": "贪武同行格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命身宫",
+      "topics": ["overall", "career", "wealth"],
+      "requires": {
+        "any": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["贪狼", "武曲"], "match": "all"},
+          {
+            "all": [
+              {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["贪狼"], "match": "all"},
+              {"op": "palace_has_stars", "palace": "$anchor", "scope": "opposite", "stars": ["武曲"], "match": "all"}
+            ]
+          },
+          {
+            "all": [
+              {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["武曲"], "match": "all"},
+              {"op": "palace_has_stars", "palace": "$anchor", "scope": "opposite", "stars": ["贪狼"], "match": "all"}
+            ]
+          }
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：贪狼与武曲同守或对冲命/身宫，提示开拓意愿与务实执行结合的结构特征，宜重视中后期沉淀。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p264.patterns-a"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.jiadi-dengyong.v1",
+      "name": "甲第登庸格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "self", "mutagens": ["科"], "match": "all"},
+          {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "sanfang", "mutagens": ["权"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：生年化科在命宫且化权在三方四正朝垣，提示专业声誉、制度认可与执行推动相配合。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p268.patterns-e"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.quanlu-xunfeng.v1",
+      "name": "权禄巡逢格",
+      "category": "auspicious",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "career", "wealth"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "self", "mutagens": ["权", "禄"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍格局线索：生年化权与化禄同守命宫，提示主导推动与资源获取在命宫形成正向呼应，仍须看落宫庙陷与煞忌。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p268.patterns-e"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.liangchong-huagai.v1",
+      "name": "两重华盖",
+      "category": "pressure",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命宫",
+      "topics": ["overall", "wealth"],
+      "requires": {
+        "all": [
+          {
+            "any": [
+              {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["禄存"], "match": "all"},
+              {"op": "palace_has_mutagens", "palace": "$anchor", "scope": "self", "mutagens": ["禄"], "match": "all"}
+            ]
+          },
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["地空", "地劫"], "match": "any"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍压力结构线索：命宫见禄存或化禄但同宫遇地空、地劫，提示资源容易出现波动、损耗或预期落差，宜加强现金流与风控规划。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p255.pinjian-ju"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.caiyu-qiuchou.v1",
+      "name": "财与囚仇",
+      "category": "pressure",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "命身宫",
+      "topics": ["overall", "wealth", "career"],
+      "requires": {
+        "all": [
+          {"op": "palace_has_stars", "palace": "$anchor", "scope": "self", "stars": ["武曲", "廉贞"], "match": "all"}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍压力结构线索：武曲与廉贞同守命或身宫，提示务实求财与原则边界之间容易产生张力，宜避免因情绪或合规摩擦影响资源积累。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p255.pinjian-ju", "source.feixing-ziwei.p250.shengke-example"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "pattern.maluo-kongwang.v1",
+      "name": "马落空亡",
+      "category": "pressure",
+      "school": "classical-reference",
+      "status": "reviewed",
+      "anchor_palace": "任意宫",
+      "topics": ["overall", "wealth", "career"],
+      "requires": {
+        "all": [
+          {"op": "same_palace_stars", "required": ["天马"], "with_any": ["地空", "地劫"]}
+        ]
+      },
+      "breaks": null,
+      "summary": "古籍压力结构线索：天马与地空或地劫同宫，提示奔波变动中的投入产出比可能偏低，重大迁移或变动决策宜先核算实际承接。",
+      "evidence": {
+        "requires": ["source.feixing-ziwei.p255.pinjian-ju"],
+        "breaks": []
+      },
+      "confidence": "medium"
+    }
+  ]
+}

@@ -9,11 +9,13 @@
       ],
       "expected_matches": [
         "interp.palace.ming.base.v1",
-        "interp.star.ziwei.base.v1"
+        "interp.star.ziwei.base.v1",
+        "interp.star-in-palace.ziwei.ming.v1"
       ],
       "expected_non_matches": [
         "interp.palace.guanlu.base.v1",
-        "interp.star.tianji.base.v1"
+        "interp.star.tianji.base.v1",
+        "interp.star-in-palace.ziwei.guanlu.v1"
       ]
     },
     {
@@ -24,11 +26,13 @@
       ],
       "expected_matches": [
         "interp.palace.guanlu.base.v1",
-        "interp.star.wuqu.base.v1"
+        "interp.star.wuqu.base.v1",
+        "interp.star-in-palace.wuqu.guanlu.v1"
       ],
       "expected_non_matches": [
         "interp.palace.caibo.base.v1",
-        "interp.star.ziwei.base.v1"
+        "interp.star.ziwei.base.v1",
+        "interp.star-in-palace.wuqu.caibo.v1"
       ]
     },
     {
@@ -39,11 +43,13 @@
       ],
       "expected_matches": [
         "interp.palace.caibo.base.v1",
-        "interp.star.tianfu.base.v1"
+        "interp.star.tianfu.base.v1",
+        "interp.star-in-palace.tianfu.caibo.v1"
       ],
       "expected_non_matches": [
         "interp.palace.guanlu.base.v1",
-        "interp.star.wuqu.base.v1"
+        "interp.star.wuqu.base.v1",
+        "interp.star-in-palace.tianfu.ming.v1"
       ]
     },
     {
@@ -56,11 +62,13 @@
       "expected_matches": [
         "interp.palace.guanlu.base.v1",
         "interp.star.taiyang.base.v1",
-        "interp.mutagen.quan.base.v1"
+        "interp.mutagen.quan.base.v1",
+        "interp.star-in-palace.taiyang.guanlu.v1"
       ],
       "expected_non_matches": [
         "interp.mutagen.lu.base.v1",
-        "interp.mutagen.ji.base.v1"
+        "interp.mutagen.ji.base.v1",
+        "interp.star-in-palace.taiyang.ming.v1"
       ]
     },
     {
@@ -73,7 +81,8 @@
       ],
       "expected_non_matches": [
         "interp.star.ziwei.base.v1",
-        "interp.star.tianji.base.v1"
+        "interp.star.tianji.base.v1",
+        "interp.star-in-palace.ziwei.ming.v1"
       ]
     }
   ]
