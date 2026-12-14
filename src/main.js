@@ -11,6 +11,7 @@ import { setCurrentUser } from './store.js'
 
 // 引入全局 CSS（稍后创建）
 import './styles/global.css'
+import './styles/editorial-report.css'
 
 // Update <title>, <meta name="description">, robots, and OG tags on every navigation.
 // Keeps tab titles correct for humans and social-share previews accurate per route.

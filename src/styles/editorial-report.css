@@ -1,0 +1,207 @@
+/* 奇门道原生书卷排版体系（提取自 BaziView.vue 的 .rpt-* 规范，供八字 / 紫微等解读页共享） */
+
+.rpt-section {
+  padding-top: 24px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.rpt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+.rpt-kicker {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rpt-sub {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.rpt-sub:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.rpt-sub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+.rpt-kicker-sm {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rpt-prose {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.75;
+  margin: 0 0 8px;
+}
+.rpt-prose:last-child {
+  margin-bottom: 0;
+}
+.rpt-lead-w {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.rpt-run-label {
+  color: var(--gold);
+  font-weight: 700;
+  margin-right: 8px;
+}
+.rpt-src-note {
+  font-size: 12px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
+.rpt-warn-line {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--tone-xiong);
+  border-left: 2px solid color-mix(in srgb, var(--tone-xiong) 38%, transparent);
+  padding: 2px 0 2px 10px;
+  margin: 6px 0 0;
+}
+.rpt-stat-row {
+  display: flex;
+  gap: 0;
+  margin: 8px 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.rpt-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+}
+.rpt-stat:first-child {
+  padding-left: 0;
+}
+.rpt-stat:last-child {
+  padding-right: 0;
+}
+.rpt-stat:not(:last-child) {
+  border-right: 1px solid var(--line);
+}
+.rpt-stat-l {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.4px;
+}
+.rpt-stat strong {
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.rpt-shen-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin: 6px 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.rpt-tab-bar {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rpt-tab-bar::-webkit-scrollbar {
+  display: none;
+}
+.rpt-tab {
+  position: relative;
+  flex: none;
+  padding: 8px 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s;
+}
+.rpt-tab:hover {
+  color: var(--ink);
+}
+.rpt-tab.active {
+  color: var(--ink);
+  font-weight: 700;
+}
+.rpt-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+}
+.rpt-text-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--gold);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.rpt-text-btn:hover {
+  opacity: 0.78;
+}
+.rpt-text-btn:focus-visible,
+.rpt-tab:focus-visible {
+  outline: 1px solid var(--gold-border);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .rpt-section {
+    padding-top: 20px;
+    margin-top: 16px;
+  }
+  .rpt-kicker {
+    font-size: 17px;
+  }
+  .rpt-stat-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rpt-stat {
+    padding: 0;
+  }
+  .rpt-stat:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+}

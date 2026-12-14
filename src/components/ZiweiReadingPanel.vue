@@ -1,243 +1,177 @@
 <template>
-  <section v-if="report" class="zw-reading-card" aria-live="polite">
-    <header class="zw-section-head">
-      <div class="zw-head-title">
-        <span class="zw-badge">{{ t('ziwei.reading.badgeTopic') }}</span>
-        <span class="zw-head-sub">{{ t('ziwei.reading.zeroLlmNote') }}</span>
-      </div>
-      <div class="zw-seg zw-topic-seg" role="tablist" :aria-label="t('ziwei.reading.topicBarLabel')">
-        <button
-          v-for="item in TOPICS"
-          :key="item"
-          type="button"
-          role="tab"
-          :aria-selected="topic === item"
-          :aria-pressed="topic === item"
-          @click="emit('update:topic', item)"
-        >
-          {{ t(`ziwei.reading.topics.${item}`) }}
-        </button>
-      </div>
-    </header>
-
-    <div v-if="locale === 'en-US'" class="zw-lang-note">
-      {{ t('ziwei.reading.zhContentNote') }}
+  <section v-if="report" class="rpt-section zw-editorial" aria-live="polite">
+    <div class="rpt-head">
+      <span class="rpt-kicker">{{ t('ziwei.reading.sectionTitle') }}</span>
+      <span v-if="locale === 'en-US'" class="rpt-src-note">{{ t('ziwei.reading.zhContentNote') }}</span>
     </div>
 
-    <!-- L2 古籍格局栏 -->
-    <div v-if="report.patterns.length" class="zw-block">
-      <div class="zw-block-head">
-        <h4>{{ t('ziwei.reading.patternsTitle') }}</h4>
-        <span class="zw-meta">{{ t('ziwei.reading.patternsSubtitle') }}</span>
-      </div>
-      <div class="zw-pattern-grid">
-        <article v-for="pat in report.patterns" :key="pat.pattern_id" class="zw-subcard zw-pattern-card">
-          <div class="zw-row-between">
-            <div class="zw-pattern-name">
-              <strong>{{ pat.name }}</strong>
-              <span :class="['zw-tier', patternTierClass(pat.status)]">
-                {{ t(`ziwei.reading.patternStatus.${pat.status}`) }}
-              </span>
-            </div>
-            <button
-              v-if="extractPalaceName(pat.anchor_palace)"
-              type="button"
-              class="zw-link-btn"
-              @click="emit('select-palace', extractPalaceName(pat.anchor_palace))"
-            >
-              {{ t('ziwei.reading.patternAnchor', { palace: displayAnchor(pat.anchor_palace) }) }}
-            </button>
-            <span v-else class="zw-meta">{{ t('ziwei.reading.patternAnchor', { palace: pat.anchor_palace }) }}</span>
-          </div>
-          <p class="zw-prose">{{ pat.summary }}</p>
-          <p v-if="pat.status === 'formed_unverified_breaks'" class="zw-warn-line">
-            {{ t('ziwei.reading.patternUnverifiedNote') }}
-          </p>
-          <p v-else-if="pat.status === 'broken' && pat.broken_by_paths.length" class="zw-danger-line">
-            {{ t('ziwei.reading.patternBrokenBy', { count: pat.broken_by_paths.length }) }}
-          </p>
-          <div v-if="pat.evidence_ids.length" class="zw-sources-line">
-            {{ t('ziwei.reading.sourcesLabel') }}：{{ formatSources(pat.evidence_ids) }}
-          </div>
-        </article>
-      </div>
+    <div class="rpt-tab-bar" role="tablist" :aria-label="t('ziwei.reading.topicBarLabel')">
+      <button
+        v-for="item in TOPICS"
+        :key="item"
+        type="button"
+        role="tab"
+        :class="['rpt-tab', { active: topic === item }]"
+        :aria-selected="topic === item"
+        @click="emit('update:topic', item)"
+      >
+        {{ t(`ziwei.reading.topics.${item}`) }}
+      </button>
     </div>
 
-    <!-- L4 细分内容维度矩阵（专题页展示） -->
-    <div v-if="dimFacets.length" class="zw-block">
-      <div class="zw-block-head">
-        <h4>{{ t('ziwei.reading.facetsTitle') }}</h4>
-        <span class="zw-meta">
-          {{
-            t('ziwei.reading.facetsSummary', {
-              covered: report.static_assessment.coverage.facets_covered,
-              total: report.static_assessment.coverage.facets_total,
-              starInPalace: report.static_assessment.coverage.star_in_palace_count,
-            })
-          }}
-        </span>
-      </div>
-      <div class="zw-facet-grid">
+    <!-- 细项覆盖（横排轻量清单，对齐八字五神条） -->
+    <div v-if="dimFacets.length" class="zw-facet-strip">
+      <div class="rpt-shen-line zw-facet-line">
+        <span class="zw-strip-label">{{ t('ziwei.reading.facetsTitle') }}</span>
         <template v-for="df in dimFacets" :key="`${df.subcategory}.${df.facet}`">
           <button
             v-if="df.covered"
             type="button"
-            :class="['zw-facet-chip', 'covered', { active: activeFacetKey === `${df.subcategory}.${df.facet}` }]"
+            :class="['zw-facet-item', 'is-covered', { active: activeFacetKey === `${df.subcategory}.${df.facet}` }]"
             @click="toggleFacet(`${df.subcategory}.${df.facet}`)"
           >
-            <span class="zw-dot" />
-            <span class="zw-facet-main">
-              <b>{{ t(`ziwei.reading.facets.${df.facet}`) }}</b>
-              <small>{{ t(`ziwei.reading.subcategories.${df.subcategory}`) }}</small>
-            </span>
+            {{ t(`ziwei.reading.facets.${df.facet}`) }}
           </button>
-          <div v-else class="zw-facet-chip uncovered" :title="t('ziwei.reading.facetUncovered')">
-            <span class="zw-dot-empty" />
-            <span class="zw-facet-main">
-              <b>{{ t(`ziwei.reading.facets.${df.facet}`) }}</b>
-              <small>{{ t('ziwei.reading.facetUncovered') }}</small>
-            </span>
-          </div>
+          <span
+            v-else
+            class="zw-facet-item is-uncovered"
+            :title="t('ziwei.reading.facetUncovered')"
+          >
+            {{ t(`ziwei.reading.facets.${df.facet}`) }}
+          </span>
         </template>
       </div>
 
-      <div v-if="focusedFacet" class="zw-facet-focus">
-        <div class="zw-row-between">
-          <strong>
-            {{
-              t('ziwei.reading.facetFocusTitle', {
-                sub: t(`ziwei.reading.subcategories.${focusedFacet.subcategory}`),
-                facet: t(`ziwei.reading.facets.${focusedFacet.facet}`),
-              })
-            }}
-          </strong>
-          <button type="button" class="zw-link-btn" @click="activeFacetKey = null">
+      <div v-if="focusedFacet?.dominant" class="zw-facet-note">
+        <p class="rpt-prose">
+          <strong class="rpt-lead-w">{{ t(`ziwei.reading.facets.${focusedFacet.facet}`) }}　</strong>
+          {{ conclusionText(focusedFacet.dominant.id) }}
+          <button type="button" class="rpt-text-btn zw-inline-btn" @click="activeFacetKey = null">
             {{ t('ziwei.reading.facetFocusClear') }}
           </button>
-        </div>
-        <p v-if="focusedFacet.dominant" class="zw-prose">
-          {{ conclusionText(focusedFacet.dominant.id) }}
         </p>
       </div>
     </div>
 
-    <!-- L4 答案槽位综合判断 -->
-    <div class="zw-block">
-      <div class="zw-block-head">
-        <h4>{{ t('ziwei.reading.slotsTitle') }}</h4>
-        <span class="zw-meta">{{ t('ziwei.reading.slotsSubtitle') }}</span>
+    <!-- L2 古籍格局（单列通栏书卷段，无双栏留白） -->
+    <div v-if="report.patterns.length" class="rpt-sub">
+      <div class="rpt-sub-head">
+        <span class="rpt-kicker-sm">{{ t('ziwei.reading.patternsTitle') }}</span>
+        <span class="rpt-src-note">{{ t('ziwei.reading.patternsSubtitle') }}</span>
       </div>
-      <div class="zw-slot-grid">
-        <article v-for="slot in report.static_assessment.slots" :key="slot.slot" class="zw-subcard zw-slot-card">
-          <div class="zw-row-between">
-            <span class="zw-slot-name">{{ t(`ziwei.reading.slotNames.${slot.slot}`) }}</span>
-            <span
-              :class="['zw-tier', `tier-${slot.strength}`]"
-              :title="t('ziwei.reading.strength.tip')"
-            >
-              {{ t(`ziwei.reading.strength.${slot.strength}`) }}
-            </span>
-          </div>
+      <div v-for="pat in report.patterns" :key="pat.pattern_id" class="zw-pattern-entry">
+        <p class="rpt-prose">
+          <strong class="rpt-lead-w">{{ pat.name }}</strong>
+          <span :class="['zw-state-text', patternToneClass(pat.status)]">
+            {{ t(`ziwei.reading.patternStatus.${pat.status}`) }}
+          </span>
+          <button
+            v-if="extractPalaceName(pat.anchor_palace)"
+            type="button"
+            class="rpt-text-btn zw-palace-ref"
+            @click="emit('select-palace', extractPalaceName(pat.anchor_palace))"
+          >
+            {{ displayAnchor(pat.anchor_palace) }}
+          </button>
+        </p>
+        <p class="rpt-prose">{{ pat.summary }}</p>
+        <p v-if="pat.status === 'formed_unverified_breaks'" class="rpt-src-note">
+          {{ t('ziwei.reading.patternUnverifiedNote') }}
+          <template v-if="pat.evidence_ids.length"> · {{ formatSources(pat.evidence_ids) }}</template>
+        </p>
+        <p v-else-if="pat.status === 'broken' && pat.broken_by_paths.length" class="rpt-warn-line">
+          {{ t('ziwei.reading.patternBrokenBy', { count: pat.broken_by_paths.length }) }}
+        </p>
+        <p v-else-if="pat.evidence_ids.length" class="rpt-src-note">
+          {{ t('ziwei.reading.sourcesLabel') }}：{{ formatSources(pat.evidence_ids) }}
+        </p>
+      </div>
+    </div>
 
-          <template v-if="slot.dominant">
-            <div class="zw-row-between zw-dom-head">
-              <strong class="zw-dom-title">{{ conclusionTitle(slot.dominant.id) }}</strong>
-              <button
-                v-if="slot.dominant.palace"
-                type="button"
-                class="zw-palace-jump"
-                @click="emit('select-palace', slot.dominant.palace)"
-              >
-                {{ t('ziwei.reading.jumpPalace', { palace: ziweiLabel(slot.dominant.palace, 'palace', locale) }) }} →
-              </button>
-            </div>
-            <p class="zw-prose">{{ conclusionText(slot.dominant.id) }}</p>
+    <!-- L4 槽位流式析要（完全对标八字「天机锦囊」单列书卷排版） -->
+    <div v-for="slot in report.static_assessment.slots" :key="slot.slot" class="rpt-sub">
+      <div class="rpt-sub-head">
+        <div class="zw-slot-head-left">
+          <span class="rpt-kicker-sm">{{ t(`ziwei.reading.slotNames.${slot.slot}`) }}</span>
+          <span
+            :class="['zw-state-text', `tone-${slot.strength}`]"
+            :title="t('ziwei.reading.strength.tip')"
+          >
+            {{ t(`ziwei.reading.strength.${slot.strength}`) }}
+          </span>
+        </div>
+        <button
+          v-if="slot.dominant?.palace"
+          type="button"
+          class="rpt-text-btn zw-palace-ref"
+          @click="emit('select-palace', slot.dominant.palace)"
+        >
+          {{ ziweiLabel(slot.dominant.palace, 'palace', locale) }}
+        </button>
+      </div>
 
-            <div v-if="slot.dominant.applied_modifier_ids?.length" class="zw-mod-row">
-              <button
-                v-for="modId in slot.dominant.applied_modifier_ids"
-                :key="modId"
-                type="button"
-                :class="[
-                  'zw-mod-chip',
-                  modifierEffect(slot.dominant.id, modId) === 'strengthen' ? 'pos' : 'neg',
-                  { active: activeHighlightKey === `${slot.dominant.palace}::${modId}` },
-                ]"
-                :title="modifierNote(slot.dominant.id, modId)"
-                @click="onModifierClick(slot.dominant.palace, modId, modifierEffect(slot.dominant.id, modId))"
-              >
-                {{ modifierEffect(slot.dominant.id, modId) === 'strengthen' ? '▲' : '▼' }}
-                {{ modifierDisplayLabel(modId, slot.dominant.palace) }}
-              </button>
-            </div>
-          </template>
+      <template v-if="slot.dominant">
+        <p class="rpt-prose">
+          <strong class="rpt-lead-w">{{ conclusionTitle(slot.dominant.id) }}　</strong>
+          {{ conclusionText(slot.dominant.id) }}
+        </p>
 
-          <template v-else>
-            <div class="zw-meta">{{ t('ziwei.reading.slotSupportingOnly') }}</div>
-            <div class="zw-sup-inline-list">
-              <div v-for="sup in slot.supporting" :key="sup.id" class="zw-sup-inline">
-                <div class="zw-row-between">
-                  <strong>{{ conclusionTitle(sup.id, sup.name) }}</strong>
-                  <span class="zw-meta">{{ displayAnchor(sup.palace) }}</span>
-                </div>
-                <p class="zw-prose-sm">{{ conclusionText(sup.id) }}</p>
-              </div>
-            </div>
-          </template>
+        <div v-if="slot.dominant.applied_modifier_ids?.length" class="zw-mod-inline">
+          <button
+            v-for="modId in slot.dominant.applied_modifier_ids"
+            :key="modId"
+            type="button"
+            :class="[
+              'zw-mod-link',
+              modifierEffect(slot.dominant.id, modId) === 'strengthen' ? 'pos' : 'neg',
+              { active: activeHighlightKey === `${slot.dominant.palace}::${modId}` },
+            ]"
+            :title="modifierNote(slot.dominant.id, modId)"
+            @click="onModifierClick(slot.dominant.palace, modId, modifierEffect(slot.dominant.id, modId))"
+          >
+            {{ modifierEffect(slot.dominant.id, modId) === 'strengthen' ? '▲' : '▼' }}
+            {{ modifierDisplayLabel(modId, slot.dominant.palace) }}
+          </button>
+        </div>
+      </template>
 
-          <div v-if="slot.conflicts?.length" class="zw-conflict-box">
-            {{
-              t('ziwei.reading.slotConflict', {
-                pos: slot.supporting.length,
-                neg: slot.pressure.length,
-              })
-            }}
-          </div>
+      <template v-else>
+        <p v-for="sup in slot.supporting" :key="sup.id" class="rpt-prose">
+          <strong class="rpt-lead-w">{{ conclusionTitle(sup.id, sup.name) }}　</strong>
+          {{ conclusionText(sup.id) }}
+        </p>
+      </template>
 
-          <div v-if="slot.pressure?.length" class="zw-pressure-box">
-            <div class="zw-pressure-title">
-              {{ t('ziwei.reading.slotPressureTitle', { count: slot.pressure.length }) }}
-            </div>
-            <div v-for="pr in slot.pressure" :key="pr.id" class="zw-pressure-item">
-              <b>{{ conclusionTitle(pr.id) }}（{{ ziweiLabel(pr.palace, 'palace', locale) }}）</b>：{{ conclusionText(pr.id) }}
-            </div>
-          </div>
+      <p v-if="slot.conflicts?.length" class="rpt-warn-line">
+        {{ t('ziwei.reading.slotConflict', { pos: slot.supporting.length, neg: slot.pressure.length }) }}
+      </p>
 
-          <div v-if="hasProvenance(slot)" class="zw-prov-wrap">
-            <button
-              type="button"
-              class="zw-prov-toggle"
-              @click="toggleProvenance(slot.slot)"
-            >
-              {{
-                expandedSlots[slot.slot]
-                  ? `▾ ${t('ziwei.reading.slotHideProvenance')}`
-                  : `▸ ${t('ziwei.reading.slotShowProvenance', { count: slot.supporting.length + slot.pressure.length })}`
-              }}
-            </button>
+      <p v-for="pr in slot.pressure" :key="pr.id" class="rpt-warn-line">
+        <strong>{{ t('ziwei.reading.slotPressureTitle') }} · {{ conclusionTitle(pr.id) }}（{{ ziweiLabel(pr.palace, 'palace', locale) }}）：</strong>
+        {{ conclusionText(pr.id) }}
+      </p>
 
-            <div v-if="expandedSlots[slot.slot]" class="zw-prov-body">
-              <div v-if="slot.dominant?.evidence_ids?.length" class="zw-sources-line">
-                {{ t('ziwei.reading.sourcesLabel') }}：{{ formatSources(slot.dominant.evidence_ids) }}
-              </div>
-              <div v-for="sup in slot.supporting" :key="sup.id" class="zw-prov-item">
-                <div class="zw-row-between">
-                  <span>
-                    <b>{{ conclusionTitle(sup.id, sup.name) }}</b>
-                    <span class="zw-meta">（{{ displayAnchor(sup.palace) }}）</span>
-                  </span>
-                  <span v-if="sup.demoted_by" class="zw-demoted-tag">
-                    {{ t('ziwei.reading.demotedBy', { title: conclusionTitle(sup.demoted_by) }) }}
-                  </span>
-                  <span v-else :class="['zw-tier-xs', `tier-${sup.strength}`]">
-                    {{ t(`ziwei.reading.strength.${sup.strength}`) }}
-                  </span>
-                </div>
-                <p class="zw-prose-xs">{{ conclusionText(sup.id) }}</p>
-              </div>
-            </div>
-          </div>
-        </article>
+      <div v-if="hasProvenance(slot)" class="zw-prov-wrap">
+        <button type="button" class="rpt-text-btn zw-prov-btn" @click="toggleProvenance(slot.slot)">
+          {{
+            expandedSlots[slot.slot]
+              ? t('ziwei.reading.slotHideProvenance')
+              : t('ziwei.reading.slotShowProvenance', { count: slot.supporting.length + (slot.dominant?.evidence_ids?.length ? 1 : 0) })
+          }}
+        </button>
+
+        <div v-if="expandedSlots[slot.slot]" class="zw-prov-list">
+          <p v-if="slot.dominant?.evidence_ids?.length" class="rpt-src-note">
+            {{ t('ziwei.reading.sourcesLabel') }}：{{ formatSources(slot.dominant.evidence_ids) }}
+          </p>
+          <p v-for="sup in slot.supporting" :key="sup.id" class="rpt-src-note zw-prov-row">
+            <strong class="zw-prov-title">{{ conclusionTitle(sup.id, sup.name) }}</strong>
+            <span>（{{ displayAnchor(sup.palace) }}）</span>
+            <span v-if="sup.demoted_by" class="zw-demoted">· {{ t('ziwei.reading.demotedBy', { title: conclusionTitle(sup.demoted_by) }) }}</span>
+            <span class="zw-prov-sep"> — </span>
+            <span>{{ conclusionText(sup.id) }}</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -301,10 +235,10 @@ function hasProvenance(slot) {
   )
 }
 
-function patternTierClass(status) {
-  if (status === 'formed') return 'tier-strong'
-  if (status === 'broken') return 'tier-weak'
-  return 'tier-medium'
+function patternToneClass(status) {
+  if (status === 'formed') return 'tone-strong'
+  if (status === 'broken') return 'tone-weak'
+  return 'tone-medium'
 }
 
 // i18n-ignore-start 锚点宫位名解析（剥离“(身宫)”括号后缀）
@@ -403,420 +337,119 @@ function formatSources(ids) {
 </script>
 
 <style scoped>
-.zw-reading-card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-  background: var(--bg-card, #fff);
-  display: grid;
-  gap: 16px;
+.zw-editorial {
   font-family: var(--font-serif);
 }
-.zw-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+.zw-facet-strip {
+  margin-bottom: 6px;
 }
-.zw-head-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.zw-facet-line {
+  margin-top: 0;
 }
-.zw-badge {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--gold);
-  background: var(--gold-dim);
-  border: 1px solid var(--gold-border);
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-.zw-head-sub {
-  font-size: 12px;
-  color: var(--ink-dim);
-}
-.zw-topic-seg {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  max-width: 100%;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--paper-soft);
-  border: 1px solid var(--line);
-}
-.zw-topic-seg button {
-  flex: none;
-  white-space: nowrap;
-  border: 0;
-  background: none;
-  padding: 5px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font: inherit;
-  font-size: 13.5px;
-  color: var(--ink-muted);
-}
-.zw-topic-seg button[aria-pressed="true"] {
-  background: var(--gold);
-  color: var(--paper);
-  font-weight: 600;
-}
-.zw-lang-note {
-  font-size: 12px;
-  color: var(--ink-dim);
-  background: var(--paper-soft);
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-  padding: 6px 10px;
-}
-.zw-block {
-  display: grid;
-  gap: 10px;
-}
-.zw-block-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-}
-.zw-block-head h4 {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--gold);
-  font-weight: 700;
-}
-.zw-meta {
-  font-size: 12px;
-  color: var(--ink-dim);
-}
-.zw-subcard {
-  background: var(--paper-soft);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: grid;
-  gap: 8px;
-}
-.zw-row-between {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
-}
-.zw-pattern-grid,
-.zw-slot-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.zw-pattern-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 14.5px;
-  color: var(--ink);
-}
-.zw-prose {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--ink);
-}
-.zw-prose-sm {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--ink-muted);
-}
-.zw-prose-xs {
-  margin: 3px 0 0;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-.zw-warn-line {
-  margin: 0;
-  font-size: 12px;
-  color: var(--tone-ping);
-}
-.zw-danger-line {
-  margin: 0;
-  font-size: 12px;
-  color: var(--tone-xiong);
-}
-.zw-sources-line {
-  font-size: 11.5px;
-  color: var(--ink-dim);
-  line-height: 1.5;
-}
-.zw-tier {
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.zw-tier-xs {
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 999px;
-}
-.tier-strong {
-  color: var(--tone-ji);
-  background: color-mix(in srgb, var(--tone-ji) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone-ji) 35%, transparent);
-}
-.tier-medium {
-  color: var(--tone-ping);
-  background: color-mix(in srgb, var(--tone-ping) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone-ping) 35%, transparent);
-}
-.tier-weak {
-  color: var(--tone-xiong);
-  background: color-mix(in srgb, var(--tone-xiong) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone-xiong) 35%, transparent);
-}
-.zw-facet-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.zw-facet-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 12.5px;
-  text-align: left;
-  transition: border-color .15s, background .15s;
-}
-.zw-facet-chip.covered {
-  cursor: pointer;
-  background: color-mix(in srgb, var(--tone-ji) 9%, var(--bg-card, #fff));
-  border: 1px solid color-mix(in srgb, var(--tone-ji) 30%, var(--line));
-  color: var(--ink);
-}
-.zw-facet-chip.covered.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--paper);
-}
-.zw-facet-chip.covered.active small {
-  color: var(--paper);
-  opacity: .88;
-}
-.zw-facet-chip.uncovered {
-  background: var(--paper-soft);
-  border: 1px dashed var(--line);
-  color: var(--ink-dim);
-  opacity: .72;
-}
-.zw-facet-main {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.zw-facet-main small {
+.zw-strip-label {
   font-size: 11px;
   color: var(--ink-dim);
+  margin-right: 4px;
 }
-.zw-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tone-ji);
-  flex: none;
-}
-.zw-facet-chip.covered.active .zw-dot {
-  background: var(--paper);
-}
-.zw-dot-empty {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-dim);
-  flex: none;
-}
-.zw-facet-focus {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--gold-dim) 70%, var(--bg-card, #fff));
-  border: 1px solid var(--gold-border);
-  display: grid;
-  gap: 6px;
+.zw-facet-item {
+  font: inherit;
   font-size: 13px;
-}
-.zw-slot-card {
-  align-content: start;
-}
-.zw-slot-name {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-.zw-dom-title {
-  font-size: 14px;
-  color: var(--ink);
-  line-height: 1.45;
-}
-.zw-palace-jump {
-  border: 1px solid var(--gold-border);
-  background: var(--gold-dim);
-  color: var(--gold);
-  font: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.zw-link-btn {
   border: 0;
-  background: none;
+  background: transparent;
   padding: 0;
-  font: inherit;
-  font-size: 12px;
-  color: var(--gold);
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-style: dotted;
 }
-.zw-mod-row {
+.zw-facet-item.is-covered {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px dotted var(--gold-border);
+}
+.zw-facet-item.is-covered.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.zw-facet-item.is-uncovered {
+  color: var(--ink-dim);
+  opacity: 0.52;
+}
+.zw-facet-note {
+  border-left: 2px solid var(--gold-border);
+  padding: 2px 0 2px 12px;
+  margin-bottom: 10px;
+}
+.zw-inline-btn {
+  margin-left: 8px;
+  font-size: 12px;
+}
+.zw-pattern-entry + .zw-pattern-entry {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.zw-slot-head-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.zw-state-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+.tone-strong { color: var(--tone-ji); }
+.tone-medium { color: var(--tone-ping); }
+.tone-weak { color: var(--tone-xiong); }
+.zw-palace-ref {
+  font-size: 12.5px;
+  margin-left: 6px;
+}
+.zw-mod-inline {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px 14px;
+  margin-top: 6px;
 }
-.zw-mod-chip {
-  border-radius: 999px;
-  padding: 3px 9px;
+.zw-mod-link {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  padding: 1px 0;
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12px;
   cursor: pointer;
-  transition: background .15s, border-color .15s;
+  transition: opacity 0.15s, border-color 0.15s;
 }
-.zw-mod-chip.pos {
-  color: var(--tone-ji);
-  background: color-mix(in srgb, var(--tone-ji) 11%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone-ji) 34%, transparent);
-}
-.zw-mod-chip.pos:hover,
-.zw-mod-chip.pos.active {
-  background: color-mix(in srgb, var(--tone-ji) 22%, transparent);
-  border-color: var(--tone-ji);
-}
-.zw-mod-chip.neg {
-  color: var(--tone-xiong);
-  background: color-mix(in srgb, var(--tone-xiong) 11%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone-xiong) 34%, transparent);
-}
-.zw-mod-chip.neg:hover,
-.zw-mod-chip.neg.active {
-  background: color-mix(in srgb, var(--tone-xiong) 22%, transparent);
-  border-color: var(--tone-xiong);
-}
-.zw-sup-inline-list {
-  display: grid;
-  gap: 8px;
-}
-.zw-sup-inline {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--bg-card, #fff);
-  border: 1px solid var(--line);
-}
-.zw-conflict-box {
-  font-size: 12px;
-  color: var(--tone-ping);
-  background: color-mix(in srgb, var(--tone-ping) 11%, var(--bg-card, #fff));
-  border: 1px solid color-mix(in srgb, var(--tone-ping) 35%, transparent);
-  border-radius: 8px;
-  padding: 7px 10px;
-}
-.zw-pressure-box {
-  font-size: 12px;
-  background: color-mix(in srgb, var(--tone-xiong) 8%, var(--bg-card, #fff));
-  border: 1px solid color-mix(in srgb, var(--tone-xiong) 28%, transparent);
-  border-radius: 8px;
-  padding: 8px 10px;
-  display: grid;
-  gap: 4px;
-}
-.zw-pressure-title {
-  font-weight: 700;
-  color: var(--tone-xiong);
-}
-.zw-pressure-item {
-  color: var(--ink);
-  line-height: 1.55;
+.zw-mod-link.pos { color: var(--tone-ji); }
+.zw-mod-link.neg { color: var(--tone-xiong); }
+.zw-mod-link:hover,
+.zw-mod-link.active {
+  border-bottom-color: currentColor;
 }
 .zw-prov-wrap {
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
+  margin-top: 8px;
 }
-.zw-prov-toggle {
-  justify-self: start;
-  border: 0;
-  background: none;
-  padding: 0;
-  font: inherit;
+.zw-prov-btn {
   font-size: 12px;
-  font-weight: 600;
+  color: var(--ink-muted);
+}
+.zw-prov-btn:hover {
   color: var(--gold);
-  cursor: pointer;
 }
-.zw-prov-body {
+.zw-prov-list {
+  margin-top: 8px;
+  border-left: 2px solid var(--line);
+  padding: 2px 0 2px 12px;
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
-.zw-prov-item {
-  padding: 7px 9px;
-  border-radius: 8px;
-  background: var(--bg-card, #fff);
-  border: 1px solid var(--line);
-  font-size: 12px;
+.zw-prov-row {
+  margin: 0;
 }
-.zw-demoted-tag {
-  font-size: 10.5px;
-  color: var(--ink-dim);
-  background: var(--paper-soft);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 1px 6px;
+.zw-prov-title {
+  color: var(--ink);
+  font-weight: 600;
 }
-
-@media (max-width: 720px) {
-  .zw-pattern-grid,
-  .zw-slot-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 560px) {
-  .zw-reading-card {
-    padding: 12px;
-    gap: 12px;
-  }
-  .zw-topic-seg button {
-    padding: 4px 11px;
-    font-size: 12.5px;
-  }
-  .zw-facet-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
+.zw-demoted {
+  color: var(--ink-muted);
 }
 </style>

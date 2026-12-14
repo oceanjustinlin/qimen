@@ -150,146 +150,122 @@
         </div>
       </div>
 
-      <!-- 模块 A：当前选中宫位即时解读卡（升级原 zw-detail） -->
-      <div class="zw-detail" aria-live="polite">
-        <div class="zw-detail-head">
-          <div>
-            <div class="zw-detail-title-row">
-              <span class="zw-badge">{{ t('ziwei.reading.badgeInstant') }}</span>
-              <h4>{{ detail.title }}</h4>
-              <span v-if="detail.periodName" class="zw-period-chip">
-                {{ periodPalaceLabel }} · {{ ziweiLabel(detail.periodName, 'palace', locale) }}
-              </span>
-            </div>
-            <div v-if="detail.starGroups[0].stars.length" class="zw-major-chips">
-              <span v-for="star in detail.starGroups[0].stars" :key="star.name" class="zw-star-pill">
-                {{ ziweiLabel(star.name, 'star', locale) }}
-                <small v-if="star.brightness">{{ star.brightness }}</small>
-                <i v-if="star.mutagen" :class="['mu', 'mu-' + star.mutagen]">{{ star.mutagen }}</i>
-              </span>
-            </div>
+      <!-- 模块 A：当前选中宫位即时解读（延续原生极简书卷结构） -->
+      <section class="rpt-section zw-palace-detail" aria-live="polite">
+        <div class="rpt-head zw-detail-head">
+          <div class="zw-detail-title-row">
+            <span class="rpt-kicker">{{ detail.title }}</span>
+            <span v-if="detail.periodName" class="rpt-src-note zw-period-note">
+              {{ periodPalaceLabel }} · {{ ziweiLabel(detail.periodName, 'palace', locale) }}
+            </span>
+          </div>
+          <div v-if="detail.starGroups[0].stars.length" class="zw-major-inline">
+            <span v-for="star in detail.starGroups[0].stars" :key="star.name" class="zw-inline zw-gap">
+              <strong class="zw-major-name">{{ ziweiLabel(star.name, 'star', locale) }}</strong>
+              <small v-if="star.brightness">{{ star.brightness }}</small>
+              <i v-if="star.mutagen" :class="['mu', 'mu-' + star.mutagen]">{{ star.mutagen }}</i>
+            </span>
           </div>
         </div>
 
-        <div v-if="selectedInsight?.is_health_palace" class="zw-health-notice">
+        <p v-if="selectedInsight?.is_health_palace" class="rpt-warn-line">
           {{ t('ziwei.reading.healthNotice') }}
-        </div>
+        </p>
 
         <!-- 空宫诚实提示 -->
-        <div v-if="selectedInsight?.is_empty" class="zw-empty-box">
-          <strong>{{ t('ziwei.reading.emptyPalaceTitle') }}</strong>
-          <p v-if="selectedInsight.borrow?.stars?.length">
-            {{
-              t('ziwei.reading.emptyPalaceDesc', {
-                opposite: ziweiLabel(selectedInsight.borrow.borrowed_from, 'palace', locale),
-                stars: selectedInsight.borrow.stars.map((s) => ziweiLabel(s, 'star', locale)).join(t('ziwei.listSep')),
-              })
-            }}
+        <div v-if="selectedInsight?.is_empty" class="zw-empty-prose">
+          <p class="rpt-prose">
+            <strong class="rpt-lead-w">{{ t('ziwei.reading.emptyPalaceTitle') }}　</strong>
+            <template v-if="selectedInsight.borrow?.stars?.length">
+              {{
+                t('ziwei.reading.emptyPalaceDesc', {
+                  opposite: ziweiLabel(selectedInsight.borrow.borrowed_from, 'palace', locale),
+                  stars: selectedInsight.borrow.stars.map((s) => ziweiLabel(s, 'star', locale)).join(t('ziwei.listSep')),
+                })
+              }}
+            </template>
+            <template v-else>{{ t('ziwei.reading.emptyPalaceNoOpposite') }}</template>
+            <button
+              v-if="selectedInsight.borrow"
+              type="button"
+              class="rpt-text-btn zw-inline-jump"
+              @click="selectPalaceIndex(selectedInsight.borrow.opposite_index)"
+            >
+              {{ t('ziwei.reading.jumpOpposite', { opposite: ziweiLabel(selectedInsight.borrow.borrowed_from, 'palace', locale) }) }}
+            </button>
           </p>
-          <p v-else>{{ t('ziwei.reading.emptyPalaceNoOpposite') }}</p>
-          <button
-            v-if="selectedInsight.borrow"
-            type="button"
-            class="zw-jump-btn"
-            @click="selectPalaceIndex(selectedInsight.borrow.opposite_index)"
-          >
-            {{ t('ziwei.reading.jumpOpposite', { opposite: ziweiLabel(selectedInsight.borrow.borrowed_from, 'palace', locale) }) }} →
-          </button>
         </div>
 
-        <!-- 星入宫核心解读区块 -->
+        <!-- 星入宫核心解读（流式正文，无嵌套盒子） -->
         <div v-else-if="selectedInsight?.hits?.length" class="zw-hit-list">
-          <article v-for="hit in selectedInsight.hits" :key="hit.proposition_id" class="zw-hit-card">
+          <div v-for="hit in selectedInsight.hits" :key="hit.proposition_id" class="zw-hit-entry">
             <div class="zw-hit-head">
-              <div class="zw-hit-title-group">
-                <span class="zw-star-tag">{{ ziweiLabel(hit.star, 'star', locale) }}</span>
-                <h5>{{ hit.title }}</h5>
-              </div>
-              <span
-                :class="['zw-tier', `tier-${hit.strength}`]"
-                :title="t('ziwei.reading.strength.tip')"
-              >
+              <strong class="zw-hit-title">{{ hit.title }}</strong>
+              <span :class="['zw-state-text', `tone-${hit.strength}`]" :title="t('ziwei.reading.strength.tip')">
                 {{ t(`ziwei.reading.strength.${hit.strength}`) }}
               </span>
             </div>
-
-            <p class="zw-hit-prose">{{ hit.text }}</p>
-
-            <div v-if="hit.applied_modifiers.length" class="zw-mod-block">
-              <div class="zw-mod-label">{{ t('ziwei.reading.modifiersHeading') }}</div>
-              <div class="zw-mod-row">
-                <button
-                  v-for="mod in hit.applied_modifiers"
-                  :key="mod.modifier_id"
-                  type="button"
-                  :class="[
-                    'zw-mod-chip',
-                    mod.effect === 'strengthen' ? 'pos' : 'neg',
-                    { active: modHighlight?.key === `${selectedInsight.palace_key}::${mod.modifier_id}` },
-                  ]"
-                  :title="mod.note"
-                  @click="toggleModifierHighlight({
-                    key: `${selectedInsight.palace_key}::${mod.modifier_id}`,
-                    palaceName: selectedInsight.palace_key,
-                    label: palaceModifierLabel(mod, selectedInsight),
-                    effect: mod.effect,
-                    indexes: mod.highlight_palace_indexes,
-                  })"
-                >
-                  {{ mod.effect === 'strengthen' ? '▲' : '▼' }} {{ palaceModifierLabel(mod, selectedInsight) }}
-                </button>
-              </div>
+            <p class="rpt-prose">{{ hit.text }}</p>
+            <div v-if="hit.applied_modifiers.length" class="zw-mod-inline">
+              <button
+                v-for="mod in hit.applied_modifiers"
+                :key="mod.modifier_id"
+                type="button"
+                :class="[
+                  'zw-mod-link',
+                  mod.effect === 'strengthen' ? 'pos' : 'neg',
+                  { active: modHighlight?.key === `${selectedInsight.palace_key}::${mod.modifier_id}` },
+                ]"
+                :title="mod.note"
+                @click="toggleModifierHighlight({
+                  key: `${selectedInsight.palace_key}::${mod.modifier_id}`,
+                  palaceName: selectedInsight.palace_key,
+                  label: palaceModifierLabel(mod, selectedInsight),
+                  effect: mod.effect,
+                  indexes: mod.highlight_palace_indexes,
+                })"
+              >
+                {{ mod.effect === 'strengthen' ? '▲' : '▼' }} {{ palaceModifierLabel(mod, selectedInsight) }}
+              </button>
             </div>
-          </article>
+          </div>
         </div>
-        <div v-else-if="!knowledgeBundle" class="zw-engine-loading">{{ t('ziwei.reading.loading') }}</div>
+        <p v-else-if="!knowledgeBundle" class="rpt-src-note">{{ t('ziwei.reading.loading') }}</p>
 
-        <!-- 折叠抽屉：增强/减弱条件 · 三方夹宫 · 原始星曜参数 · 典籍出处 -->
+        <!-- 折叠抽屉：增减条件 · 三方夹势 · 原版星曜参数 · 典籍出处 -->
         <div class="zw-drawer-wrap">
-          <button type="button" class="zw-drawer-toggle" @click="drawerOpen = !drawerOpen">
-            {{ drawerOpen ? `▾ ${t('ziwei.reading.collapseDrawer')}` : `▸ ${t('ziwei.reading.expandDrawer')}` }}
+          <button type="button" class="rpt-text-btn zw-drawer-toggle" @click="drawerOpen = !drawerOpen">
+            {{ drawerOpen ? t('ziwei.reading.collapseDrawer') : t('ziwei.reading.expandDrawer') }}
           </button>
 
           <div v-if="drawerOpen" class="zw-drawer-body">
             <template v-if="selectedInsight?.hits?.length">
               <div v-for="hit in selectedInsight.hits" :key="'cond-' + hit.proposition_id" class="zw-cond-group">
-                <div v-if="hit.modifier_notes?.strengthen" class="zw-cond-line pos">
-                  <b>{{ t('ziwei.reading.strengthenCond') }}：</b>{{ hit.modifier_notes.strengthen }}
-                </div>
-                <div v-if="hit.modifier_notes?.weaken" class="zw-cond-line neg">
-                  <b>{{ t('ziwei.reading.weakenCond') }}：</b>{{ hit.modifier_notes.weaken }}
-                </div>
-                <div v-if="hit.sources.length" class="zw-src-line">
-                  <b>{{ t('ziwei.reading.sourcesLabel') }}：</b>
-                  {{ hit.sources.map((s) => formatCitation(s)).join(t('ziwei.listSep')) }}
-                </div>
+                <p v-if="formatNoteText(hit.modifier_notes?.strengthen)" class="rpt-prose zw-cond-prose">
+                  <strong class="zw-cond-lead pos">{{ t('ziwei.reading.strengthenCond') }}　</strong>{{ formatNoteText(hit.modifier_notes?.strengthen) }}
+                </p>
+                <p v-if="formatNoteText(hit.modifier_notes?.weaken)" class="rpt-prose zw-cond-prose">
+                  <strong class="zw-cond-lead neg">{{ t('ziwei.reading.weakenCond') }}　</strong>{{ formatNoteText(hit.modifier_notes?.weaken) }}
+                </p>
+                <p v-if="hit.sources.length" class="rpt-src-note">
+                  {{ t('ziwei.reading.sourcesLabel') }}：{{ hit.sources.map((s) => formatCitation(s)).join(t('ziwei.listSep')) }}
+                </p>
               </div>
             </template>
 
-            <div v-if="selectedInsight" class="zw-struct-grid">
-              <div class="row">
+            <div class="zw-raw-params">
+              <div v-if="selectedInsight" class="row">
                 <span>{{ t('ziwei.reading.sanfangAus') }}</span>
                 <span>{{ formatSanfangList(selectedInsight.sanfang.auspicious, selectedInsight.sanfang.lucun) }}</span>
               </div>
-              <div class="row">
+              <div v-if="selectedInsight" class="row">
                 <span>{{ t('ziwei.reading.sanfangMal') }}</span>
                 <span>{{ formatSanfangList(selectedInsight.sanfang.malefic) }}</span>
               </div>
-              <div class="row">
-                <span>
-                  {{
-                    t('ziwei.reading.jiaSummary', {
-                      before: ziweiLabel(selectedInsight.jia.before, 'palace', locale),
-                      after: ziweiLabel(selectedInsight.jia.after, 'palace', locale),
-                    })
-                  }}
-                </span>
-                <span>{{ formatJiaPairs(selectedInsight.jia.pairs) }}</span>
+              <div v-if="selectedInsight" class="row">
+                <span>{{ t('ziwei.reading.jiaSummary') }}</span>
+                <span>{{ formatJiaPairs(selectedInsight.jia) }}</span>
               </div>
-            </div>
-
-            <div class="zw-raw-params">
-              <div class="zw-raw-title">{{ t('ziwei.reading.rawParamsTitle') }}</div>
               <div v-if="detail.periodName" class="row"><span>{{ periodPalaceLabel }}</span><span>{{ ziweiLabel(detail.periodName, 'palace', locale) }}</span></div>
               <div v-for="group in detail.starGroups" :key="group.label" class="row">
                 <span>{{ group.label }}</span>
@@ -309,7 +285,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- 模块 B：主题综合解读面板（L2 格局 + L4 静态结构与维度矩阵） -->
       <ZiweiReadingPanel
@@ -535,16 +511,28 @@ function formatCitation(src) {
     : t('ziwei.reading.sourceCitationNoPage', { book: src.book, title: src.title })
 }
 
+function formatNoteText(val) {
+  if (!val) return ''
+  if (Array.isArray(val)) return val.map((item) => String(item || '').trim()).filter(Boolean).join(t('ziwei.listSep'))
+  return String(val).trim()
+}
+
 function formatSanfangList(list = [], extra = []) {
   const merged = [...(extra || []), ...(list || [])]
   if (!merged.length) return t('ziwei.reading.sanfangNone')
   return merged
-    .map((item) => `${ziweiLabel(item.star, 'star', locale.value)}@${ziweiLabel(item.palace, 'palace', locale.value)}`)
+    .map((item) => `${ziweiLabel(item.star, 'star', locale.value)}（${ziweiLabel(item.palace, 'palace', locale.value)}）`)
     .join(t('ziwei.listSep'))
 }
 
-function formatJiaPairs(pairs = []) {
-  if (!pairs.length) return t('ziwei.reading.jiaNone')
+function formatJiaPairs(jia) {
+  const pairs = jia?.pairs || []
+  if (!pairs.length) {
+    return t('ziwei.reading.jiaNone', {
+      before: ziweiLabel(jia?.before || '', 'palace', locale.value),
+      after: ziweiLabel(jia?.after || '', 'palace', locale.value),
+    })
+  }
   return pairs
     .map((p) => {
       const key = `ziwei.reading.jiaPair.${p.pair_id}`
@@ -855,62 +843,43 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
 .cell.now:not([aria-pressed="true"]) { box-shadow: inset 0 -2px 0 var(--gold); }
 .cell:disabled { opacity: .4; cursor: default; }
 
-/* 模块 A：宫位即时解读卡 */
-.zw-detail { border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; background: var(--zw-card); }
-.zw-detail-head { display: grid; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.zw-detail-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.zw-detail h4 { margin: 0; font-size: 17px; color: var(--gold); font-weight: 700; }
-.zw-badge { font-size: 12px; font-weight: 700; color: var(--gold); background: var(--gold-dim); border: 1px solid var(--gold-border); padding: 2px 9px; border-radius: 999px; }
-.zw-period-chip { font-size: 12px; color: var(--zw-period); background: color-mix(in srgb, var(--zw-period) 11%, transparent); border: 1px solid color-mix(in srgb, var(--zw-period) 35%, transparent); padding: 1px 8px; border-radius: 999px; }
-.zw-major-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.zw-star-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--zw-major); background: var(--paper-soft); border: 1px solid var(--line); padding: 2px 9px; border-radius: 8px; }
-.zw-star-pill small { font-size: 11px; color: var(--ink-dim); font-weight: 500; }
-.zw-health-notice { font-size: 12.5px; line-height: 1.6; color: var(--ink); background: color-mix(in srgb, var(--tone-ping) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tone-ping) 36%, transparent); border-radius: 10px; padding: 9px 12px; }
-.zw-empty-box { background: var(--paper-soft); border: 1px dashed var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 8px; }
-.zw-empty-box strong { font-size: 14px; color: var(--ink); }
-.zw-empty-box p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--ink-muted); }
-.zw-jump-btn { justify-self: start; border: 1px solid var(--gold-border); background: var(--gold-dim); color: var(--gold); font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+/* 模块 A：宫位即时解读（共享 .rpt-* 极简书卷流） */
+.zw-palace-detail { margin-top: 8px; padding-top: 20px; }
+.zw-detail-head { margin-bottom: 12px; }
+.zw-detail-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.zw-period-note { color: var(--zw-period); }
+.zw-major-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13.5px; }
+.zw-major-name { color: var(--zw-major); font-weight: 700; }
+.zw-inline-jump { margin-left: 8px; font-size: 13px; border-bottom: 1px solid var(--gold-border); }
 
-.zw-hit-list { display: grid; gap: 10px; }
-.zw-hit-card { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 9px; }
-.zw-hit-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.zw-hit-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-.zw-star-tag { font-size: 11.5px; font-weight: 700; color: var(--zw-major); background: var(--bg-card, #fff); border: 1px solid var(--line); padding: 1px 7px; border-radius: 6px; }
-.zw-hit-card h5 { margin: 0; font-size: 14.5px; color: var(--ink); font-weight: 700; }
-.zw-hit-prose { margin: 0; font-size: 13.5px; line-height: 1.72; color: var(--ink); }
-.zw-tier { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-.tier-strong { color: var(--tone-ji); background: color-mix(in srgb, var(--tone-ji) 13%, transparent); border: 1px solid color-mix(in srgb, var(--tone-ji) 35%, transparent); }
-.tier-medium { color: var(--tone-ping); background: color-mix(in srgb, var(--tone-ping) 13%, transparent); border: 1px solid color-mix(in srgb, var(--tone-ping) 35%, transparent); }
-.tier-weak { color: var(--tone-xiong); background: color-mix(in srgb, var(--tone-xiong) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tone-xiong) 35%, transparent); }
+.zw-hit-list { display: grid; gap: 14px; }
+.zw-hit-entry + .zw-hit-entry { padding-top: 12px; border-top: 1px dashed var(--line); }
+.zw-hit-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 6px; }
+.zw-hit-title { font-size: 15px; color: var(--ink); font-weight: 700; }
+.zw-state-text { font-size: 12.5px; font-weight: 600; }
+.tone-strong { color: var(--tone-ji); }
+.tone-medium { color: var(--tone-ping); }
+.tone-weak { color: var(--tone-xiong); }
 
-.zw-mod-block { display: grid; gap: 6px; }
-.zw-mod-label { font-size: 11.5px; color: var(--ink-dim); }
-.zw-mod-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.zw-mod-chip { border-radius: 999px; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; transition: background .15s, border-color .15s; }
-.zw-mod-chip.pos { color: var(--tone-ji); background: color-mix(in srgb, var(--tone-ji) 11%, transparent); border: 1px solid color-mix(in srgb, var(--tone-ji) 34%, transparent); }
-.zw-mod-chip.pos:hover, .zw-mod-chip.pos.active { background: color-mix(in srgb, var(--tone-ji) 22%, transparent); border-color: var(--tone-ji); }
-.zw-mod-chip.neg { color: var(--tone-xiong); background: color-mix(in srgb, var(--tone-xiong) 11%, transparent); border: 1px solid color-mix(in srgb, var(--tone-xiong) 34%, transparent); }
-.zw-mod-chip.neg:hover, .zw-mod-chip.neg.active { background: color-mix(in srgb, var(--tone-xiong) 22%, transparent); border-color: var(--tone-xiong); }
+.zw-mod-inline { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 6px; }
+.zw-mod-link { border: 0; border-bottom: 1px solid transparent; background: transparent; padding: 1px 0; font: inherit; font-size: 12px; cursor: pointer; transition: border-color .15s; }
+.zw-mod-link.pos { color: var(--tone-ji); }
+.zw-mod-link.neg { color: var(--tone-xiong); }
+.zw-mod-link:hover, .zw-mod-link.active { border-bottom-color: currentColor; }
 
-.zw-engine-loading { font-size: 13px; color: var(--ink-dim); padding: 6px 0; }
-.zw-drawer-wrap { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 10px; }
-.zw-drawer-toggle { justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--gold); cursor: pointer; }
-.zw-drawer-body { display: grid; gap: 12px; }
-.zw-cond-group { display: grid; gap: 6px; font-size: 12.5px; line-height: 1.6; }
-.zw-cond-line { padding: 7px 10px; border-radius: 8px; }
-.zw-cond-line.pos { background: color-mix(in srgb, var(--tone-ji) 8%, var(--paper-soft)); }
-.zw-cond-line.pos b { color: var(--tone-ji); }
-.zw-cond-line.neg { background: color-mix(in srgb, var(--tone-xiong) 8%, var(--paper-soft)); }
-.zw-cond-line.neg b { color: var(--tone-xiong); }
-.zw-src-line { font-size: 12px; color: var(--ink-dim); }
-.zw-struct-grid,
-.zw-raw-params { display: grid; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--line); }
-.zw-raw-title { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
-
-.zw-detail .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
-.zw-detail .row > span:first-child { color: var(--ink-dim); font-size: 12.5px; }
-.zw-detail .dim { color: var(--ink-dim); }
-.zw-note { margin: 0; font-size: 12px; color: var(--ink-dim); line-height: 1.7; }
+.zw-drawer-wrap { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.zw-drawer-toggle { font-size: 12.5px; color: var(--ink-muted); }
+.zw-drawer-toggle:hover { color: var(--gold); }
+.zw-drawer-body { margin-top: 12px; display: grid; gap: 12px; }
+.zw-cond-group { display: grid; gap: 4px; }
+.zw-cond-prose { font-size: 13px; color: var(--ink-muted); }
+.zw-cond-lead.pos { color: var(--tone-ji); font-weight: 600; }
+.zw-cond-lead.neg { color: var(--tone-xiong); font-weight: 600; }
+.zw-raw-params { display: grid; gap: 7px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.zw-palace-detail .row { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
+.zw-palace-detail .row > span:first-child { color: var(--ink-dim); font-size: 12.5px; }
+.zw-palace-detail .dim { color: var(--ink-dim); }
+.zw-note { margin: 16px 0 0; font-size: 12px; color: var(--ink-dim); line-height: 1.7; }
 
 /* 手机：盘面 + 运限条压进一屏。宫内只留星曜、大限、宫名、干支，岁数与十二神放到宫位详情 */
 @media (max-width: 560px) {
@@ -946,8 +915,7 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
   .strip .lab { font-size: 12px; }
   .cell { min-width: 50px; padding: 3px 4px; font-size: 10.5px; line-height: 1.25; }
   .cell b { font-size: 12.5px; }
-  .zw-detail { padding: 12px; gap: 10px; }
-  .zw-detail .row { grid-template-columns: 76px minmax(0, 1fr); font-size: 13px; }
+  .zw-palace-detail .row { grid-template-columns: 74px minmax(0, 1fr); font-size: 13px; }
 }
 /* 英文标签（Decade / Year / Month）比两字中文宽：缩字号、允许断行，不改格子宽度 */
 :root[lang="en-US"] .strip .lab { font-size: 9.5px; letter-spacing: 0; white-space: nowrap; padding: 0 1px; }
