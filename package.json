@@ -10,8 +10,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
-    "build:nopre": "vite build",
+    "build": "npm run build:ziwei-bundle && vite build && node scripts/prerender.mjs",
+    "build:nopre": "npm run build:ziwei-bundle && vite build",
+    "build:ziwei-bundle": "node scripts/build_ziwei_runtime_bundle.mjs",
     "calibrate:synastry": "node scripts/synastry_calibrate.cjs",
     "data:birthplaces": "node scripts/generate_birthplaces_from_geonames.mjs",
     "i18n:lint": "node scripts/i18n_lint.mjs",
