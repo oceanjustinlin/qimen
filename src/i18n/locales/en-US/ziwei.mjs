@@ -59,5 +59,151 @@ export default {
     "decadal": "Decade palace",
     "yearly": "Year palace",
     "monthly": "Month palace"
+  },
+  "reading": {
+    "loading": "Loading chart reading…",
+    "emptyPalaceTitle": "Empty Palace (No Major Star)",
+    "emptyPalaceDesc": "Refer to the opposite {opposite} [{stars}] as an environmental lens rather than forcing a single borrowed ruling.",
+    "emptyPalaceNoOpposite": "The opposite palace also has no major star; consider the trines and overall chart context.",
+    "jumpOpposite": "View opposite {opposite}",
+    "healthNotice": "Health palace notes are for daily lifestyle and self-care reflection only, not medical advice.",
+    "zhContentNote": "Rule prose summarized from verified Chinese classical texts",
+    "highlightActive": "Highlighted: {label} ({palaces})",
+    "clearHighlight": "Clear",
+    "expandDrawer": "Show palace details, conditions & sources",
+    "collapseDrawer": "Hide palace details & sources",
+    "strengthenCond": "Strengthened when",
+    "weakenCond": "Weakened when",
+    "sanfangAus": "Trine auspicious",
+    "sanfangMal": "Trine malefics",
+    "sanfangNone": "None",
+    "jiaSummary": "Adjacent flanking",
+    "jiaNone": "No paired flanking stars ({before} / {after})",
+    "sourcesLabel": "Sources",
+    "sourceCitation": "{book} p.{page} · {title}",
+    "sourceCitationNoPage": "{book} · {title}",
+    "strength": {
+      "strong": "Strong",
+      "medium": "Balanced",
+      "weak": "Subdued",
+      "tip": "Qualitative balance from star brightness, trines, and flanking"
+    },
+    "modifierLabel": {
+      "bright-miaowang": "Bright",
+      "bright-xian": "Dim",
+      "sanfang-auspicious": "Trines Auspicious",
+      "sanfang-malefic": "Trines Malefics",
+      "jia-auspicious": "Auspicious Flank",
+      "jia-malefic": "Malefic Flank",
+      "v1": "Same-Palace Hua",
+      "default": "Modifier"
+    },
+    "jiaPair": {
+      "qingyang-tuoluo": "Yang-Tuo Flank",
+      "huoxing-lingxing": "Huo-Ling Flank",
+      "dikong-dijie": "Kong-Jie Flank",
+      "zuofu-youbi": "Zuo-You Flank",
+      "wenchang-wenqu": "Chang-Qu Flank",
+      "tiankui-tianyue": "Kui-Yue Flank"
+    },
+    "topics": {
+      "overall": "Overview",
+      "career": "Career",
+      "wealth": "Wealth",
+      "relationship": "Relationships"
+    },
+    "topicBarLabel": "Reading topic",
+    "sectionTitle": "Chart Reading",
+    "patternsTitle": "Formations",
+    "patternsSubtitle": "Feixing Ziwei reference",
+    "patternBrokenBy": "Break factors ({count})",
+    "patternUnverifiedNote": "Break clauses pending audit; reference only",
+    "patternStatus": {
+      "formed": "Formed",
+      "broken": "Broken",
+      "formed_unverified_breaks": "Formed · Breaks Pending"
+    },
+    "facetsTitle": "Facet Coverage",
+    "facetUncovered": "No direct evidence yet",
+    "facetFocusClear": "Hide",
+    "slotConflict": "Mixed factors present ({pos} supporting / {neg} pressure); weigh conditions together.",
+    "slotPressureTitle": "Pressure clues",
+    "slotShowProvenance": "Evidence & sources ({count})",
+    "slotHideProvenance": "Hide evidence & sources",
+    "demotedBy": "Superseded by [{title}]",
+    "slotNames": {
+      "subject_state": "Core Baseline",
+      "target_state": "Primary Palace",
+      "environment": "Environment",
+      "support": "Support",
+      "constraint": "Constraints",
+      "interaction": "Interaction",
+      "timing": "Timing",
+      "portrait": "Partner & Others",
+      "guidance": "Guidance"
+    },
+    "subcategories": {
+      "career_direction": "Career Direction",
+      "industry_fit": "Industry Fit",
+      "entrepreneurship_vs_job": "Venture vs Role",
+      "general_wealth": "General Wealth",
+      "wealth_capacity": "Wealth Capacity",
+      "income_model": "Income Model",
+      "marriage_pattern": "Relationship Pattern",
+      "partner_profile": "Partner Profile"
+    },
+    "facets": {
+      "work_style": "Work Style",
+      "role_fit": "Role Fit",
+      "career_stability": "Stability",
+      "industry_affinity": "Industry Fit",
+      "risk_appetite": "Risk Appetite",
+      "autonomy_fit": "Autonomy",
+      "income_mode": "Income Mode",
+      "retention": "Retention",
+      "wealth_capacity": "Capacity",
+      "interaction_style": "Interaction",
+      "relationship_stability": "Stability",
+      "expectation_gap": "Expectation Gap",
+      "partner_traits": "Partner Traits"
+    },
+    "dynamic": {
+      "title": "Period Activations",
+      "natalPromptDesc": "Viewing natal chart. Pick a decade or year above to inspect period overlays and transformation hits.",
+      "jumpCurrentYear": "Inspect {year}",
+      "hierarchyNote": "Decade sets the 10-year tone; Year triggers annual focus",
+      "decadalLabel": "Decade · {ganzhi} (ages {from}–{to})",
+      "decadalOverlay": "Decade Life overlays Natal {life}",
+      "yearlyLabel": "Year · {year} {ganzhi}",
+      "yearlyOverlay": "Annual Life overlays Natal {life}",
+      "monthlyHint": "In monthly view, activations still evaluate the enclosing Decade and Year.",
+      "activatedLabel": "Activated Palaces",
+      "repeatedTag": "2x",
+      "showAllActs": "Show {count} more",
+      "collapseActs": "Show fewer",
+      "layerTag": {
+        "decadal": "Decade",
+        "yearly": "Year",
+        "cross_period": "2x"
+      },
+      "relationLabel": {
+        "same_palace": "same palace",
+        "opposite": "opposite",
+        "trine": "trine",
+        "adjacent": "adjacent",
+        "mutagen_hits": "Hua hit",
+        "repeated_focus": "double trigger"
+      },
+      "actText": {
+        "lifeOverlay": "Life overlays Natal {target} ({relation} to {focus})",
+        "topicOverlay": "{role} overlays Natal {target}",
+        "mutagenHit": "Hua {mutagen} lands on Natal {target} ({star})",
+        "repeatedFocus": "Both Decade and Year activate Natal {target}"
+      },
+      "noActivation": "No direct activation on core palaces for this topic; natal baseline remains primary.",
+      "boundaryText": "Note: This maps palaces and transformations triggered by the Decade and Year, without turning natal tendencies into guaranteed annual events.",
+      "boardActivatedTag": "H",
+      "boardRepeatedTag": "2x"
+    }
   }
 }

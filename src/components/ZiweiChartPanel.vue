@@ -4,9 +4,15 @@
     <div v-else-if="!astrolabe" class="zw-state">{{ t('ziwei.loading') }}</div>
     <template v-else>
       <div class="zw-toolbar">
-        <div class="zw-seg" role="group" :aria-label="t('ziwei.viewMode')">
-          <button type="button" :aria-pressed="view === 'sanhe'" @click="view = 'sanhe'">{{ t('ziwei.sanhe') }}</button>
-          <button type="button" :aria-pressed="view === 'sihua'" @click="view = 'sihua'">{{ t('ziwei.sihua') }}</button>
+        <div class="zw-toolbar-top">
+          <div class="zw-seg" role="group" :aria-label="t('ziwei.viewMode')">
+            <button type="button" :aria-pressed="view === 'sanhe'" @click="view = 'sanhe'">{{ t('ziwei.sanhe') }}</button>
+            <button type="button" :aria-pressed="view === 'sihua'" @click="view = 'sihua'">{{ t('ziwei.sihua') }}</button>
+          </div>
+          <div v-if="modHighlight" class="zw-highlight-bar">
+            <span>{{ t('ziwei.reading.highlightActive', { label: modHighlight.label, palaces: highlightPalaceNames }) }}</span>
+            <button type="button" @click="modHighlight = null">{{ t('ziwei.reading.clearHighlight') }}</button>
+          </div>
         </div>
         <div class="zw-layer-note">
           <template v-if="!layerInfo">{{ t('ziwei.current') }}<b>{{ t('ziwei.natalChart') }}</b><span class="zw-hint">{{ t('ziwei.layerHint') }}</span></template>
@@ -23,12 +29,20 @@
             v-for="cell in palaceCells"
             :key="cell.index"
             type="button"
-            :class="['zw-palace', cell.state]"
+            :class="[
+              'zw-palace',
+              cell.state,
+              {
+                'mod-hit-pos': cell.modHit === 'strengthen',
+                'mod-hit-neg': cell.modHit === 'weaken',
+                'dyn-repeated': cell.dynRepeated,
+              },
+            ]"
             :style="{ gridRow: cell.row, gridColumn: cell.col }"
             :data-i="cell.index"
             :aria-pressed="cell.index === selected"
             :aria-label="`${cell.palace.name} ${cell.palace.heavenlyStem}${cell.palace.earthlyBranch}`"
-            @click="selected = cell.index"
+            @click="selectPalaceIndex(cell.index)"
           >
             <div class="zw-stars">
               <span v-for="star in cell.stars" :key="star.key" :class="['st', star.cls]">
@@ -47,6 +61,8 @@
                 <div class="mid">
                   <span class="pname">{{ cell.palace.name }}</span>
                   <span v-if="cell.periodName" class="tag pp">{{ cell.periodName }}</span>
+                  <span v-if="cell.dynRepeated" class="tag dyn-rep">★{{ t('ziwei.reading.dynamic.boardRepeatedTag') }}</span>
+                  <span v-else-if="cell.dynActivated" class="tag dyn-hit">{{ t('ziwei.reading.dynamic.boardActivatedTag') }}</span>
                   <span v-if="cell.palace.isBodyPalace" class="tag body">身</span><!-- i18n-ignore 盘面格子 -->
                 </div>
               </div>
@@ -134,25 +150,166 @@
         </div>
       </div>
 
-      <div class="zw-detail" aria-live="polite">
-        <h4>{{ detail.title }}</h4>
-        <div v-if="detail.periodName" class="row"><span>{{ periodPalaceLabel }}</span><span>{{ ziweiLabel(detail.periodName, 'palace', locale) }}</span></div>
-        <div v-for="group in detail.starGroups" :key="group.label" class="row">
-          <span>{{ group.label }}</span>
-          <span v-if="group.stars.length">
-            <span v-for="star in group.stars" :key="star.name" class="zw-inline zw-gap">{{ ziweiLabel(star.name, 'star', locale) }}<small v-if="star.brightness">{{ star.brightness }}</small><i v-if="star.mutagen" :class="['mu', 'mu-' + star.mutagen]">{{ star.mutagen }}</i></span>
-          </span>
-          <span v-else class="dim">{{ t('ziwei.none') }}</span>
+      <!-- 模块 A：当前选中宫位即时解读（延续原生极简书卷结构） -->
+      <section class="rpt-section zw-palace-detail" aria-live="polite">
+        <div class="rpt-head zw-detail-head">
+          <div class="zw-detail-title-row">
+            <span class="rpt-kicker">{{ detail.title }}</span>
+            <span v-if="detail.periodName" class="rpt-src-note zw-period-note">
+              {{ periodPalaceLabel }} · {{ ziweiLabel(detail.periodName, 'palace', locale) }}
+            </span>
+          </div>
+          <div v-if="detail.starGroups[0].stars.length" class="zw-major-inline">
+            <span v-for="star in detail.starGroups[0].stars" :key="star.name" class="zw-inline zw-gap">
+              <strong class="zw-major-name">{{ ziweiLabel(star.name, 'star', locale) }}</strong>
+              <small v-if="star.brightness">{{ star.brightness }}</small>
+              <i v-if="star.mutagen" :class="['mu', 'mu-' + star.mutagen]">{{ star.mutagen }}</i>
+            </span>
+          </div>
         </div>
-        <div class="row"><span>{{ t('ziwei.adjective') }}</span><span>{{ detail.adjective || t('ziwei.none') }}</span></div>
-        <div class="row">
-          <span>{{ t('ziwei.palaceSihua') }}</span>
-          <span>{{ t('ziwei.stemPrefix', { stem: detail.stem }) }}<span v-for="f in detail.flying" :key="f.mutagen" class="zw-inline zw-gap">{{ ziweiLabel(f.star, 'star', locale) }}<i :class="['mu', 'mu-' + f.mutagen]">{{ f.mutagen }}</i>→{{ f.where }}</span></span>
+
+        <p v-if="selectedInsight?.is_health_palace" class="rpt-warn-line">
+          {{ t('ziwei.reading.healthNotice') }}
+        </p>
+
+        <!-- 空宫诚实提示 -->
+        <div v-if="selectedInsight?.is_empty" class="zw-empty-prose">
+          <p class="rpt-prose">
+            <strong class="rpt-lead-w">{{ t('ziwei.reading.emptyPalaceTitle') }}　</strong>
+            <template v-if="selectedInsight.borrow?.stars?.length">
+              {{
+                t('ziwei.reading.emptyPalaceDesc', {
+                  opposite: ziweiLabel(selectedInsight.borrow.borrowed_from, 'palace', locale),
+                  stars: selectedInsight.borrow.stars.map((s) => ziweiLabel(s, 'star', locale)).join(t('ziwei.listSep')),
+                })
+              }}
+            </template>
+            <template v-else>{{ t('ziwei.reading.emptyPalaceNoOpposite') }}</template>
+            <button
+              v-if="selectedInsight.borrow"
+              type="button"
+              class="rpt-text-btn zw-inline-jump"
+              @click="selectPalaceIndex(selectedInsight.borrow.opposite_index)"
+            >
+              {{ t('ziwei.reading.jumpOpposite', { opposite: ziweiLabel(selectedInsight.borrow.borrowed_from, 'palace', locale) }) }}
+            </button>
+          </p>
         </div>
-        <div class="row"><span>{{ t('ziwei.gods') }}</span><span>{{ detail.gods }}</span></div>
-        <div class="row"><span>{{ t('ziwei.ages') }}</span><span>{{ detail.ages }}</span></div>
-        <div class="row"><span>{{ t('ziwei.related') }}</span><span>{{ detail.related }}</span></div>
-      </div>
+
+        <!-- 星入宫核心解读（流式正文，无嵌套盒子） -->
+        <div v-else-if="selectedInsight?.hits?.length" class="zw-hit-list">
+          <div v-for="hit in selectedInsight.hits" :key="hit.proposition_id" class="zw-hit-entry">
+            <div class="zw-hit-head">
+              <strong class="zw-hit-title">{{ hit.title }}</strong>
+              <span :class="['zw-state-text', `tone-${hit.strength}`]" :title="t('ziwei.reading.strength.tip')">
+                {{ t(`ziwei.reading.strength.${hit.strength}`) }}
+              </span>
+            </div>
+            <p class="rpt-prose">{{ hit.text }}</p>
+            <div v-if="hit.applied_modifiers.length" class="zw-mod-inline">
+              <button
+                v-for="mod in hit.applied_modifiers"
+                :key="mod.modifier_id"
+                type="button"
+                :class="[
+                  'zw-mod-link',
+                  mod.effect === 'strengthen' ? 'pos' : 'neg',
+                  { active: modHighlight?.key === `${selectedInsight.palace_key}::${mod.modifier_id}` },
+                ]"
+                :title="mod.note"
+                @click="toggleModifierHighlight({
+                  key: `${selectedInsight.palace_key}::${mod.modifier_id}`,
+                  palaceName: selectedInsight.palace_key,
+                  label: palaceModifierLabel(mod, selectedInsight),
+                  effect: mod.effect,
+                  indexes: mod.highlight_palace_indexes,
+                })"
+              >
+                {{ mod.effect === 'strengthen' ? '▲' : '▼' }} {{ palaceModifierLabel(mod, selectedInsight) }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <p v-else-if="!knowledgeBundle" class="rpt-src-note">{{ t('ziwei.reading.loading') }}</p>
+
+        <!-- 折叠抽屉：增减条件 · 三方夹势 · 原版星曜参数 · 典籍出处 -->
+        <div class="zw-drawer-wrap">
+          <button type="button" class="rpt-text-btn zw-drawer-toggle" @click="drawerOpen = !drawerOpen">
+            {{ drawerOpen ? t('ziwei.reading.collapseDrawer') : t('ziwei.reading.expandDrawer') }}
+          </button>
+
+          <div v-if="drawerOpen" class="zw-drawer-body">
+            <template v-if="selectedInsight?.hits?.length">
+              <div v-for="hit in selectedInsight.hits" :key="'cond-' + hit.proposition_id" class="zw-cond-group">
+                <p v-if="formatNoteText(hit.modifier_notes?.strengthen)" class="rpt-prose zw-cond-prose">
+                  <strong class="zw-cond-lead pos">{{ t('ziwei.reading.strengthenCond') }}　</strong>{{ formatNoteText(hit.modifier_notes?.strengthen) }}
+                </p>
+                <p v-if="formatNoteText(hit.modifier_notes?.weaken)" class="rpt-prose zw-cond-prose">
+                  <strong class="zw-cond-lead neg">{{ t('ziwei.reading.weakenCond') }}　</strong>{{ formatNoteText(hit.modifier_notes?.weaken) }}
+                </p>
+                <p v-if="hit.sources.length" class="rpt-src-note">
+                  {{ t('ziwei.reading.sourcesLabel') }}：{{ hit.sources.map((s) => formatCitation(s)).join(t('ziwei.listSep')) }}
+                </p>
+              </div>
+            </template>
+
+            <div class="zw-raw-params">
+              <div v-if="selectedInsight" class="row">
+                <span>{{ t('ziwei.reading.sanfangAus') }}</span>
+                <span>{{ formatSanfangList(selectedInsight.sanfang.auspicious, selectedInsight.sanfang.lucun) }}</span>
+              </div>
+              <div v-if="selectedInsight" class="row">
+                <span>{{ t('ziwei.reading.sanfangMal') }}</span>
+                <span>{{ formatSanfangList(selectedInsight.sanfang.malefic) }}</span>
+              </div>
+              <div v-if="selectedInsight" class="row">
+                <span>{{ t('ziwei.reading.jiaSummary') }}</span>
+                <span>{{ formatJiaPairs(selectedInsight.jia) }}</span>
+              </div>
+              <div v-if="detail.periodName" class="row"><span>{{ periodPalaceLabel }}</span><span>{{ ziweiLabel(detail.periodName, 'palace', locale) }}</span></div>
+              <div v-for="group in detail.starGroups" :key="group.label" class="row">
+                <span>{{ group.label }}</span>
+                <span v-if="group.stars.length">
+                  <span v-for="star in group.stars" :key="star.name" class="zw-inline zw-gap">{{ ziweiLabel(star.name, 'star', locale) }}<small v-if="star.brightness">{{ star.brightness }}</small><i v-if="star.mutagen" :class="['mu', 'mu-' + star.mutagen]">{{ star.mutagen }}</i></span>
+                </span>
+                <span v-else class="dim">{{ t('ziwei.none') }}</span>
+              </div>
+              <div class="row"><span>{{ t('ziwei.adjective') }}</span><span>{{ detail.adjective || t('ziwei.none') }}</span></div>
+              <div class="row">
+                <span>{{ t('ziwei.palaceSihua') }}</span>
+                <span>{{ t('ziwei.stemPrefix', { stem: detail.stem }) }}<span v-for="f in detail.flying" :key="f.mutagen" class="zw-inline zw-gap">{{ ziweiLabel(f.star, 'star', locale) }}<i :class="['mu', 'mu-' + f.mutagen]">{{ f.mutagen }}</i>→{{ f.where }}</span></span>
+              </div>
+              <div class="row"><span>{{ t('ziwei.gods') }}</span><span>{{ detail.gods }}</span></div>
+              <div class="row"><span>{{ t('ziwei.ages') }}</span><span>{{ detail.ages }}</span></div>
+              <div class="row"><span>{{ t('ziwei.related') }}</span><span>{{ detail.related }}</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 B：主题综合解读面板（L2 格局 + L4 静态结构与维度矩阵） -->
+      <ZiweiReadingPanel
+        v-if="topicReport"
+        :report="topicReport"
+        :bundle="knowledgeBundle"
+        :palace-insights="palaceInsights"
+        :topic="activeTopic"
+        :active-highlight-key="modHighlight?.key || ''"
+        @update:topic="activeTopic = $event"
+        @select-palace="jumpToPalaceByName"
+        @highlight-modifier="toggleModifierHighlight"
+      />
+
+      <!-- 模块 C：运限动态激活雷达（L5 大限重于流年 + 双重引动 + 诚实边界） -->
+      <ZiweiDynamicPanel
+        v-if="knowledgeBundle"
+        :radar="dynamicRadar"
+        :layer="layer"
+        :topic="activeTopic"
+        :current-year="currentCalendarYear"
+        @select-palace="jumpToPalaceByName"
+        @jump-year="selectYear"
+      />
 
       <p class="zw-note">{{ t('ziwei.note') }}</p>
     </template>
@@ -176,6 +333,15 @@ import {
   selfMutagenMarks,
   toDateStr,
 } from '../utils/ziweiChart.mjs'
+import {
+  astrolabeToCliChart,
+  evaluateDynamicRadar,
+  evaluatePalaceInsights,
+  evaluateTopicReport,
+  loadZiweiKnowledgeBundle,
+} from '../utils/ziweiRuntimeEngine.mjs'
+import ZiweiReadingPanel from './ZiweiReadingPanel.vue'
+import ZiweiDynamicPanel from './ZiweiDynamicPanel.vue'
 
 const props = defineProps({
   profile: { type: Object, default: null },
@@ -187,11 +353,15 @@ const GRID = { 巳: [1, 1], 午: [1, 2], 未: [1, 3], 申: [1, 4], 辰: [2, 1], 
 const SHORT = { 命宫: '命', 兄弟: '兄', 夫妻: '夫', 子女: '子', 财帛: '财', 疾厄: '疾', 迁移: '迁', 仆役: '友', 官禄: '官', 田宅: '田', 福德: '福', 父母: '父' }
 const LAYER_PREFIX = { decadal: '大', yearly: '年', monthly: '月' }
 const WX_CLASS = { 甲: 'wx-mu', 乙: 'wx-mu', 寅: 'wx-mu', 卯: 'wx-mu', 丙: 'wx-huo', 丁: 'wx-huo', 巳: 'wx-huo', 午: 'wx-huo', 戊: 'wx-tu', 己: 'wx-tu', 辰: 'wx-tu', 戌: 'wx-tu', 丑: 'wx-tu', 未: 'wx-tu', 庚: 'wx-jin', 辛: 'wx-jin', 申: 'wx-jin', 酉: 'wx-jin', 壬: 'wx-shui', 癸: 'wx-shui', 亥: 'wx-shui', 子: 'wx-shui' }
+const PALACE_SUFFIX = '宫'
+const MING_NAME = '命宫'
 // i18n-ignore-end
 const uid = Math.random().toString(36).slice(2, 8)
+const currentCalendarYear = new Date().getFullYear()
 
 const astrolabe = shallowRef(null)
 const horoscope = shallowRef(null)
+const knowledgeBundle = shallowRef(null)
 const input = ref(null)
 // 只有档案勾选了真太阳时（apparent/mean）才算真太阳时；clock 模式的 adjusted_birth_date 只含夏令时校正
 const isSolarTime = computed(() => input.value?.timeSource === 'profile_adjusted' && ['apparent', 'mean'].includes(props.profile?.solar_time_mode))
@@ -204,22 +374,33 @@ const monthCells = shallowRef([])
 const boardRef = ref(null)
 const lines = reactive({ width: 0, height: 0, points: null, fly: null })
 
+// 确定性解读扩展状态
+const activeTopic = ref('overall')
+const drawerOpen = ref(false)
+const modHighlight = ref(null)
+
 const pad = (n) => String(n).padStart(2, '0')
-const pname = (name) => (name.endsWith('宫') ? name : `${name}宫`)
+const pname = (name) => (name.endsWith(PALACE_SUFFIX) ? name : `${name}${PALACE_SUFFIX}`)
 
 let astroModule = null
 async function build() {
   error.value = ''
   astrolabe.value = null
+  modHighlight.value = null
   if (!props.profile) return
   try {
     input.value = buildZiweiInput(props.profile)
-    astroModule ||= (await import('iztro')).astro
+    const [iztroMod, bundle] = await Promise.all([
+      astroModule ? Promise.resolve({ astro: astroModule }) : import('iztro'),
+      knowledgeBundle.value ? Promise.resolve(knowledgeBundle.value) : loadZiweiKnowledgeBundle(),
+    ])
+    astroModule = iztroMod.astro
+    knowledgeBundle.value = bundle
     astrolabe.value = createZiweiAstrolabe(astroModule, input.value)
     layer.value = 'natal'
     monthCells.value = []
     setTarget(new Date())
-    selected.value = astrolabe.value.palaces.findIndex((p) => p.name === '命宫')
+    selected.value = astrolabe.value.palaces.findIndex((p) => p.name === MING_NAME)
   } catch (err) {
     error.value = err?.message || t('ziwei.error')
   }
@@ -231,6 +412,138 @@ function setTarget(date, { keepMonths = false } = {}) {
   horoscope.value = astrolabe.value.horoscope(toDateStr(date), 6)
   if (!keepMonths && (yearChanged || !monthCells.value.length)) monthCells.value = lunarMonthDates(astrolabe.value, date.getFullYear())
 }
+
+// ================= 确定性引擎响应式输出 =================
+
+const cliChart = computed(() => {
+  if (!astrolabe.value) return null
+  return astrolabeToCliChart(
+    astrolabe.value,
+    layer.value === 'natal' ? null : horoscope.value,
+    layer.value === 'natal' ? null : toDateStr(target.value),
+  )
+})
+
+const palaceInsights = computed(() => {
+  if (!cliChart.value || !knowledgeBundle.value) return null
+  return evaluatePalaceInsights(cliChart.value, knowledgeBundle.value)
+})
+
+const selectedInsight = computed(() => palaceInsights.value?.byIndex?.[selected.value] || null)
+
+const topicReport = computed(() => {
+  if (!cliChart.value || !knowledgeBundle.value) return null
+  return evaluateTopicReport(cliChart.value, activeTopic.value, knowledgeBundle.value)
+})
+
+const dynamicRadar = computed(() => {
+  if (layer.value === 'natal' || !cliChart.value?.horoscope?.decadal || !cliChart.value?.horoscope?.yearly || !knowledgeBundle.value) {
+    return null
+  }
+  return evaluateDynamicRadar(
+    cliChart.value,
+    activeTopic.value,
+    target.value.getFullYear(),
+    knowledgeBundle.value,
+    { staticAssessment: topicReport.value?.static_assessment || null },
+  )
+})
+
+const dynamicActivatedSet = computed(() => {
+  const list = dynamicRadar.value?.state_delta?.deltas?.[0]?.activated_palaces || []
+  return new Set(list)
+})
+
+const dynamicRepeatedSet = computed(() => {
+  const list = dynamicRadar.value?.state_delta?.deltas?.[0]?.repeated_focus_palaces || []
+  return new Set(list)
+})
+
+const highlightPalaceNames = computed(() => {
+  if (!modHighlight.value || !astrolabe.value) return ''
+  return (modHighlight.value.indexes || [])
+    .map((idx) => astrolabe.value.palaces[idx]?.name)
+    .filter(Boolean)
+    .map((name) => ziweiLabel(pname(name), 'palace', locale.value))
+    .join(t('ziwei.listSep'))
+})
+
+function selectPalaceIndex(idx) {
+  selected.value = idx
+  modHighlight.value = null
+}
+
+function jumpToPalaceByName(palaceName) {
+  if (!palaceInsights.value) return
+  const insight = palaceInsights.value.byPalace[palaceName] || palaceInsights.value.byPalace[pname(palaceName)]
+  if (!insight) return
+  selected.value = insight.index
+  modHighlight.value = null
+  boardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+
+function toggleModifierHighlight(payload) {
+  if (modHighlight.value?.key === payload.key) {
+    modHighlight.value = null
+    return
+  }
+  modHighlight.value = payload
+  boardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+
+function palaceModifierLabel(mod, insight) {
+  if (mod.suffix === 'jia-malefic' || mod.suffix === 'jia-auspicious') {
+    const pairId = insight?.jia?.pairs?.[0]?.pair_id
+    if (pairId) {
+      const key = `ziwei.reading.jiaPair.${pairId}`
+      const label = t(key)
+      if (label !== key) return label
+    }
+  }
+  const key = `ziwei.reading.modifierLabel.${mod.suffix}`
+  const label = t(key)
+  return label !== key ? label : t('ziwei.reading.modifierLabel.default')
+}
+
+function formatCitation(src) {
+  return src.page
+    ? t('ziwei.reading.sourceCitation', { book: src.book, page: src.page, title: src.title })
+    : t('ziwei.reading.sourceCitationNoPage', { book: src.book, title: src.title })
+}
+
+function formatNoteText(val) {
+  if (!val) return ''
+  if (Array.isArray(val)) return val.map((item) => String(item || '').trim()).filter(Boolean).join(t('ziwei.listSep'))
+  return String(val).trim()
+}
+
+function formatSanfangList(list = [], extra = []) {
+  const merged = [...(extra || []), ...(list || [])]
+  if (!merged.length) return t('ziwei.reading.sanfangNone')
+  return merged
+    .map((item) => `${ziweiLabel(item.star, 'star', locale.value)}（${ziweiLabel(item.palace, 'palace', locale.value)}）`)
+    .join(t('ziwei.listSep'))
+}
+
+function formatJiaPairs(jia) {
+  const pairs = jia?.pairs || []
+  if (!pairs.length) {
+    return t('ziwei.reading.jiaNone', {
+      before: ziweiLabel(jia?.before || '', 'palace', locale.value),
+      after: ziweiLabel(jia?.after || '', 'palace', locale.value),
+    })
+  }
+  return pairs
+    .map((p) => {
+      const key = `ziwei.reading.jiaPair.${p.pair_id}`
+      const name = t(key) !== key ? t(key) : p.pair_id
+      const stars = (p.stars || []).map((s) => ziweiLabel(s, 'star', locale.value)).join('/')
+      return `${name}（${stars}）`
+    })
+    .join(t('ziwei.listSep'))
+}
+
+// ================= 原有排盘视图计算 =================
 
 const birthYear = computed(() => input.value?.year || 0)
 const layerPrefix = computed(() => LAYER_PREFIX[layer.value] || '')
@@ -260,6 +573,8 @@ const palaceCells = computed(() => {
   const a = astrolabe.value
   if (!a) return []
   const related = relatedPalaceIndexes(selected.value)
+  const modSet = new Set(modHighlight.value?.indexes || [])
+  const modEffect = modHighlight.value?.effect || ''
   return a.palaces.map((palace, index) => {
     const marks = selfMutagenMarks(a.palaces, index)
     const toStar = (star, cls) => ({
@@ -279,12 +594,16 @@ const palaceCells = computed(() => {
     else if (view.value === 'sihua' && flyIndexes.value.includes(index)) state = 'hit'
     const periodPalace = layerData.value?.palaceNames?.[index]
     const [row, col] = GRID[palace.earthlyBranch]
+    const canonicalName = palaceInsights.value?.byIndex?.[index]?.palace_key || pname(palace.name)
     return {
       index,
       palace,
       row,
       col,
       state,
+      modHit: modSet.has(index) ? modEffect : '',
+      dynActivated: dynamicActivatedSet.value.has(canonicalName),
+      dynRepeated: dynamicRepeatedSet.value.has(canonicalName),
       periodName: periodPalace ? `${layerPrefix.value}${SHORT[periodPalace] || periodPalace[0]}` : '',
       flowAges: flowYearAges(birthYear.value, palace.earthlyBranch).join(','),
       smallAges: palace.ages.slice(0, 6).join(','),
@@ -369,8 +688,9 @@ const detail = computed(() => {
 
 function focusLayer() {
   selected.value = layer.value === 'natal'
-    ? astrolabe.value.palaces.findIndex((p) => p.name === '命宫')
+    ? astrolabe.value.palaces.findIndex((p) => p.name === MING_NAME)
     : horoscope.value[layer.value].index
+  modHighlight.value = null
 }
 function selectNatal() { layer.value = 'natal'; focusLayer() }
 function selectDecadal(startAge) { setTarget(new Date(birthYear.value + startAge - 1, 6, 1)); layer.value = 'decadal'; focusLayer() }
@@ -396,10 +716,9 @@ function drawLines() {
     return
   }
   lines.points = null
-  // 四条线都从本宫中心出发；只有多颗星飞入同一宫时才把终点左右错开
   const sameTarget = (t) => flyIndexes.value.filter((x) => x === t)
   lines.fly = flyIndexes.value.map((t, k) => {
-    if (t < 0 || t === selected.value) return null // 落本宫：用 ↓ 自化标记表示
+    if (t < 0 || t === selected.value) return null
     const e = center(t)
     const dx = e[0] - s[0]; const dy = e[1] - s[1]; const len = Math.hypot(dx, dy) || 1
     const ux = dx / len; const uy = dy / len
@@ -436,9 +755,12 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
 
 /* 切换器固定单行，「当前：」说明另起一行 */
 .zw-toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.zw-toolbar-top { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .zw-seg { flex: none; display: inline-flex; flex-wrap: nowrap; padding: 3px; border-radius: 10px; background: var(--paper-soft); border: 1px solid var(--line); }
 .zw-seg button { flex: none; white-space: nowrap; border: 0; background: none; padding: 5px 16px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 14px; color: var(--ink-muted); }
 .zw-seg button[aria-pressed="true"] { background: var(--gold); color: var(--paper); font-weight: 600; }
+.zw-highlight-bar { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--gold-dim); border: 1px solid var(--gold-border); color: var(--gold); }
+.zw-highlight-bar button { border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
 .zw-layer-note { width: 100%; font-size: 13px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .zw-layer-note b { color: var(--zw-period); font-weight: 600; }
 .zw-inline { display: inline-flex; align-items: center; gap: 1px; white-space: nowrap; }
@@ -447,11 +769,14 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
 
 .zw-board-scroll { overflow-x: auto; }
 .zw-board { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(178px, auto)); border: 1px solid var(--gold-border); background: var(--zw-card); min-width: 352px; }
-.zw-palace { position: relative; border: 1px solid var(--line); padding: 4px 4px 3px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-width: 0; text-align: left; background: transparent; font: inherit; color: inherit; transition: background .15s; }
+.zw-palace { position: relative; border: 1px solid var(--line); padding: 4px 4px 3px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-width: 0; text-align: left; background: transparent; font: inherit; color: inherit; transition: background .15s, box-shadow .15s; }
 .zw-palace:hover { background: var(--gold-dim); }
 .zw-palace.sel { background: var(--gold-dim); box-shadow: inset 0 0 0 2px var(--gold); }
 .zw-palace.rel { box-shadow: inset 0 0 0 1px var(--gold-border); background: color-mix(in srgb, var(--gold-dim) 45%, transparent); }
 .zw-palace.hit { box-shadow: inset 0 0 0 1px var(--gold-border); }
+.zw-palace.dyn-repeated { box-shadow: inset 0 0 0 2px var(--gold); }
+.zw-palace.mod-hit-pos { box-shadow: inset 0 0 0 2.5px var(--tone-ji) !important; background: color-mix(in srgb, var(--tone-ji) 11%, transparent) !important; }
+.zw-palace.mod-hit-neg { box-shadow: inset 0 0 0 2.5px var(--tone-xiong) !important; background: color-mix(in srgb, var(--tone-xiong) 11%, transparent) !important; }
 
 .zw-stars { display: flex; flex-wrap: wrap; gap: 4px 3px; align-items: flex-start; }
 .st { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 14px; }
@@ -481,6 +806,8 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
 .tag { font-size: 10px; padding: 0 3px; border-radius: 3px; line-height: 15px; white-space: nowrap; }
 .tag.body { background: var(--gold); color: var(--paper); }
 .tag.pp { border: 1px solid var(--zw-period); color: var(--zw-period); }
+.tag.dyn-hit { background: var(--gold-dim); color: var(--gold); font-weight: 600; }
+.tag.dyn-rep { background: var(--gold); color: var(--paper); font-weight: 700; }
 
 .zw-center { grid-column: 2 / 4; grid-row: 2 / 4; border: 1px solid var(--line); padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--ink-muted); min-width: 0; }
 .zw-center h3 { margin: 0; font-size: 18px; color: var(--ink); font-weight: 600; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
@@ -516,16 +843,47 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
 .cell.now:not([aria-pressed="true"]) { box-shadow: inset 0 -2px 0 var(--gold); }
 .cell:disabled { opacity: .4; cursor: default; }
 
-.zw-detail { border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 9px; background: var(--zw-card); }
-.zw-detail h4 { margin: 0; font-size: 18px; color: var(--gold); font-weight: 600; }
-.zw-detail .row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.65; color: var(--ink); }
-.zw-detail .row > span:first-child { color: var(--ink-dim); font-size: 13px; }
-.zw-detail .dim { color: var(--ink-dim); }
-.zw-note { margin: 0; font-size: 12px; color: var(--ink-dim); line-height: 1.7; }
+/* 模块 A：宫位即时解读（共享 .rpt-* 极简书卷流） */
+.zw-palace-detail { margin-top: 8px; padding-top: 20px; }
+.zw-detail-head { margin-bottom: 12px; }
+.zw-detail-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.zw-period-note { color: var(--zw-period); }
+.zw-major-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13.5px; }
+.zw-major-name { color: var(--zw-major); font-weight: 700; }
+.zw-inline-jump { margin-left: 8px; font-size: 13px; border-bottom: 1px solid var(--gold-border); }
+
+.zw-hit-list { display: grid; gap: 14px; }
+.zw-hit-entry + .zw-hit-entry { padding-top: 12px; border-top: 1px dashed var(--line); }
+.zw-hit-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 6px; }
+.zw-hit-title { font-size: 15px; color: var(--ink); font-weight: 700; }
+.zw-state-text { font-size: 12.5px; font-weight: 600; }
+.tone-strong { color: var(--tone-ji); }
+.tone-medium { color: var(--tone-ping); }
+.tone-weak { color: var(--tone-xiong); }
+
+.zw-mod-inline { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 6px; }
+.zw-mod-link { border: 0; border-bottom: 1px solid transparent; background: transparent; padding: 1px 0; font: inherit; font-size: 12px; cursor: pointer; transition: border-color .15s; }
+.zw-mod-link.pos { color: var(--tone-ji); }
+.zw-mod-link.neg { color: var(--tone-xiong); }
+.zw-mod-link:hover, .zw-mod-link.active { border-bottom-color: currentColor; }
+
+.zw-drawer-wrap { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.zw-drawer-toggle { font-size: 12.5px; color: var(--ink-muted); }
+.zw-drawer-toggle:hover { color: var(--gold); }
+.zw-drawer-body { margin-top: 12px; display: grid; gap: 12px; }
+.zw-cond-group { display: grid; gap: 4px; }
+.zw-cond-prose { font-size: 13px; color: var(--ink-muted); }
+.zw-cond-lead.pos { color: var(--tone-ji); font-weight: 600; }
+.zw-cond-lead.neg { color: var(--tone-xiong); font-weight: 600; }
+.zw-raw-params { display: grid; gap: 7px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.zw-palace-detail .row { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
+.zw-palace-detail .row > span:first-child { color: var(--ink-dim); font-size: 12.5px; }
+.zw-palace-detail .dim { color: var(--ink-dim); }
+.zw-note { margin: 16px 0 0; font-size: 12px; color: var(--ink-dim); line-height: 1.7; }
 
 /* 手机：盘面 + 运限条压进一屏。宫内只留星曜、大限、宫名、干支，岁数与十二神放到宫位详情 */
 @media (max-width: 560px) {
-  .ziwei-panel { gap: 8px; margin-top: 8px; }
+  .ziwei-panel { gap: 10px; margin-top: 8px; }
   .zw-toolbar { gap: 6px; }
   .zw-seg button { padding: 3px 12px; font-size: 13px; }
   .zw-layer-note { font-size: 11.5px; }
@@ -557,6 +915,7 @@ onUnmounted(() => { window.removeEventListener('resize', onResize); clearTimeout
   .strip .lab { font-size: 12px; }
   .cell { min-width: 50px; padding: 3px 4px; font-size: 10.5px; line-height: 1.25; }
   .cell b { font-size: 12.5px; }
+  .zw-palace-detail .row { grid-template-columns: 74px minmax(0, 1fr); font-size: 13px; }
 }
 /* 英文标签（Decade / Year / Month）比两字中文宽：缩字号、允许断行，不改格子宽度 */
 :root[lang="en-US"] .strip .lab { font-size: 9.5px; letter-spacing: 0; white-space: nowrap; padding: 0 1px; }
