@@ -104,6 +104,7 @@ export default {
     "yuanjuCore": "Natal Core",
     "transit": "Luck & Year Outlook",
     "aiWriting": "AI writing…",
+    "translating": "Translating…",
     "feedback": "Adjusted from your feedback",
     "dayun": "Luck",
     "liunian": "Year",
